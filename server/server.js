@@ -37,6 +37,9 @@ function ensureEnvFile() {
 
 const app = express();
 app.disable('x-powered-by');
+// Behind Hostinger's (or any) reverse proxy, this makes req.secure and
+// X-Forwarded-Proto honored so "secure: 'auto'" below works correctly.
+app.set('trust proxy', 1);
 
 // CSP is already set per-page via <meta> tags tuned for each page's needs, so
 // it's left to those; helmet still adds the headers a meta tag can't cover
@@ -52,8 +55,9 @@ app.use(
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
-      // Set to true once this is deployed behind HTTPS.
-      secure: false,
+      // 'auto' marks the cookie secure when the request arrived over HTTPS
+      // (via trust proxy above) and leaves it non-secure for local http dev.
+      secure: 'auto',
       maxAge: 1000 * 60 * 60 * 24 * 7 // 7 days
     }
   })
