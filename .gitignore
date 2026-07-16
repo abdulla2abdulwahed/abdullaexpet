@@ -1,0 +1,17 @@
+# Claude Code local tool settings (not part of the project)
+.claude/
+
+# Stray unreferenced files, not part of the live site
+index (8).html
+fonts$name
+
+# Server secrets and machine-generated config
+server/.env
+
+# Dependencies
+server/node_modules/
+
+# Runtime data (admin-added posts, user accounts, uploaded images)
+server/data/*.json
+server/uploads/*
+!server/uploads/.gitkeep

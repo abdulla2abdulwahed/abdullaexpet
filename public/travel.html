@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Travel — TABLO</title>
+<meta name="description" content="Explore the world with Tablo — curated luxury holidays, hotels, flights and unforgettable experiences." />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header id="header" class="solid">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="tablo-icon.png" class="brand-icon" alt="" /><div><div class="word">TABLO</div><div class="sub">PROPERTIES · TRAVEL · CARS</div></div></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="properties.html">Properties</a></li>
+        <li><a href="travel.html" class="active">Travel</a></li>
+        <li><a href="cars.html">Cars</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      <a href="login.html" class="icon-btn" id="accountLink" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner" style="background-image:url('https://images.unsplash.com/photo-1505881502353-a1986add3762?auto=format&fit=crop&w=2000&q=80')">
+  <div class="eyebrow">Travel</div>
+  <h1>Explore The World</h1>
+  <p>Exclusive deals and unforgettable experiences, curated for the discerning traveller.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> / Travel</div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Curated Escapes</div>
+      <h2>Featured Destinations</h2>
+      <p>Handpicked journeys to the world's most extraordinary places.</p>
+    </div>
+
+    <div class="toolbar" data-filter-group data-target="#travelGrid">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="beach">Beach</button>
+      <button class="chip" data-filter="city">City</button>
+      <button class="chip" data-filter="adventure">Adventure</button>
+    </div>
+
+    <div class="grid-3" id="travelGrid">
+      <article class="listing" data-cat="adventure">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1603350576276-24747f7bbf40?auto=format&fit=crop&w=900&q=80" alt="Georgia" /><span class="badge">5 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Tbilisi, Georgia</div>
+          <h3>Caucasus Discovery Tour</h3>
+          <p class="desc">Cobblestone old town, mountain scenery and storied wine country.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Boutique Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Caucasus%20Discovery%20Tour%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80" alt="Dubai" /><span class="badge">4 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Dubai</div>
+          <h3>Dubai Skyline Escape</h3>
+          <p class="desc">Sleek towers, world-class shopping and a buzzing waterfront.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ 5-Star Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Dubai%20Skyline%20Escape%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=900&q=80" alt="Istanbul" /><span class="badge">5 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Istanbul, Türkiye</div>
+          <h3>Bosphorus & Old City Tour</h3>
+          <p class="desc">Grand bazaars, Ottoman palaces and sunset cruises on the strait.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Boutique Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Bosphorus%20%26%20Old%20City%20Tour%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1700901742651-6b353164caf3?auto=format&fit=crop&w=900&q=80" alt="Qatar" /><span class="badge">4 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Doha, Qatar</div>
+          <h3>Doha City & Desert Escape</h3>
+          <p class="desc">Futuristic skylines, souqs and a golden dune safari at sunset.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ 5-Star Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Doha%20City%20%26%20Desert%20Escape%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1521327895744-46e309d005b4?auto=format&fit=crop&w=900&q=80" alt="Lebanon" /><span class="badge">5 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Beirut, Lebanon</div>
+          <h3>Beirut & Mountain Getaway</h3>
+          <p class="desc">Mediterranean coastline, historic souks and cedar-clad mountains.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Boutique Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Beirut%20%26%20Mountain%20Getaway%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="beach">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1546412414-e1885259563a?auto=format&fit=crop&w=900&q=80" alt="Dubai - UAE" /><span class="badge">6 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Dubai - UAE</div>
+          <h3>Full Emirates Beach & Safari Tour</h3>
+          <p class="desc">Beachfront resorts, desert dune bashing and a Burj Al Arab dinner.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Beach Resort</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Full%20Emirates%20Beach%20%26%20Safari%20Tour%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80" alt="France" /><span class="badge">4 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Paris, France</div>
+          <h3>City of Lights Getaway</h3>
+          <p class="desc">Boutique stays, fine dining and private museum tours.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Boutique Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20City%20of%20Lights%20Getaway%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="adventure">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=80" alt="Switzerland" /><span class="badge">7 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Switzerland</div>
+          <h3>Alpine Adventure Lodge</h3>
+          <p class="desc">Skiing, glacier hikes and luxury chalet living in the mountains.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Private Chalet</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Alpine%20Adventure%20Lodge%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=80" alt="Erbil Citadel" /><span class="badge">3 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Erbil, Kurdistan Region</div>
+          <h3>Erbil Citadel Heritage Walk</h3>
+          <p class="desc">Wander one of the world's oldest continuously inhabited settlements and its bustling bazaar.</p>
+          <div class="meta"><span>🏛 Guided Tours</span><span>★ Boutique Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Erbil%20Citadel%20Heritage%20Walk%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="adventure">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=80" alt="Amedi mountain village" /><span class="badge">4 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Amedi, Duhok</div>
+          <h3>Amedi Mountain Village Escape</h3>
+          <p class="desc">A cliffside historic town in the Kurdistan mountains, with cool air and dramatic views.</p>
+          <div class="meta"><span>🏔 Mountain Views</span><span>★ Guesthouse Stay</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Amedi%20Mountain%20Village%20Escape%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=900&q=80" alt="Sulaymaniyah" /><span class="badge">3 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Sulaymaniyah, Kurdistan</div>
+          <h3>Sulaymaniyah Culture & Cuisine Tour</h3>
+          <p class="desc">Museums, coffeehouses and a lively food scene in Kurdistan's cultural capital.</p>
+          <div class="meta"><span>🍽 Food Tour incl.</span><span>★ City Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Sulaymaniyah%20Culture%20%26%20Cuisine%20Tour%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="adventure">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=900&q=80" alt="Gali Ali Beg waterfall" /><span class="badge">2 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Rawanduz, Kurdistan</div>
+          <h3>Gali Ali Beg Waterfall Retreat</h3>
+          <p class="desc">Hike beside Kurdistan's most famous waterfall and stay in a mountain resort nearby.</p>
+          <div class="meta"><span>💧 Waterfall Hike</span><span>★ Mountain Resort</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Gali%20Ali%20Beg%20Waterfall%20Retreat%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="adventure">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80" alt="Petra, Jordan" /><span class="badge">6 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Amman, Jordan</div>
+          <h3>Petra & Amman Desert Discovery</h3>
+          <p class="desc">Explore the rose-red city of Petra and Amman's ancient citadel and souks.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Desert Camp</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Petra%20%26%20Amman%20Desert%20Discovery%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="beach">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80" alt="Muscat, Oman" /><span class="badge">5 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Muscat, Oman</div>
+          <h3>Omani Coast & Desert Escape</h3>
+          <p class="desc">Turquoise coastline by day, golden dunes by night in this varied Gulf getaway.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Beach Resort</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Omani%20Coast%20%26%20Desert%20Escape%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=80" alt="Baku, Azerbaijan" /><span class="badge">4 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Baku, Azerbaijan</div>
+          <h3>Baku Old City & Caspian Views</h3>
+          <p class="desc">Futuristic towers meet a UNESCO old town on the shores of the Caspian Sea.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Boutique Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Baku%20Old%20City%20%26%20Caspian%20Views%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="adventure">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?auto=format&fit=crop&w=900&q=80" alt="Marrakech, Morocco" /><span class="badge">6 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Marrakech, Morocco</div>
+          <h3>Marrakech Souks & Atlas Mountains</h3>
+          <p class="desc">Vibrant medina souks by day and a scenic Atlas Mountains excursion by day trip.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Riad Stay</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Marrakech%20Souks%20%26%20Atlas%20Mountains%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="beach">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?auto=format&fit=crop&w=900&q=80" alt="Santorini, Greece" /><span class="badge">5 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Santorini, Greece</div>
+          <h3>Santorini Sunset Getaway</h3>
+          <p class="desc">Whitewashed clifftop villages and unforgettable Aegean sunsets.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ Cliffside Suite</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Santorini%20Sunset%20Getaway%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="city">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1596386461350-326ccb383e9f?auto=format&fit=crop&w=900&q=80" alt="Kuala Lumpur, Malaysia" /><span class="badge">4 Nights</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Kuala Lumpur, Malaysia</div>
+          <h3>Kuala Lumpur Skyline Escape</h3>
+          <p class="desc">Twin towers, hawker food markets and rainforest day trips minutes from the city.</p>
+          <div class="meta"><span>✈ Flights incl.</span><span>★ 5-Star Hotel</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'm%20interested%20in%20the%20Kuala%20Lumpur%20Skyline%20Escape%20package.%20Could%20you%20share%20more%20details%3F" class="detail" target="_blank" rel="noopener noreferrer">View Package</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Plan a bespoke journey</h2>
+    <p>Tell us your dream trip and our travel concierge will craft it for you.</p>
+    <a href="contact.html" class="btn btn-solid">Talk to a Concierge</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="word">TABLO</div>
+        <p>One destination for properties, travel and cars. Endless possibilities, exceptional experiences.</p>
+        <h5>Follow Us</h5>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=61570019833830" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          
+          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="properties.html">Properties</a></li><li><a href="travel.html">Travel</a></li><li><a href="cars.html">Cars</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h5>Quick Links</h5><ul><li><a href="about.html">About Us</a></li><li><a href="travel.html">Book a Ticket</a></li><li><a href="cars.html">Take an Appointment</a></li><li><a href="properties.html">Real Estate Services</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li><li><a href="tel:+9647502651919">(964) 750 265 1919</a></li><li><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Iraq · Erbil · Dream City</a></li></ul></div>
+    </div>
+    <div class="copyright"><span>© 2026 Created by URVEX Company</span><span>One Destination. Endless Possibilities.</span></div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/9647502651919?text=Hello%20Tablo%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.383 3 4 8.383 4 15c0 2.386.7 4.605 1.905 6.472L4 29l7.72-1.865A11.94 11.94 0 0 0 16.001 27C22.617 27 28 21.617 28 15S22.617 3 16.001 3zm0 21.818c-1.98 0-3.86-.52-5.49-1.474l-.394-.233-4.584 1.107 1.129-4.474-.256-.407A9.77 9.77 0 0 1 6.182 15c0-5.418 4.401-9.818 9.819-9.818 5.417 0 9.818 4.4 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818zm5.386-7.36c-.295-.148-1.746-.862-2.017-.96-.27-.099-.467-.148-.664.148-.196.295-.76.96-.932 1.157-.172.196-.343.222-.638.074-.295-.148-1.246-.459-2.373-1.463-.877-.782-1.469-1.749-1.641-2.044-.172-.295-.018-.454.13-.601.134-.133.295-.344.442-.516.148-.172.196-.295.295-.492.098-.196.049-.369-.025-.517-.074-.148-.664-1.6-.91-2.192-.24-.577-.484-.5-.664-.51l-.566-.01c-.196 0-.516.074-.786.369-.27.295-1.03 1.007-1.03 2.455s1.055 2.847 1.202 3.043c.148.196 2.077 3.172 5.034 4.448.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.085 1.746-.714 1.992-1.404.246-.69.246-1.281.172-1.404-.074-.123-.27-.196-.566-.344z"/></svg>
+</a>
+
+<script src="i18n-data.js"></script>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

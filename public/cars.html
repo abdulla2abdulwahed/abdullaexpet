@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cars — TABLO</title>
+<meta name="description" content="Find, compare and drive your dream car with Tablo — SUV and sedan rentals and sales." />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header id="header" class="solid">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="tablo-icon.png" class="brand-icon" alt="" /><div><div class="word">TABLO</div><div class="sub">PROPERTIES · TRAVEL · CARS</div></div></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="properties.html">Properties</a></li>
+        <li><a href="travel.html">Travel</a></li>
+        <li><a href="cars.html" class="active">Cars</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      <a href="login.html" class="icon-btn" id="accountLink" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=80')">
+  <div class="eyebrow">Cars</div>
+  <h1>Drive Your Dream Car</h1>
+  <p>Find, compare and drive — reliable SUVs and sedans for every journey.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> / Cars</div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar" data-filter-group data-target="#carGrid">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="suv">SUV</button>
+      <button class="chip" data-filter="sedan">Sedan</button>
+    </div>
+
+    <div class="grid-3" id="carGrid">
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1777015287010-9ce336660dab?auto=format&fit=crop&w=900&q=80" alt="Haval" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Haval</div>
+          <h3>Haval H6</h3>
+          <p class="desc">A well-equipped family SUV with a smooth ride and modern tech.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 9.5s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Haval%20H6.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1506015391300-4802dc74de2e?auto=format&fit=crop&w=900&q=80" alt="Jeep Wrangler" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Jeep</div>
+          <h3>Jeep Wrangler</h3>
+          <p class="desc">Rugged, capable and built for adventure on or off the road.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 7.6s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Jeep%20Wrangler.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1511527844068-006b95d162c2?auto=format&fit=crop&w=900&q=80" alt="Jeep Grand Cherokee" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Jeep</div>
+          <h3>Jeep Grand Cherokee</h3>
+          <p class="desc">A refined SUV that pairs everyday comfort with serious capability.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 6.8s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Jeep%20Grand%20Cherokee.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="sedan">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=900&q=80" alt="Nissan Sentra" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Nissan</div>
+          <h3>Nissan Sentra</h3>
+          <p class="desc">An efficient, comfortable sedan ideal for everyday city driving.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 9.0s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Nissan%20Sentra.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1650530579355-7ad9d4766043?auto=format&fit=crop&w=900&q=80" alt="Toyota Land Cruiser" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Toyota</div>
+          <h3>Toyota Land Cruiser</h3>
+          <p class="desc">Legendary durability and off-road prowess in a premium package.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 8.7s</span><span>Automatic</span><span>7 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Toyota%20Land%20Cruiser.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1693314515348-ce21281e8520?auto=format&fit=crop&w=900&q=80" alt="Nissan Pathfinder" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Nissan</div>
+          <h3>Nissan Pathfinder</h3>
+          <p class="desc">A spacious family SUV with confident handling and three rows of room.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 7.9s</span><span>Automatic</span><span>7 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Nissan%20Pathfinder.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="sedan">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=900&q=80" alt="Toyota Corolla" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Toyota</div>
+          <h3>Toyota Corolla</h3>
+          <p class="desc">A dependable, fuel-efficient sedan that's a favourite for everyday driving.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 10.2s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Toyota%20Corolla.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="sedan">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=80" alt="Toyota Camry" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Toyota</div>
+          <h3>Toyota Camry</h3>
+          <p class="desc">A refined mid-size sedan with a smooth ride and generous cabin space.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 8.4s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Toyota%20Camry.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="sedan">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=80" alt="Hyundai Elantra" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Hyundai</div>
+          <h3>Hyundai Elantra</h3>
+          <p class="desc">A stylish, well-equipped compact sedan that's easy on fuel and easy to park.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 9.6s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Hyundai%20Elantra.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="sedan">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80" alt="Nissan Altima" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Nissan</div>
+          <h3>Nissan Altima</h3>
+          <p class="desc">A comfortable, tech-forward sedan built for longer highway journeys.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 8.9s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Nissan%20Altima.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="sedan">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80" alt="Kia Cerato" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Kia</div>
+          <h3>Kia Cerato</h3>
+          <p class="desc">A sharp-looking, well-priced sedan with a long warranty for peace of mind.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 10.0s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Kia%20Cerato.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80" alt="Toyota Prado" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Toyota</div>
+          <h3>Toyota Prado</h3>
+          <p class="desc">A rugged, go-anywhere SUV with a comfortable cabin and strong resale value.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 9.9s</span><span>Automatic</span><span>7 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Toyota%20Prado.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1568844293986-8d0400bd4745?auto=format&fit=crop&w=900&q=80" alt="Kia Sportage" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Kia</div>
+          <h3>Kia Sportage</h3>
+          <p class="desc">A compact SUV with a bold design and a well-equipped, modern interior.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 9.1s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Kia%20Sportage.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" alt="Hyundai Tucson" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Hyundai</div>
+          <h3>Hyundai Tucson</h3>
+          <p class="desc">A practical, comfortable SUV with plenty of driver-assistance tech.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 9.3s</span><span>Automatic</span><span>5 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Hyundai%20Tucson.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=80" alt="Chevrolet Tahoe" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">Chevrolet</div>
+          <h3>Chevrolet Tahoe</h3>
+          <p class="desc">A full-size American SUV with commanding presence and three rows of seating.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 7.9s</span><span>Automatic</span><span>8 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20Chevrolet%20Tahoe.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+
+      <article class="listing" data-cat="suv">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=900&q=80" alt="GMC Yukon" /><span class="badge">For Rent</span><button class="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
+        <div class="body">
+          <div class="loc">GMC</div>
+          <h3>GMC Yukon</h3>
+          <p class="desc">A spacious, powerful SUV built for big families and long-distance comfort.</p>
+          <div class="meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0–100 in 7.6s</span><span>Automatic</span><span>8 Seats</span></div>
+          <div class="foot no-price"><a href="https://wa.me/9647502651919?text=Hi%2C%20I'd%20like%20to%20reserve%20the%20GMC%20Yukon.%20Is%20it%20available%3F" class="detail" target="_blank" rel="noopener noreferrer">Reserve</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <h2>Sell or list your vehicle</h2>
+    <p>Reach serious buyers and renters through Tablo's trusted marketplace.</p>
+    <a href="contact.html" class="btn btn-solid">List a Car</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="word">TABLO</div>
+        <p>One destination for properties, travel and cars. Endless possibilities, exceptional experiences.</p>
+        <h5>Follow Us</h5>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=61570019833830" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      
+          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="properties.html">Properties</a></li><li><a href="travel.html">Travel</a></li><li><a href="cars.html">Cars</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h5>Quick Links</h5><ul><li><a href="about.html">About Us</a></li><li><a href="travel.html">Book a Ticket</a></li><li><a href="cars.html">Take an Appointment</a></li><li><a href="properties.html">Real Estate Services</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li><li><a href="tel:+9647502651919">(964) 750 265 1919</a></li><li><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Iraq · Erbil · Dream City</a></li></ul></div>
+    </div>
+    <div class="copyright"><span>© 2026 Created by URVEX Company</span><span>One Destination. Endless Possibilities.</span></div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/9647502651919?text=Hello%20Tablo%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.383 3 4 8.383 4 15c0 2.386.7 4.605 1.905 6.472L4 29l7.72-1.865A11.94 11.94 0 0 0 16.001 27C22.617 27 28 21.617 28 15S22.617 3 16.001 3zm0 21.818c-1.98 0-3.86-.52-5.49-1.474l-.394-.233-4.584 1.107 1.129-4.474-.256-.407A9.77 9.77 0 0 1 6.182 15c0-5.418 4.401-9.818 9.819-9.818 5.417 0 9.818 4.4 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818zm5.386-7.36c-.295-.148-1.746-.862-2.017-.96-.27-.099-.467-.148-.664.148-.196.295-.76.96-.932 1.157-.172.196-.343.222-.638.074-.295-.148-1.246-.459-2.373-1.463-.877-.782-1.469-1.749-1.641-2.044-.172-.295-.018-.454.13-.601.134-.133.295-.344.442-.516.148-.172.196-.295.295-.492.098-.196.049-.369-.025-.517-.074-.148-.664-1.6-.91-2.192-.24-.577-.484-.5-.664-.51l-.566-.01c-.196 0-.516.074-.786.369-.27.295-1.03 1.007-1.03 2.455s1.055 2.847 1.202 3.043c.148.196 2.077 3.172 5.034 4.448.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.085 1.746-.714 1.992-1.404.246-.69.246-1.281.172-1.404-.074-.123-.27-.196-.566-.344z"/></svg>
+</a>
+
+<script src="i18n-data.js"></script>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
