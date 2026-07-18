@@ -137,6 +137,7 @@
   .login-row .lr-time { color: var(--muted); font-size: 12px; min-width: 96px; }
   .login-row .lr-kind { min-width: 100px; color: var(--gold-light); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
   .login-row .lr-id { flex: 1; min-width: 160px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .login-row .lr-phone { color: var(--muted); font-size: 12px; min-width: 110px; font-variant-numeric: tabular-nums; }
   .login-row .lr-ip { color: var(--muted); font-size: 12px; min-width: 100px; font-variant-numeric: tabular-nums; }
   .status-badge {
     display: inline-block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
@@ -404,7 +405,13 @@
           </div>
         </div>
 
-        <div class="section-title">Recent Logins</div>
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <div class="section-title" style="margin-bottom:16px;">Recent Logins</div>
+          <button class="row-del" id="clearLoginsBtn" type="button" style="width:auto; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            Delete All
+          </button>
+        </div>
         <div class="login-table" id="loginsTable"></div>
       </section>
 
@@ -588,7 +595,7 @@
 <!-- ===== Confirm dialog ===== -->
 <div class="modal-overlay confirm-modal" id="confirmModal">
   <div class="modal">
-    <div class="modal-head"><h3>Delete Post</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-head"><h3>Confirm</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body">
       <p id="confirmMessage">Delete this post? This cannot be undone.</p>
       <div class="confirm-actions">

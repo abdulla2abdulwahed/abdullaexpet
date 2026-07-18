@@ -70,7 +70,7 @@ function router() {
     users.push(user);
     await writeUsers(users);
 
-    analytics.recordLogin('customer_signup', user.email, true, req.ip);
+    analytics.recordLogin('customer_signup', user.email, true, req.ip, user.phone);
     req.session.userId = user.id;
     res.status(201).json({ ok: true, user: publicUser(user) });
   });
@@ -87,11 +87,11 @@ function router() {
     }
     const match = await bcrypt.compare(String(password), user.passwordHash);
     if (!match) {
-      analytics.recordLogin('customer_login', user.email, false, req.ip);
+      analytics.recordLogin('customer_login', user.email, false, req.ip, user.phone);
       return res.status(401).json({ ok: false, error: 'Incorrect email or password' });
     }
 
-    analytics.recordLogin('customer_login', user.email, true, req.ip);
+    analytics.recordLogin('customer_login', user.email, true, req.ip, user.phone);
     req.session.userId = user.id;
     res.json({ ok: true, user: publicUser(user) });
   });

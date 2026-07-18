@@ -137,6 +137,11 @@ app.get('/api/admin/analytics', requireAdmin, (req, res) => {
   res.json({ ok: true, stats: analytics.getStats() });
 });
 
+app.delete('/api/admin/analytics/logins', requireAdmin, async (req, res) => {
+  await analytics.clearLogins();
+  res.json({ ok: true });
+});
+
 app.post('/api/admin/logout', (req, res) => {
   req.session.destroy(() => res.json({ ok: true }));
 });

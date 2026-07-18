@@ -39,11 +39,15 @@ function recordVisit(pagePath, ip) {
 }
 
 // kind: 'admin_login' | 'customer_login' | 'customer_signup'
-function recordLogin(kind, identifier, success, ip) {
+function recordLogin(kind, identifier, success, ip, phone) {
   const logins = readJSON(LOGINS_PATH, []);
-  logins.push({ kind, identifier: identifier || '', success: !!success, ip: ip || '', ts: Date.now() });
+  logins.push({ kind, identifier: identifier || '', success: !!success, ip: ip || '', phone: phone || '', ts: Date.now() });
   if (logins.length > MAX_LOGINS) logins.splice(0, logins.length - MAX_LOGINS);
   writeLogins(logins);
+}
+
+function clearLogins() {
+  return writeLogins([]);
 }
 
 function startOfToday() {
@@ -96,4 +100,4 @@ function getStats() {
   };
 }
 
-module.exports = { recordVisit, recordLogin, getStats };
+module.exports = { recordVisit, recordLogin, clearLogins, getStats };

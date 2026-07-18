@@ -331,7 +331,7 @@
 
     const loginsTable = document.getElementById('loginsTable');
     const headRow = `<div class="login-row t-head">
-      <div class="lr-time">Time</div><div class="lr-kind">Type</div><div class="lr-id">Account</div><div class="lr-ip">IP</div><div>Status</div>
+      <div class="lr-time">Time</div><div class="lr-kind">Type</div><div class="lr-id">Account</div><div class="lr-phone">Phone</div><div class="lr-ip">IP</div><div>Status</div>
     </div>`;
     if (!s.recentLogins.length) {
       loginsTable.innerHTML = headRow + `<div class="login-row"><div style="color:var(--muted);font-size:13px;">No login activity yet.</div></div>`;
@@ -341,12 +341,28 @@
           <div class="lr-time">${timeAgo(l.ts)}</div>
           <div class="lr-kind">${KIND_LABEL[l.kind] || l.kind}</div>
           <div class="lr-id">${escapeHtml(l.identifier || '—')}</div>
+          <div class="lr-phone">${escapeHtml(l.phone || '—')}</div>
           <div class="lr-ip">${escapeHtml(l.ip || '—')}</div>
           <span class="status-badge ${l.success ? 'ok' : 'fail'}">${l.success ? 'Success' : 'Failed'}</span>
         </div>`).join('');
     }
     if (window.tabloTranslate) window.tabloTranslate();
   }
+
+  const clearLoginsBtn = document.getElementById('clearLoginsBtn');
+  clearLoginsBtn.addEventListener('click', async () => {
+    const ok = await confirmDialog('Delete all login history? This cannot be undone.');
+    if (!ok) return;
+    const res = await fetch('/api/admin/analytics/logins', { method: 'DELETE' });
+    if (res.status === 401) return showLogin('Session expired, please log in again.');
+    const data = await res.json();
+    if (data.ok) {
+      toast('Login history cleared');
+      loadAnalytics();
+    } else {
+      toast(data.error || 'Could not clear login history', 'error');
+    }
+  });
 
   async function handleDelete(type, id) {
     const ok = await confirmDialog('Delete this post? This cannot be undone.');
