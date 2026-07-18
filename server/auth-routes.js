@@ -4,6 +4,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 
 const { readUsers, writeUsers, publicUser } = require('./users-db');
+const analytics = require('./analytics');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const GENDERS = ['male', 'female', 'other', 'prefer_not_to_say'];
@@ -69,6 +70,7 @@ function router() {
     users.push(user);
     await writeUsers(users);
 
+    analytics.recordLogin('customer_signup', user.email, true, req.ip);
     req.session.userId = user.id;
     res.status(201).json({ ok: true, user: publicUser(user) });
   });
@@ -80,11 +82,16 @@ function router() {
     const users = readUsers();
     const user = findByEmail(users, email);
     if (!user || !user.passwordHash) {
+      analytics.recordLogin('customer_login', String(email).trim().toLowerCase(), false, req.ip);
       return res.status(401).json({ ok: false, error: 'Incorrect email or password' });
     }
     const match = await bcrypt.compare(String(password), user.passwordHash);
-    if (!match) return res.status(401).json({ ok: false, error: 'Incorrect email or password' });
+    if (!match) {
+      analytics.recordLogin('customer_login', user.email, false, req.ip);
+      return res.status(401).json({ ok: false, error: 'Incorrect email or password' });
+    }
 
+    analytics.recordLogin('customer_login', user.email, true, req.ip);
     req.session.userId = user.id;
     res.json({ ok: true, user: publicUser(user) });
   });

@@ -1,6 +1,7 @@
 (function () {
   const TYPES = ['blog', 'property', 'travel', 'car'];
   const TYPE_LABEL = { blog: 'Blog Post', property: 'Property', travel: 'Travel Package', car: 'Car' };
+  const KIND_LABEL = { admin_login: 'Admin', customer_login: 'Customer', customer_signup: 'Sign Up' };
 
   const loginView = document.getElementById('loginView');
   const appShell = document.getElementById('appShell');
@@ -153,10 +154,12 @@
       pageTitle.textContent = 'Dashboard';
       newBtn.style.display = 'none';
       loadRecent();
+      loadAnalytics();
     } else {
       pageTitle.textContent = document.querySelector(`.view[data-view="${key}"] h2`).textContent;
       newBtn.style.display = '';
       newBtnLabel.textContent = `New ${TYPE_LABEL[key]}`;
+      newBtn.setAttribute('aria-label', `New ${TYPE_LABEL[key]}`);
       loadList(key);
     }
     if (window.tabloTranslate) window.tabloTranslate();
@@ -271,6 +274,58 @@
     container.querySelectorAll('.t-row[data-id]').forEach((row, i) => {
       row.querySelector('.row-del').addEventListener('click', () => handleDelete(recent[i].__type, row.dataset.id));
     });
+    if (window.tabloTranslate) window.tabloTranslate();
+  }
+
+  async function loadAnalytics() {
+    const res = await fetch('/api/admin/analytics');
+    if (res.status === 401) { showLogin('Session expired, please log in again.'); return; }
+    const data = await res.json();
+    if (!data.ok) return;
+    const s = data.stats;
+
+    document.getElementById('statVisitsToday').textContent = s.visitsToday;
+    document.getElementById('statTotalVisits').textContent = s.totalVisits;
+    document.getElementById('statUniqueVisitors').textContent = s.uniqueVisitors7d;
+    document.getElementById('statLoginsToday').textContent = s.loginsToday;
+
+    const chart = document.getElementById('visitsChart');
+    const max = Math.max(1, ...s.days.map((d) => d.count));
+    chart.innerHTML = s.days.map((d) => `
+      <div class="chart-bar" title="${d.label}: ${d.count} visit${d.count === 1 ? '' : 's'}">
+        <div class="fill" style="height:${Math.round((d.count / max) * 100)}%"></div>
+        <div class="lbl">${d.label}</div>
+      </div>`).join('');
+
+    const topPages = document.getElementById('topPagesList');
+    if (!s.topPages.length) {
+      topPages.innerHTML = `<p style="color:var(--muted);font-size:13px;">No visits recorded yet.</p>`;
+    } else {
+      const pmax = Math.max(1, ...s.topPages.map((p) => p.count));
+      topPages.innerHTML = s.topPages.map((p) => `
+        <div class="tp-row">
+          <div class="tp-path">${escapeHtml(p.path)}</div>
+          <div class="tp-bar-wrap"><div class="tp-bar" style="width:${Math.round((p.count / pmax) * 100)}%"></div></div>
+          <div class="tp-count">${p.count}</div>
+        </div>`).join('');
+    }
+
+    const loginsTable = document.getElementById('loginsTable');
+    const headRow = `<div class="login-row t-head">
+      <div class="lr-time">Time</div><div class="lr-kind">Type</div><div class="lr-id">Account</div><div class="lr-ip">IP</div><div>Status</div>
+    </div>`;
+    if (!s.recentLogins.length) {
+      loginsTable.innerHTML = headRow + `<div class="login-row"><div style="color:var(--muted);font-size:13px;">No login activity yet.</div></div>`;
+    } else {
+      loginsTable.innerHTML = headRow + s.recentLogins.map((l) => `
+        <div class="login-row">
+          <div class="lr-time">${timeAgo(l.ts)}</div>
+          <div class="lr-kind">${KIND_LABEL[l.kind] || l.kind}</div>
+          <div class="lr-id">${escapeHtml(l.identifier || '—')}</div>
+          <div class="lr-ip">${escapeHtml(l.ip || '—')}</div>
+          <span class="status-badge ${l.success ? 'ok' : 'fail'}">${l.success ? 'Success' : 'Failed'}</span>
+        </div>`).join('');
+    }
     if (window.tabloTranslate) window.tabloTranslate();
   }
 

@@ -10,7 +10,8 @@ function emptyDB() {
 
 function readDB() {
   if (!fs.existsSync(DB_PATH)) {
-    writeDB(emptyDB());
+    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+    fs.writeFileSync(DB_PATH, JSON.stringify(emptyDB(), null, 2), 'utf8');
   }
   const raw = fs.readFileSync(DB_PATH, 'utf8');
   try {

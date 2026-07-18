@@ -10,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const { readDB, writeDB, TYPES } = require('./db');
 const { SCHEMA } = require('./schema');
 const authRoutes = require('./auth-routes');
+const analytics = require('./analytics');
 
 const ENV_PATH = path.join(__dirname, '.env');
 ensureEnvFile();
@@ -64,6 +65,18 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+// Page-view tracking for the admin analytics dashboard. Only real page loads
+// count — every page on the public site is a bare path or ends in .html, so
+// this naturally excludes API calls, uploads, and static assets (css/js/img)
+// without needing an explicit exclude list. The admin panel itself is
+// excluded so the owner's own visits don't skew visitor stats.
+app.use((req, res, next) => {
+  if (req.method === 'GET' && req.path !== '/tabloadmin' && (req.path === '/' || req.path.endsWith('.html'))) {
+    analytics.recordVisit(req.path, req.ip);
+  }
+  next();
+});
+
 const loginLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
   limit: 10,
@@ -112,10 +125,16 @@ function timingSafeEqual(a, b) {
 app.post('/api/admin/login', loginLimiter, (req, res) => {
   const { password } = req.body || {};
   if (!password || !timingSafeEqual(password, process.env.ADMIN_PASSWORD)) {
+    analytics.recordLogin('admin_login', 'admin', false, req.ip);
     return res.status(401).json({ ok: false, error: 'Incorrect password' });
   }
+  analytics.recordLogin('admin_login', 'admin', true, req.ip);
   req.session.isAdmin = true;
   res.json({ ok: true });
+});
+
+app.get('/api/admin/analytics', requireAdmin, (req, res) => {
+  res.json({ ok: true, stats: analytics.getStats() });
 });
 
 app.post('/api/admin/logout', (req, res) => {
