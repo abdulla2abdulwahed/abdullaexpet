@@ -214,9 +214,9 @@ header.scrolled, header.solid {
 .search-tabs button {
   position: relative; overflow: hidden;
   flex: 1; color: var(--text); background: rgba(10,10,10,0.92);
-  border: none; cursor: pointer; padding: 16px 10px; font-family: 'Jost', sans-serif;
+  border: none; cursor: pointer; padding: 14px 10px; font-family: 'Jost', sans-serif;
   font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
-  display: flex; align-items: center; justify-content: center; gap: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   transition: color 0.3s; backdrop-filter: blur(4px);
   font-weight: 500;
 }

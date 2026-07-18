@@ -2,6 +2,19 @@
   const TYPES = ['blog', 'property', 'travel', 'car'];
   const TYPE_LABEL = { blog: 'Blog Post', property: 'Property', travel: 'Travel Package', car: 'Car' };
   const KIND_LABEL = { admin_login: 'Admin', customer_login: 'Customer', customer_signup: 'Sign Up' };
+  const PAGE_LABEL = {
+    '/': 'Home',
+    '/index.html': 'Home',
+    '/properties.html': 'Properties',
+    '/travel.html': 'Travel',
+    '/cars.html': 'Cars',
+    '/blog.html': 'Blog',
+    '/about.html': 'About Us',
+    '/contact.html': 'Contact',
+    '/login.html': 'Log In',
+    '/signup.html': 'Sign Up',
+    '/profile.html': 'My Profile'
+  };
 
   const loginView = document.getElementById('loginView');
   const appShell = document.getElementById('appShell');
@@ -301,12 +314,18 @@
     if (!s.topPages.length) {
       topPages.innerHTML = `<p style="color:var(--muted);font-size:13px;">No visits recorded yet.</p>`;
     } else {
-      const pmax = Math.max(1, ...s.topPages.map((p) => p.count));
-      topPages.innerHTML = s.topPages.map((p) => `
+      const byLabel = {};
+      s.topPages.forEach((p) => {
+        const label = PAGE_LABEL[p.path] || p.path;
+        byLabel[label] = (byLabel[label] || 0) + p.count;
+      });
+      const merged = Object.entries(byLabel).sort((a, b) => b[1] - a[1]);
+      const pmax = Math.max(1, ...merged.map(([, count]) => count));
+      topPages.innerHTML = merged.map(([label, count]) => `
         <div class="tp-row">
-          <div class="tp-path">${escapeHtml(p.path)}</div>
-          <div class="tp-bar-wrap"><div class="tp-bar" style="width:${Math.round((p.count / pmax) * 100)}%"></div></div>
-          <div class="tp-count">${p.count}</div>
+          <div class="tp-path">${escapeHtml(label)}</div>
+          <div class="tp-bar-wrap"><div class="tp-bar" style="width:${Math.round((count / pmax) * 100)}%"></div></div>
+          <div class="tp-count">${count}</div>
         </div>`).join('');
     }
 
