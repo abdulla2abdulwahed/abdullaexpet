@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Admin — TABLO</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" type="image/png" href="tablo-icon.png" />
 <link rel="stylesheet" href="style.css" />
@@ -161,7 +161,7 @@
   /* ---------- Data table ---------- */
   .data-table { border: 1px solid var(--card-line); background: var(--black-2); }
   .data-table .t-row {
-    display: grid; grid-template-columns: 60px 1.6fr 1fr 110px 80px; gap: 16px; align-items: center;
+    display: grid; grid-template-columns: 60px 1.6fr 1fr 110px 96px; gap: 16px; align-items: center;
     padding: 13px 20px; border-bottom: 1px solid var(--card-line);
   }
   .data-table .t-row:last-child { border-bottom: none; }
@@ -175,12 +175,15 @@
     display: inline-block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--gold-light); border: 1px solid var(--line); padding: 3px 9px; border-radius: 20px;
   }
-  .row-del {
+  .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .row-del, .row-edit {
     border: 1px solid rgba(226,101,101,0.4); color: #e26565; background: transparent;
-    padding: 7px 9px; cursor: pointer; border-radius: 6px; display: grid; place-items: center; transition: all 0.2s;
+    padding: 7px 8px; cursor: pointer; border-radius: 6px; display: grid; place-items: center; transition: all 0.2s;
   }
-  .row-del svg { width: 15px; height: 15px; }
+  .row-del svg, .row-edit svg { width: 15px; height: 15px; }
   .row-del:hover { background: #e26565; color: #1a0a0a; border-color: #e26565; }
+  .row-edit { border-color: var(--line); color: var(--gold-light); }
+  .row-edit:hover { background: var(--gold-light); color: #1a0a0a; border-color: var(--gold-light); }
   .empty-state { padding: 60px 20px; text-align: center; color: var(--muted); }
   .empty-state svg { width: 36px; height: 36px; margin: 0 auto 14px; opacity: 0.5; }
   .empty-state p { font-size: 14px; }
@@ -213,6 +216,21 @@
     border: 1px solid var(--card-line); flex-shrink: 0; display: none;
   }
   .img-drop input[type=file] { flex: 1; }
+  .img-drop.multi { flex-direction: column; align-items: stretch; gap: 10px; }
+  .prev-multi { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prev-multi img {
+    width: 64px; height: 64px; border-radius: 6px; object-fit: cover; background: #000;
+    border: 1px solid var(--card-line);
+  }
+
+  /* video preview */
+  .vid-drop { display: flex; align-items: center; gap: 14px; }
+  .vid-drop .prev {
+    width: 84px; height: 64px; border-radius: 6px; object-fit: cover; background: #000;
+    border: 1px solid var(--card-line); flex-shrink: 0; display: none;
+  }
+  .vid-drop input[type=file] { flex: 1; }
+  .field .hint { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
 
   .submit-row { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
   .submit-row .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
@@ -251,7 +269,7 @@
     .main { margin-left: 0; }
     .sidebar-toggle { display: grid; }
     .stat-grid { grid-template-columns: 1fr 1fr; }
-    .data-table .t-row { grid-template-columns: 44px 1fr auto 40px; gap: 10px; }
+    .data-table .t-row { grid-template-columns: 44px 1fr auto 72px; gap: 10px; }
     .t-sub, .t-time { display: none; }
   }
   @media (max-width: 560px) {
@@ -469,8 +487,14 @@
         </div>
         <div class="field"><label>Excerpt</label><textarea name="excerpt" required></textarea></div>
         <div class="field">
-          <label>Cover Image</label>
-          <div class="img-drop"><img class="prev" /><input type="file" name="image" accept="image/*" /></div>
+          <label>Cover Images (up to 8)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
+          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
+          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Post</span></button>
@@ -507,8 +531,14 @@
           <div class="field"><label>Size</label><input name="sqft" placeholder="2,400 sqft" /></div>
         </div>
         <div class="field">
-          <label>Photo</label>
-          <div class="img-drop"><img class="prev" /><input type="file" name="image" accept="image/*" /></div>
+          <label>Photos (up to 8)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
+          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
+          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Property</span></button>
@@ -543,8 +573,14 @@
           <div class="field"><label>Meta 2</label><input name="meta2" placeholder="★ 5-Star Hotel" /></div>
         </div>
         <div class="field">
-          <label>Photo</label>
-          <div class="img-drop"><img class="prev" /><input type="file" name="image" accept="image/*" /></div>
+          <label>Photos (up to 8)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
+          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
+          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Package</span></button>
@@ -567,6 +603,12 @@
             <select name="category" required>
               <option value="suv">SUV</option>
               <option value="sedan">Sedan</option>
+              <option value="hatchback">Hatchback</option>
+              <option value="coupe">Coupe</option>
+              <option value="convertible">Convertible</option>
+              <option value="pickup">Pickup Truck</option>
+              <option value="van">Van/Minivan</option>
+              <option value="luxury">Luxury/Sports</option>
             </select>
           </div>
           <div class="field"><label>Badge (e.g. "For Rent")</label><input name="badge" placeholder="For Rent" /></div>
@@ -579,8 +621,14 @@
           <div class="field"><label>Seats</label><input name="seats" placeholder="5 Seats" /></div>
         </div>
         <div class="field">
-          <label>Photo</label>
-          <div class="img-drop"><img class="prev" /><input type="file" name="image" accept="image/*" /></div>
+          <label>Photos (up to 8)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
+          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
+          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Car</span></button>

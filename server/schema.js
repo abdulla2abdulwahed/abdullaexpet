@@ -17,7 +17,7 @@ const SCHEMA = {
     fields: ['title', 'category', 'location', 'description', 'badge', 'meta1', 'meta2']
   },
   car: {
-    categories: ['suv', 'sedan'],
+    categories: ['suv', 'sedan', 'hatchback', 'coupe', 'convertible', 'pickup', 'van', 'luxury'],
     required: ['title', 'category', 'brand', 'description'],
     fields: ['title', 'category', 'brand', 'description', 'badge', 'accel', 'transmission', 'seats']
   }

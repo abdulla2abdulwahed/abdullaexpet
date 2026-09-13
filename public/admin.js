@@ -180,8 +180,6 @@
 
   navItems.forEach((item) => item.addEventListener('click', () => setSection(item.dataset.section)));
   sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
-  newBtn.addEventListener('click', () => openModal(document.getElementById(`modal-${currentSection}`)));
-
   // ---------- Data loading ----------
   async function fetchType(type) {
     const res = await fetch(`/api/posts/${type}`);
@@ -224,22 +222,29 @@
     </div>`;
   }
 
+  function thumbFor(type, post) {
+    const src = (post.images && post.images[0]) || post.image;
+    return src ? `<img class="thumb-sm" src="${src}" alt="">` : `<div class="thumb-sm"></div>`;
+  }
+
   function rowHtml(type, post) {
-    const img = post.image
-      ? `<img class="thumb-sm" src="${post.image}" alt="">`
-      : `<div class="thumb-sm"></div>`;
     return `
       <div class="t-row" data-id="${post.id}">
-        ${img}
+        ${thumbFor(type, post)}
         <div>
           <div class="t-title">${escapeHtml(post.title)}</div>
           <div class="t-sub">${escapeHtml(subtitleFor(type, post))}</div>
         </div>
         <div><span class="t-badge">${escapeHtml(categoryFor(type, post))}</span></div>
         <div class="t-time">${timeAgo(post.createdAt)}</div>
-        <button class="row-del" type="button" aria-label="Delete">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-        </button>
+        <div class="row-actions">
+          <button class="row-edit" type="button" aria-label="Edit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          </button>
+          <button class="row-del" type="button" aria-label="Delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          </button>
+        </div>
       </div>`;
   }
 
@@ -262,8 +267,9 @@
       return;
     }
     container.innerHTML = HEAD_ROW + posts.map((p) => rowHtml(type, p)).join('');
-    container.querySelectorAll('.t-row[data-id]').forEach((row) => {
+    container.querySelectorAll('.t-row[data-id]').forEach((row, i) => {
       row.querySelector('.row-del').addEventListener('click', () => handleDelete(type, row.dataset.id));
+      row.querySelector('.row-edit').addEventListener('click', () => openEditModal(type, posts[i]));
     });
     if (window.tabloTranslate) window.tabloTranslate();
   }
@@ -286,6 +292,7 @@
     container.innerHTML = HEAD_ROW + recent.map((p) => rowHtml(p.__type, p)).join('');
     container.querySelectorAll('.t-row[data-id]').forEach((row, i) => {
       row.querySelector('.row-del').addEventListener('click', () => handleDelete(recent[i].__type, row.dataset.id));
+      row.querySelector('.row-edit').addEventListener('click', () => openEditModal(recent[i].__type, recent[i]));
     });
     if (window.tabloTranslate) window.tabloTranslate();
   }
@@ -380,22 +387,94 @@
     }
   }
 
-  // ---------- Image preview ----------
-  document.querySelectorAll('.img-drop input[type=file]').forEach((input) => {
-    const prev = input.previousElementSibling;
+  // ---------- Image preview (multi — photo gallery) ----------
+  document.querySelectorAll('.img-drop.multi input[type=file]').forEach((input) => {
+    const prevMulti = input.previousElementSibling;
     input.addEventListener('change', () => {
-      const file = input.files[0];
-      if (!file) { prev.style.display = 'none'; return; }
-      const reader = new FileReader();
-      reader.onload = () => { prev.src = reader.result; prev.style.display = 'block'; };
-      reader.readAsDataURL(file);
+      prevMulti.innerHTML = '';
+      Array.from(input.files).forEach((file) => {
+        const img = document.createElement('img');
+        const reader = new FileReader();
+        reader.onload = () => { img.src = reader.result; };
+        reader.readAsDataURL(file);
+        prevMulti.appendChild(img);
+      });
     });
   });
 
-  // ---------- Forms ----------
+  // ---------- Video preview ----------
+  document.querySelectorAll('.vid-drop input[type=file]').forEach((input) => {
+    const prev = input.previousElementSibling;
+    input.addEventListener('change', () => {
+      const file = input.files[0];
+      if (!file) { prev.removeAttribute('src'); prev.style.display = 'none'; return; }
+      if (prev.dataset.blobUrl) URL.revokeObjectURL(prev.dataset.blobUrl);
+      const url = URL.createObjectURL(file);
+      prev.dataset.blobUrl = url;
+      prev.src = url;
+      prev.style.display = 'block';
+    });
+  });
+
+  // ---------- Forms (Add / Edit) ----------
+  function resetForm(type) {
+    const form = document.getElementById(`form-${type}`);
+    form.reset();
+    delete form.dataset.editId;
+    const prevMulti = form.querySelector('.prev-multi');
+    if (prevMulti) prevMulti.innerHTML = '';
+    const vidPrev = form.querySelector('.vid-drop .prev');
+    if (vidPrev) {
+      if (vidPrev.dataset.blobUrl) URL.revokeObjectURL(vidPrev.dataset.blobUrl);
+      vidPrev.removeAttribute('src');
+      delete vidPrev.dataset.blobUrl;
+      vidPrev.style.display = 'none';
+    }
+    const h3 = document.querySelector(`#modal-${type} .modal-head h3`);
+    if (h3) h3.textContent = h3.dataset.addLabel;
+    const submitSpan = form.querySelector('button[type=submit] span');
+    if (submitSpan) submitSpan.textContent = submitSpan.dataset.addLabel;
+  }
+
+  function openEditModal(type, post) {
+    const form = document.getElementById(`form-${type}`);
+    resetForm(type);
+    form.dataset.editId = post.id;
+    Array.from(form.elements).forEach((elm) => {
+      if (!elm.name || elm.type === 'file') return;
+      if (Object.prototype.hasOwnProperty.call(post, elm.name)) elm.value = post[elm.name] || '';
+    });
+
+    const prevMulti = form.querySelector('.prev-multi');
+    const images = post.images && post.images.length ? post.images : (post.image ? [post.image] : []);
+    images.forEach((src) => {
+      const img = document.createElement('img');
+      img.src = src;
+      prevMulti.appendChild(img);
+    });
+    if (post.video) {
+      const vidPrev = form.querySelector('.vid-drop .prev');
+      vidPrev.src = post.video;
+      vidPrev.style.display = 'block';
+    }
+
+    document.querySelector(`#modal-${type} .modal-head h3`).textContent = `Edit ${TYPE_LABEL[type]}`;
+    form.querySelector('button[type=submit] span').textContent = 'Save Changes';
+    openModal(document.getElementById(`modal-${type}`));
+  }
+
+  newBtn.addEventListener('click', () => {
+    resetForm(currentSection);
+    openModal(document.getElementById(`modal-${currentSection}`));
+  });
+
   TYPES.forEach((type) => {
     const form = document.getElementById(`form-${type}`);
     const submitBtn = form.querySelector('button[type=submit]');
+    const submitSpan = submitBtn.querySelector('span');
+    submitSpan.dataset.addLabel = submitSpan.textContent;
+    const h3 = document.querySelector(`#modal-${type} .modal-head h3`);
+    h3.dataset.addLabel = h3.textContent;
     const spinner = form.querySelector('.spinner');
     const errorEl = form.querySelector('.error-msg');
 
@@ -405,18 +484,19 @@
       submitBtn.disabled = true;
       spinner.classList.add('on');
       try {
+        const editId = form.dataset.editId;
         const fd = new FormData(form);
-        const res = await fetch(`/api/posts/${type}`, { method: 'POST', body: fd });
+        const url = editId ? `/api/posts/${type}/${editId}` : `/api/posts/${type}`;
+        const res = await fetch(url, { method: editId ? 'PUT' : 'POST', body: fd });
         if (res.status === 401) return showLogin('Session expired, please log in again.');
         const data = await res.json();
         if (data.ok) {
-          form.reset();
-          const prev = form.querySelector('.img-drop .prev');
-          if (prev) prev.style.display = 'none';
+          const wasEdit = !!editId;
+          resetForm(type);
           closeModal(document.getElementById(`modal-${type}`));
-          toast(`${TYPE_LABEL[type]} published`);
+          toast(wasEdit ? `${TYPE_LABEL[type]} updated` : `${TYPE_LABEL[type]} published`);
           cache[type] = null;
-          if (currentSection === type) loadList(type);
+          if (currentSection === 'dashboard') loadRecent(); else if (currentSection === type) loadList(type);
           refreshCounts();
         } else {
           errorEl.textContent = t(data.error || 'Could not save post');

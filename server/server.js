@@ -87,24 +87,43 @@ const loginLimiter = rateLimit({
 
 // Extension is derived from the verified mimetype, never from the client-supplied
 // filename, so a renamed/mismatched file can't land on disk with a misleading extension.
-const MIME_EXT = {
+const IMAGE_MIME_EXT = {
   'image/jpeg': '.jpg',
   'image/png': '.png',
   'image/webp': '.webp',
   'image/gif': '.gif'
 };
+const VIDEO_MIME_EXT = {
+  'video/mp4': '.mp4',
+  'video/webm': '.webm',
+  'video/quicktime': '.mov'
+};
+const MIME_EXT = { ...IMAGE_MIME_EXT, ...VIDEO_MIME_EXT };
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOADS_DIR),
   filename: (req, file, cb) => cb(null, `${crypto.randomUUID()}${MIME_EXT[file.mimetype] || ''}`)
 });
 const upload = multer({
   storage,
-  limits: { fileSize: 8 * 1024 * 1024 },
+  limits: { fileSize: 60 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    const ok = Object.prototype.hasOwnProperty.call(MIME_EXT, file.mimetype);
-    cb(ok ? null : new Error('Only JPEG, PNG, WEBP or GIF images are allowed'), ok);
+    const allowed = file.fieldname === 'video' ? VIDEO_MIME_EXT : IMAGE_MIME_EXT;
+    const ok = Object.prototype.hasOwnProperty.call(allowed, file.mimetype);
+    cb(ok ? null : new Error(
+      file.fieldname === 'video'
+        ? 'Only MP4, WEBM or MOV videos are allowed'
+        : 'Only JPEG, PNG, WEBP or GIF images are allowed'
+    ), ok);
   }
 });
+
+// Every post type gets a photo gallery (multiple images).
+const MAX_IMAGES = 8;
+const uploadFields = upload.fields([{ name: 'images', maxCount: MAX_IMAGES }, { name: 'video', maxCount: 1 }]);
+function unlinkUpload(urlPath) {
+  if (!urlPath || !urlPath.startsWith('/uploads/')) return;
+  fs.unlink(path.join(UPLOADS_DIR, path.basename(urlPath)), () => {});
+}
 
 function requireAdmin(req, res, next) {
   if (req.session && req.session.isAdmin) return next();
@@ -167,8 +186,21 @@ app.get('/api/posts/:type', validateType, (req, res) => {
   res.json({ ok: true, posts: list });
 });
 
+function validatePostBody(type, body) {
+  const schema = SCHEMA[type];
+  for (const field of schema.required) {
+    if (!body[field] || !String(body[field]).trim()) {
+      return `Field "${field}" is required`;
+    }
+  }
+  if (!schema.categories.includes(body.category)) {
+    return 'Invalid category';
+  }
+  return null;
+}
+
 app.post('/api/posts/:type', requireAdmin, validateType, (req, res, next) => {
-  upload.single('image')(req, res, (err) => {
+  uploadFields(req, res, (err) => {
     if (err) return res.status(400).json({ ok: false, error: err.message });
     next();
   });
@@ -177,25 +209,62 @@ app.post('/api/posts/:type', requireAdmin, validateType, (req, res, next) => {
   const schema = SCHEMA[type];
   const body = req.body || {};
 
-  for (const field of schema.required) {
-    if (!body[field] || !String(body[field]).trim()) {
-      return res.status(400).json({ ok: false, error: `Field "${field}" is required` });
-    }
-  }
-  if (!schema.categories.includes(body.category)) {
-    return res.status(400).json({ ok: false, error: 'Invalid category' });
-  }
+  const validationError = validatePostBody(type, body);
+  if (validationError) return res.status(400).json({ ok: false, error: validationError });
 
   const post = { id: crypto.randomUUID(), createdAt: Date.now() };
   for (const field of schema.fields) {
     post[field] = body[field] ? String(body[field]).trim() : '';
   }
-  post.image = req.file ? `/uploads/${req.file.filename}` : '';
+  const videoFile = req.files && req.files.video && req.files.video[0];
+  post.video = videoFile ? `/uploads/${videoFile.filename}` : '';
+  const imageFiles = (req.files && req.files.images) || [];
+  post.images = imageFiles.map((f) => `/uploads/${f.filename}`);
 
   const db = readDB();
   db[type].push(post);
   await writeDB(db);
   res.status(201).json({ ok: true, post });
+});
+
+app.put('/api/posts/:type/:id', requireAdmin, validateType, (req, res, next) => {
+  uploadFields(req, res, (err) => {
+    if (err) return res.status(400).json({ ok: false, error: err.message });
+    next();
+  });
+}, async (req, res) => {
+  const type = req.params.type;
+  const schema = SCHEMA[type];
+  const body = req.body || {};
+
+  const db = readDB();
+  const existing = db[type].find((p) => p.id === req.params.id);
+  if (!existing) return res.status(404).json({ ok: false, error: 'Post not found' });
+
+  const validationError = validatePostBody(type, body);
+  if (validationError) return res.status(400).json({ ok: false, error: validationError });
+
+  const post = { ...existing };
+  for (const field of schema.fields) {
+    post[field] = body[field] ? String(body[field]).trim() : '';
+  }
+
+  const videoFile = req.files && req.files.video && req.files.video[0];
+  if (videoFile) {
+    unlinkUpload(existing.video);
+    post.video = `/uploads/${videoFile.filename}`;
+  }
+
+  const imageFiles = (req.files && req.files.images) || [];
+  if (imageFiles.length) {
+    (existing.images || []).forEach(unlinkUpload);
+    if (existing.image) unlinkUpload(existing.image);
+    post.images = imageFiles.map((f) => `/uploads/${f.filename}`);
+  }
+
+  db[type] = db[type].map((p) => (p.id === req.params.id ? post : p));
+  await writeDB(db);
+  res.json({ ok: true, post });
 });
 
 app.delete('/api/posts/:type/:id', requireAdmin, validateType, async (req, res) => {
@@ -207,10 +276,9 @@ app.delete('/api/posts/:type/:id', requireAdmin, validateType, async (req, res) 
   db[type] = db[type].filter((p) => p.id !== req.params.id);
   await writeDB(db);
 
-  if (post.image && post.image.startsWith('/uploads/')) {
-    const filePath = path.join(UPLOADS_DIR, path.basename(post.image));
-    fs.unlink(filePath, () => {});
-  }
+  (post.images || []).forEach(unlinkUpload);
+  if (post.image) unlinkUpload(post.image);
+  unlinkUpload(post.video);
   res.json({ ok: true });
 });
 

@@ -56,17 +56,58 @@
     return span;
   }
 
+  // A post may carry a multi-photo `images` array or (for older records) a
+  // single `image` string — this normalizes either into a display list.
+  function imagesOf(post) {
+    if (post.images && post.images.length) return post.images;
+    if (post.image) return [post.image];
+    return [PLACEHOLDER_IMG];
+  }
+
+  // Wires up the prev/next arrows and dot indicators for a multi-photo thumb.
+  // No-ops (leaves the single static image) when there's only one photo.
+  function addGalleryNav(thumb, img, images) {
+    if (images.length < 2) return;
+    let active = 0;
+    const show = (i) => {
+      active = (i + images.length) % images.length;
+      img.src = images[active];
+      dots.querySelectorAll('.dot').forEach((d, di) => d.classList.toggle('active', di === active));
+    };
+    const nav = el('div', 'thumb-nav');
+    const prevBtn = el('button', 'thumb-arrow prev');
+    prevBtn.type = 'button';
+    prevBtn.setAttribute('aria-label', 'Previous photo');
+    prevBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>';
+    prevBtn.addEventListener('click', (e) => { e.preventDefault(); show(active - 1); });
+    const nextBtn = el('button', 'thumb-arrow next');
+    nextBtn.type = 'button';
+    nextBtn.setAttribute('aria-label', 'Next photo');
+    nextBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>';
+    nextBtn.addEventListener('click', (e) => { e.preventDefault(); show(active + 1); });
+    nav.append(prevBtn, nextBtn);
+    const dots = el('div', 'thumb-dots');
+    images.forEach((_, i) => {
+      const dot = el('span', 'dot' + (i === 0 ? ' active' : ''));
+      dot.addEventListener('click', (e) => { e.preventDefault(); show(i); });
+      dots.appendChild(dot);
+    });
+    thumb.append(nav, dots);
+  }
+
   function buildBlogCard(post) {
     const article = el('article', 'listing post');
     article.dataset.cat = post.category;
     const thumb = el('div', 'thumb');
+    const images = imagesOf(post);
     const img = document.createElement('img');
-    img.src = post.image || PLACEHOLDER_IMG;
+    img.src = images[0];
     img.alt = post.title;
     thumb.appendChild(img);
     const badge = el('span', 'badge');
     badge.textContent = BLOG_BADGE[post.category] || post.category;
     thumb.appendChild(badge);
+    addGalleryNav(thumb, img, images);
     article.appendChild(thumb);
 
     const body = el('div', 'body');
@@ -86,12 +127,14 @@
     const article = el('article', 'listing');
     article.dataset.cat = post.category;
     const thumb = el('div', 'thumb');
+    const images = imagesOf(post);
     const img = document.createElement('img');
-    img.src = post.image || PLACEHOLDER_IMG;
+    img.src = images[0];
     img.alt = post.title;
     const badge = el('span', 'badge'); badge.textContent = post.badge || 'For Sale';
     const fav = el('button', 'fav'); fav.innerHTML = HEART_SVG;
     thumb.append(img, badge, fav);
+    addGalleryNav(thumb, img, images);
     article.appendChild(thumb);
 
     const body = el('div', 'body');
@@ -115,12 +158,14 @@
     const article = el('article', 'listing');
     article.dataset.cat = post.category;
     const thumb = el('div', 'thumb');
+    const images = imagesOf(post);
     const img = document.createElement('img');
-    img.src = post.image || PLACEHOLDER_IMG;
+    img.src = images[0];
     img.alt = post.title;
     const badge = el('span', 'badge'); badge.textContent = post.badge || '';
     const fav = el('button', 'fav'); fav.innerHTML = HEART_SVG;
     thumb.append(img, badge, fav);
+    addGalleryNav(thumb, img, images);
     article.appendChild(thumb);
 
     const body = el('div', 'body');
@@ -141,12 +186,14 @@
     const article = el('article', 'listing');
     article.dataset.cat = post.category;
     const thumb = el('div', 'thumb');
+    const images = imagesOf(post);
     const img = document.createElement('img');
-    img.src = post.image || PLACEHOLDER_IMG;
+    img.src = images[0];
     img.alt = post.title;
     const badge = el('span', 'badge'); badge.textContent = post.badge || 'For Rent';
     const fav = el('button', 'fav'); fav.innerHTML = HEART_SVG;
     thumb.append(img, badge, fav);
+    addGalleryNav(thumb, img, images);
     article.appendChild(thumb);
 
     const body = el('div', 'body');
