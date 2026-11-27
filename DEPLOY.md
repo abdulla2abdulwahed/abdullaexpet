@@ -2,8 +2,14 @@
 
 Commands below assume the site lives in `/var/www/tablo` (the folder that contains
 `public/` and `server/`) and runs under **pm2** with the name `tablo`. If yours differ,
-replace those two things everywhere. Not sure? Run `pm2 list` to see the name, and
-`pm2 show tablo` to see the folder.
+replace those two things everywhere. To find them on the server:
+
+```bash
+pm2 list                                            # the "name" column is the process name
+pm2 describe tablo | grep -E "exec cwd|script path" # use the name from pm2 list
+```
+
+`script path` ends in `/server/server.js`; the folder above `server/` is the site path.
 
 Requires Node.js 18.17 or newer: check with `node -v`.
 
@@ -99,10 +105,35 @@ NODE_ENV=production
 PUBLIC_ORIGIN=https://tablorealestate.com,https://www.tablorealestate.com
 ```
 
-The first line is new. The server already added `DATA_ENCRYPTION_KEY` on its first
-start: **never delete or change it**, or two-factor sign-in stops working.
+### C. Check the encryption key (do NOT copy the one from your PC)
 
-### C. Check the nginx config
+`DATA_ENCRYPTION_KEY` protects the two-factor (2FA) secrets stored in
+`server/data/admins.json`. The server creates its own key, in its own `server/.env`, the
+first time any of the new code runs (the `npm run migrate` in step 4 already does it).
+Confirm it's there:
+
+```bash
+cd /var/www/tablo/server
+sed 's/=.*/=.../' .env        # lists the setting names without showing the secret values
+```
+
+You should see `SESSION_SECRET`, `PORT`, `DATA_ENCRYPTION_KEY`, `NODE_ENV` and
+`PUBLIC_ORIGIN` (`ADMIN_PASSWORD` should be gone after step A).
+
+**Why the server doesn't need your PC's key:** a key only has to match the data it
+encrypted. The server's admin accounts and their 2FA are created on the server
+(step A), so they use the server's key. Your PC's key only covers your PC's test data,
+which never goes to the server. Keeping the two separate also means the server's key
+never sits in your OneDrive folder.
+
+Rules for the server's key:
+- Never change or delete it once anyone has turned on 2FA. If it's ever lost, sign-in
+  with 2FA fails until you run `npm run admin -- reset-2fa USERNAME` for each account
+  (nothing else is lost).
+- The key belongs with the data: if you ever move or restore `server/data` onto another
+  machine, take `server/.env` with it. The backup in step 1 contains both.
+
+### D. Check the nginx config
 
 Open your site's nginx file (usually `/etc/nginx/sites-available/tablorealestate.com`
 or `/etc/nginx/conf.d/*.conf`) and make sure the `location /` block has these lines:
@@ -134,8 +165,113 @@ server {
 
 Then: `sudo nginx -t && sudo systemctl reload nginx`
 
-If the site sits behind **Cloudflare** as well, tell me before deploying: the
-rate limiter needs one setting changed for that.
+#### Is the homepage served by Node? (needed for the hero slider)
+
+The slider's slides are put into the homepage by Node, so nginx must pass `/` to Node
+instead of answering it from the `public` folder. Print the relevant lines of your
+config:
+
+```bash
+sudo nginx -T 2>/dev/null | grep -nE "server_name|listen|root |index |try_files|location|proxy_pass"
+```
+
+- **Fine as it is:** the `location /` block of the `listen 443` server contains
+  `proxy_pass http://127.0.0.1:4000;` (or your port) and no `try_files` line. A `root`
+  line elsewhere doesn't matter then.
+- **Needs the edit below:** `location /` contains `try_files` (for example
+  `try_files $uri $uri/ @node;`), or there is no `proxy_pass` in `location /`. Then nginx
+  sends `public/index.html` itself and the slider never appears.
+
+The edit: inside the `server { listen 443 ... }` block, above the other `location`
+lines, add these two blocks (use the same port as your existing `proxy_pass`). Exact
+`location =` matches win over every other block, so only the homepage changes:
+
+```nginx
+    # Homepage: always from Node (it adds the hero slider's slides)
+    location = / {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+    }
+    location = /index.html {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+    }
+```
+
+Then `sudo nginx -t && sudo systemctl reload nginx`, and check:
+
+```bash
+curl -sI https://tablorealestate.com/ | grep -iE "cache-control|frame-ancestors"
+```
+
+Node answered if you see `cache-control: no-cache` and a `content-security-policy`
+line containing `frame-ancestors 'none'`.
+
+### E. If Cloudflare is in front of the site
+
+Check: `curl -sI https://tablorealestate.com | grep -iE "^server:|^cf-ray"`. If it
+prints `server: cloudflare` or a `cf-ray` line, Cloudflare is in front. If it prints
+anything else, or nothing, skip this section.
+
+If it is, make these changes:
+
+1. **Cloudflare dashboard → your site → SSL/TLS → Overview → encryption mode:
+   "Full (strict)".** Not "Flexible": with Flexible, Cloudflare talks to your server
+   over plain HTTP, nginx redirects it to HTTPS, and the site loops ("too many
+   redirects"); sign-in cookies also wouldn't be marked secure. "Full (strict)" needs a
+   valid certificate on the server itself, such as the Let's Encrypt one in your
+   `listen 443` block. If your nginx has no `listen 443` server at all, stop and tell
+   me: the fix is a free Cloudflare Origin Certificate.
+
+2. **Real visitor IPs.** Without this, every visitor appears to come from a handful of
+   Cloudflare addresses. The login limit (20 tries per 15 minutes per address) would
+   then lock everyone out together, and the login log and visitor stats would show
+   Cloudflare's addresses. Create `/etc/nginx/conf.d/cloudflare-realip.conf`:
+
+   ```nginx
+   # Visitors' real addresses behind Cloudflare. Ranges from
+   # https://www.cloudflare.com/ips/ (as of 2026-11-27; check there now and then).
+   set_real_ip_from 173.245.48.0/20;
+   set_real_ip_from 103.21.244.0/22;
+   set_real_ip_from 103.22.200.0/22;
+   set_real_ip_from 103.31.4.0/22;
+   set_real_ip_from 141.101.64.0/18;
+   set_real_ip_from 108.162.192.0/18;
+   set_real_ip_from 190.93.240.0/20;
+   set_real_ip_from 188.114.96.0/20;
+   set_real_ip_from 197.234.240.0/22;
+   set_real_ip_from 198.41.128.0/17;
+   set_real_ip_from 162.158.0.0/15;
+   set_real_ip_from 104.16.0.0/13;
+   set_real_ip_from 104.24.0.0/14;
+   set_real_ip_from 172.64.0.0/13;
+   set_real_ip_from 131.0.72.0/22;
+   set_real_ip_from 2400:cb00::/32;
+   set_real_ip_from 2606:4700::/32;
+   set_real_ip_from 2803:f800::/32;
+   set_real_ip_from 2405:b500::/32;
+   set_real_ip_from 2405:8100::/32;
+   set_real_ip_from 2a06:98c0::/29;
+   set_real_ip_from 2c0f:f248::/32;
+   real_ip_header CF-Connecting-IP;
+   ```
+
+   Your site config stays as it is. Files in `conf.d/` are loaded automatically on
+   standard Ubuntu/Debian nginx; confirm with
+   `sudo nginx -T 2>/dev/null | grep -c CF-Connecting-IP` (should print 1). Then
+   `sudo nginx -t && sudo systemctl reload nginx`. Addresses are taken from
+   `CF-Connecting-IP` only on requests that really arrive from Cloudflare, so a visitor
+   can't fake theirs.
+
+3. **Cloudflare dashboard → Speed → Optimization: keep "Rocket Loader" off.** It
+   rewrites the page's scripts in a way the site's security policy blocks, which would
+   break the menu, the slider and the admin panel.
 
 ---
 
@@ -149,23 +285,24 @@ rate limiter needs one setting changed for that.
    Google Authenticator, sign out, sign back in: it asks for the 6-digit code.
 4. Type a wrong password 5 times for any username: the account locks for 15 minutes.
 5. Public site → Properties: cards show prices (or "Price on request").
-6. Security headers check: `curl -sI https://tablorealestate.com | grep -iE "content-security|x-frame|strict-transport"`
+6. Security headers check (if this prints nothing, nginx is serving the homepage
+   itself: see "Is the homepage served by Node?" above): `curl -sI https://tablorealestate.com | grep -iE "content-security|x-frame|strict-transport"`
    should print three lines.
 
 ---
 
 ## Hero slider update
 
-No data migration is needed: slides are stored in a new file, `server/data/hero.json`,
-which is created the first time you save a slide or the slider settings. Deploy with
-the normal "Every deploy" steps above (back up, upload, `npm ci`, restart). The
-`npm run migrate -- --dry-run` step will simply report that nothing needs migrating.
+If you deploy Phase 1 and the slider together, the steps above cover both; just run
+the tests below as well.
 
-**The homepage must be served by Node, not directly by nginx.** The slides are put
-into the homepage by the server. The nginx config above (`proxy_pass` for everything)
-already does this. If your nginx config has its own `root` / `try_files` lines that
-serve files from the `public` folder itself, the slider will not appear: tell me and
-I'll adjust the config.
+No extra data migration is needed for the slider: slides are stored in a new file,
+`server/data/hero.json`, created the first time you save a slide or the slider
+settings. Deploying it later on its own is the normal "Every deploy" steps (the
+`npm run migrate -- --dry-run` step then just says "Nothing to do").
+
+**The homepage must be served by Node, not directly by nginx**, because the server
+puts the slides into the page. See "Is the homepage served by Node?" in step D.
 
 ### Test it
 
