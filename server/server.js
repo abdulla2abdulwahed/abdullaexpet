@@ -32,8 +32,8 @@ async function main() {
   const { createApp } = require('./app');
   const analytics = require('./analytics');
   const { app, sessionStore } = createApp();
-  const server = app.listen(config.PORT, () => {
-    console.log(`TABLO running at http://localhost:${config.PORT}  (admin: /tabloadmin)`);
+  const server = app.listen(config.PORT, config.HOST, () => {
+    console.log(`TABLO running at http://${config.HOST}:${config.PORT}  (admin: /tabloadmin)`);
   });
 
   let closing = false;

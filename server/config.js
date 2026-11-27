@@ -45,6 +45,11 @@ module.exports = {
   BACKUP_DIR: path.join(DATA_DIR, 'backups'),
   SITE_ROOT: path.join(__dirname, '..', 'public'),
   PORT: Number(process.env.PORT) || 4000,
+  // Listen on this machine only: nginx is the public entrance, so Node must
+  // not be reachable from outside (that would skip HTTPS and let a visitor
+  // fake the X-Forwarded-For address the login limiter counts). Set
+  // HOST=0.0.0.0 in server/.env only if something else must reach Node directly.
+  HOST: process.env.HOST || '127.0.0.1',
   SESSION_SECRET: process.env.SESSION_SECRET,
   DATA_ENCRYPTION_KEY: process.env.DATA_ENCRYPTION_KEY,
   IS_PRODUCTION: process.env.NODE_ENV === 'production',
