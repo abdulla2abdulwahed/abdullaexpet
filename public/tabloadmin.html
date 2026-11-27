@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Admin — TABLO</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" type="image/png" href="tablo-icon.png" />
 <link rel="stylesheet" href="style.css" />
@@ -161,7 +161,7 @@
   /* ---------- Data table ---------- */
   .data-table { border: 1px solid var(--card-line); background: var(--black-2); }
   .data-table .t-row {
-    display: grid; grid-template-columns: 60px 1.6fr 1fr 110px 96px; gap: 16px; align-items: center;
+    display: grid; grid-template-columns: 60px 1.6fr 130px 100px 96px; gap: 16px; align-items: center;
     padding: 13px 20px; border-bottom: 1px solid var(--card-line);
   }
   .data-table .t-row:last-child { border-bottom: none; }
@@ -282,6 +282,38 @@
     .new-btn { padding: 10px; gap: 0; flex-shrink: 0; }
     .new-btn span { display: none; }
   }
+
+  /* ---------- Phase 1 additions ---------- */
+  .login-help { color: var(--muted); font-size: 13.5px; text-align: center; margin-bottom: 18px; }
+  .link-btn { background: none; border: none; color: var(--gold-light); cursor: pointer; font-size: 13px; padding: 10px 0; display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
+  .whoami { padding: 10px 14px 12px; border-bottom: 1px solid var(--card-line); margin-bottom: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .who-name { font-size: 14px; color: var(--text); word-break: break-all; }
+  .who-role { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); }
+  body.role-editor .admin-only { display: none !important; }
+  .lang-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--card-line); }
+  .lang-tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px; min-height: 44px; cursor: pointer; font-size: 13px; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px; }
+  .lang-tab.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+  .lang-tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--card-line); }
+  .lang-tab .dot.filled { background: var(--gold); }
+  .i18n-block > .hint { display: block; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .lang-pane { display: none; }
+  .lang-pane.active { display: block; }
+  .lang-pane[dir="rtl"] input, .lang-pane[dir="rtl"] textarea { direction: rtl; text-align: right; }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--text); cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--gold); }
+  .t-price { font-size: 13.5px; color: var(--gold-light); white-space: nowrap; }
+  .t-price.missing { color: #e2a565; font-size: 12px; }
+  .st { display: inline-block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; border: 1px solid var(--card-line); color: var(--muted); }
+  .st.active { color: #7fd1a0; border-color: rgba(127,209,160,0.4); }
+  .st.hidden { color: var(--muted); }
+  .st.sold, .st.rented { color: #e2a565; border-color: rgba(226,165,101,0.4); }
+  .star-flag { color: var(--gold); margin-inline-start: 6px; font-size: 12px; }
+  .sub-head { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; margin-bottom: 14px; }
+  .muted-p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
+  .qr-box { background: #fff; padding: 10px; width: 200px; height: 200px; border-radius: 8px; margin-bottom: 14px; }
+  .qr-box svg { width: 100%; height: 100%; display: block; }
+  code.secret, .muted-p code { font-family: ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; word-break: break-all; color: var(--text); }
 </style>
 </head>
 <body>
@@ -295,20 +327,36 @@
       <div class="sub">Properties · Travel · Cars</div>
     </div>
     <h1>Admin Sign In</h1>
-    <form id="loginForm">
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" />
+      </div>
       <div class="field">
         <label for="loginPassword">Password</label>
         <div class="pw-row">
-          <input type="password" id="loginPassword" required autocomplete="current-password" />
+          <input type="password" id="loginPassword" name="password" required autocomplete="current-password" />
           <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
       </div>
       <button type="submit" class="btn btn-solid login-submit" id="loginSubmit">
-        <span>Log In</span><span class="spinner" id="loginSpinner"></span>
+        <span>Sign In</span><span class="spinner" id="loginSpinner"></span>
       </button>
-      <div class="error-msg" id="loginError"></div>
+      <div class="error-msg" id="loginError" role="alert"></div>
+    </form>
+    <form id="totpForm" style="display:none;" autocomplete="off">
+      <p class="login-help">Open your authenticator app and enter the 6-digit code for TABLO.</p>
+      <div class="field">
+        <label for="totpCode">Verification code</label>
+        <input type="text" id="totpCode" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+      </div>
+      <button type="submit" class="btn btn-solid login-submit" id="totpSubmit">
+        <span>Verify</span><span class="spinner" id="totpSpinner"></span>
+      </button>
+      <button type="button" class="link-btn" id="totpBack">Back to sign in</button>
+      <div class="error-msg" id="totpError" role="alert"></div>
     </form>
   </div>
 </div>
@@ -344,13 +392,18 @@
       </button>
     </nav>
     <div class="sidebar-footer">
+      <div class="whoami" id="whoami"><span class="who-name" id="whoName"></span><span class="who-role" id="whoRole"></span></div>
+      <button class="nav-item" id="accountBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Account Security
+      </button>
       <a class="nav-item" href="index.html" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/></svg>
         View Site
       </a>
       <button class="nav-item" id="logoutBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-        Log Out
+        Sign Out
       </button>
     </div>
   </aside>
@@ -406,7 +459,7 @@
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div><div class="num" id="statUniqueVisitors">–</div><div class="label">Unique Visitors (7d)</div></div>
           </div>
-          <div class="stat-card">
+          <div class="stat-card admin-only">
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
             <div><div class="num" id="statLoginsToday">–</div><div class="label">Logins Today</div></div>
           </div>
@@ -423,14 +476,14 @@
           </div>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between;">
+        <div class="admin-only" style="display:flex; align-items:center; justify-content:space-between;">
           <div class="section-title" style="margin-bottom:16px;">Recent Logins</div>
           <button class="row-del" id="clearLoginsBtn" type="button" style="width:auto; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
             Delete All
           </button>
         </div>
-        <div class="login-table" id="loginsTable"></div>
+        <div class="login-table admin-only" id="loginsTable"></div>
       </section>
 
       <!-- Blog -->
@@ -468,14 +521,14 @@
   </div>
 </div>
 
-<!-- ===== Modals: Add forms ===== -->
+<!-- ===== Modals: Add / edit forms ===== -->
 <div class="modal-overlay" id="modal-blog">
-  <div class="modal">
-    <div class="modal-head"><h3>Add Blog Post</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Blog Post</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body">
-      <form id="form-blog" data-type="blog">
-        <div class="field"><label>Title</label><input name="title" required /></div>
-        <div class="row2">
+      <form id="form-blog" data-type="blog" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|excerpt:Excerpt:textarea"></div>
+        <div class="row3">
           <div class="field"><label>Category</label>
             <select name="category" required>
               <option value="property">Property</option>
@@ -483,159 +536,226 @@
               <option value="cars">Cars</option>
             </select>
           </div>
-          <div class="field"><label>Read Time (e.g. "5 min read")</label><input name="readTime" placeholder="5 min read" /></div>
+          <div class="field"><label>Read time (minutes)</label><input name="readTime" type="number" min="1" max="240" inputmode="numeric" placeholder="5" /></div>
+          <div class="field"><label>Status</label>
+            <select name="status"><option value="active">Published</option><option value="hidden">Hidden</option></select>
+          </div>
         </div>
-        <div class="field"><label>Excerpt</label><textarea name="excerpt" required></textarea></div>
         <div class="field">
-          <label>Cover Images (up to 8)</label>
-          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
-          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+          <label>Cover images (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 15 MB each. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
         </div>
         <div class="field">
           <label>Video (optional)</label>
-          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
-          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 150 MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Post</span></button>
           <span class="spinner"></span>
         </div>
-        <div class="error-msg"></div>
+        <div class="error-msg" role="alert"></div>
       </form>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="modal-property">
-  <div class="modal">
-    <div class="modal-head"><h3>Add Property</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Property</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body">
-      <form id="form-property" data-type="property">
-        <div class="field"><label>Title</label><input name="title" required /></div>
+      <form id="form-property" data-type="property" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|description:Description:textarea"></div>
         <div class="row2">
-          <div class="field"><label>Category</label>
+          <div class="field"><label>Type</label>
             <select name="category" required>
               <option value="villa">Villa</option>
               <option value="apartment">Apartment</option>
               <option value="penthouse">Penthouse</option>
               <option value="townhouse">Townhouse</option>
+              <option value="land">Land</option>
+              <option value="commercial">Commercial</option>
             </select>
           </div>
-          <div class="field"><label>Badge (e.g. "For Sale")</label><input name="badge" placeholder="For Sale" /></div>
+          <div class="field"><label>Sale or rent</label>
+            <select name="dealType" data-deal-type><option value="sale">For sale</option><option value="rent">For rent</option></select>
+          </div>
         </div>
-        <div class="field"><label>Location</label><input name="location" required /></div>
-        <div class="field"><label>Description</label><textarea name="description" required></textarea></div>
+        <div class="price-block" data-price-label="Price" data-rent-label="Monthly rent"></div>
+        <div class="status-block" data-statuses="active:Active|hidden:Hidden|sold:Sold|rented:Rented"></div>
+        <div class="row2">
+          <div class="field"><label>City</label><select name="city" data-locations><option value="">Not set</option></select></div>
+          <div class="field"><label>Address / area</label><input name="addressText" maxlength="200" placeholder="e.g. Dream City, Villa 120" /></div>
+        </div>
         <div class="row3">
-          <div class="field"><label>Beds</label><input name="beds" placeholder="4 Beds" /></div>
-          <div class="field"><label>Baths</label><input name="baths" placeholder="3 Baths" /></div>
-          <div class="field"><label>Size</label><input name="sqft" placeholder="2,400 sqft" /></div>
+          <div class="field"><label>Bedrooms</label><input name="beds" type="number" min="0" max="100" inputmode="numeric" /></div>
+          <div class="field"><label>Bathrooms</label><input name="baths" type="number" min="0" max="100" inputmode="numeric" /></div>
+          <div class="field"><label>Size (m²)</label><input name="size" type="number" min="0" step="any" inputmode="decimal" /></div>
         </div>
         <div class="field">
-          <label>Photos (up to 8)</label>
-          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
-          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+          <label>Photos (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 15 MB each. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
         </div>
         <div class="field">
           <label>Video (optional)</label>
-          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
-          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 150 MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Property</span></button>
           <span class="spinner"></span>
         </div>
-        <div class="error-msg"></div>
+        <div class="error-msg" role="alert"></div>
       </form>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="modal-travel">
-  <div class="modal">
-    <div class="modal-head"><h3>Add Travel Package</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Travel Package</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body">
-      <form id="form-travel" data-type="travel">
-        <div class="field"><label>Title</label><input name="title" required /></div>
-        <div class="row2">
+      <form id="form-travel" data-type="travel" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|destination:Destination:input|description:Description:textarea"></div>
+        <div class="row3">
           <div class="field"><label>Category</label>
             <select name="category" required>
               <option value="city">City</option>
               <option value="beach">Beach</option>
               <option value="adventure">Adventure</option>
+              <option value="religious">Religious (Umrah, Hajj)</option>
+              <option value="honeymoon">Honeymoon</option>
+              <option value="family">Family</option>
             </select>
           </div>
-          <div class="field"><label>Badge (e.g. "5 Nights")</label><input name="badge" placeholder="5 Nights" /></div>
+          <div class="field"><label>Nights</label><input name="nights" type="number" min="0" max="365" inputmode="numeric" /></div>
+          <div class="field"><label>Hotel stars</label>
+            <select name="hotelStars"><option value="">Not set</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select>
+          </div>
         </div>
-        <div class="field"><label>Destination</label><input name="location" required /></div>
-        <div class="field"><label>Description</label><textarea name="description" required></textarea></div>
-        <div class="row2">
-          <div class="field"><label>Meta 1</label><input name="meta1" placeholder="✈ Flights incl." /></div>
-          <div class="field"><label>Meta 2</label><input name="meta2" placeholder="★ 5-Star Hotel" /></div>
+        <div class="price-block" data-price-label="Price" data-price-unit="1"></div>
+        <div class="status-block" data-statuses="active:Active|hidden:Hidden"></div>
+        <div class="field">
+          <label>Included in the package</label>
+          <input type="hidden" name="includes__present" value="1" />
+          <div class="check-grid">
+            <label class="check"><input type="checkbox" name="includes" value="flight" /> Flight</label>
+            <label class="check"><input type="checkbox" name="includes" value="hotel" /> Hotel</label>
+            <label class="check"><input type="checkbox" name="includes" value="visa" /> Visa</label>
+            <label class="check"><input type="checkbox" name="includes" value="transfer" /> Airport transfer</label>
+            <label class="check"><input type="checkbox" name="includes" value="tours" /> Tours</label>
+            <label class="check"><input type="checkbox" name="includes" value="meals" /> Meals</label>
+            <label class="check"><input type="checkbox" name="includes" value="insurance" /> Travel insurance</label>
+          </div>
         </div>
         <div class="field">
-          <label>Photos (up to 8)</label>
-          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
-          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+          <label>Photos (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 15 MB each. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
         </div>
         <div class="field">
           <label>Video (optional)</label>
-          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
-          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 150 MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Package</span></button>
           <span class="spinner"></span>
         </div>
-        <div class="error-msg"></div>
+        <div class="error-msg" role="alert"></div>
       </form>
     </div>
   </div>
 </div>
 
 <div class="modal-overlay" id="modal-car">
-  <div class="modal">
-    <div class="modal-head"><h3>Add Car</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Car</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body">
-      <form id="form-car" data-type="car">
-        <div class="field"><label>Title</label><input name="title" required /></div>
+      <form id="form-car" data-type="car" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|description:Description:textarea"></div>
         <div class="row2">
           <div class="field"><label>Category</label>
             <select name="category" required>
-              <option value="suv">SUV</option>
+              <option value="economy">Economy</option>
               <option value="sedan">Sedan</option>
-              <option value="hatchback">Hatchback</option>
-              <option value="coupe">Coupe</option>
-              <option value="convertible">Convertible</option>
-              <option value="pickup">Pickup Truck</option>
-              <option value="van">Van/Minivan</option>
-              <option value="luxury">Luxury/Sports</option>
+              <option value="suv">SUV</option>
+              <option value="luxury">Luxury</option>
             </select>
           </div>
-          <div class="field"><label>Badge (e.g. "For Rent")</label><input name="badge" placeholder="For Rent" /></div>
+          <div class="field"><label>Brand</label><input name="brand" maxlength="60" placeholder="e.g. Toyota" /></div>
         </div>
-        <div class="field"><label>Brand</label><input name="brand" required /></div>
-        <div class="field"><label>Description</label><textarea name="description" required></textarea></div>
+        <div class="price-block" data-price-label="Daily price"></div>
+        <div class="status-block" data-statuses="active:Active|hidden:Hidden|rented:Rented out"></div>
         <div class="row3">
-          <div class="field"><label>0–100</label><input name="accel" placeholder="0–100 in 8.0s" /></div>
-          <div class="field"><label>Transmission</label><input name="transmission" placeholder="Automatic" /></div>
-          <div class="field"><label>Seats</label><input name="seats" placeholder="5 Seats" /></div>
+          <div class="field"><label>Transmission</label>
+            <select name="transmission"><option value="">Not set</option><option value="automatic">Automatic</option><option value="manual">Manual</option></select>
+          </div>
+          <div class="field"><label>Seats</label><input name="seats" type="number" min="1" max="60" inputmode="numeric" /></div>
+          <div class="field"><label>0–100 (optional)</label><input name="accel" maxlength="40" placeholder="e.g. 8.5 s" /></div>
         </div>
         <div class="field">
-          <label>Photos (up to 8)</label>
-          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/*" multiple /></div>
-          <span class="hint">JPEG, PNG, WEBP or GIF. When editing, uploading new photos replaces the whole gallery.</span>
+          <label>Photos (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 15 MB each. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
         </div>
         <div class="field">
           <label>Video (optional)</label>
-          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/*" /></div>
-          <span class="hint">MP4, WEBM or MOV, up to 60MB</span>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 150 MB</span>
         </div>
         <div class="submit-row">
           <button type="submit" class="btn btn-solid"><span>Publish Car</span></button>
           <span class="spinner"></span>
         </div>
-        <div class="error-msg"></div>
+        <div class="error-msg" role="alert"></div>
       </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Account security ===== -->
+<div class="modal-overlay" id="accountModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Account Security</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <h4 class="sub-head">Change password</h4>
+      <form id="passwordForm" autocomplete="off">
+        <div class="field"><label>Current password</label><input type="password" name="currentPassword" required autocomplete="current-password" /></div>
+        <div class="row2">
+          <div class="field"><label>New password</label><input type="password" name="newPassword" required minlength="10" autocomplete="new-password" /><span class="hint">At least 10 characters</span></div>
+          <div class="field"><label>Repeat new password</label><input type="password" name="confirmPassword" required minlength="10" autocomplete="new-password" /></div>
+        </div>
+        <div class="submit-row"><button type="submit" class="btn btn-solid"><span>Change Password</span></button><span class="spinner"></span></div>
+        <div class="error-msg" role="alert"></div>
+      </form>
+
+      <h4 class="sub-head" style="margin-top:34px;">Two-factor sign-in</h4>
+      <div id="tfaOff">
+        <p class="muted-p">Adds a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy) to every sign-in, so a stolen password alone is not enough.</p>
+        <button type="button" class="btn" id="tfaStart"><span>Turn On</span></button>
+      </div>
+      <div id="tfaSetup" style="display:none;">
+        <p class="muted-p">1. Scan this code with your authenticator app, or tap the link if you are on your phone.</p>
+        <div class="qr-box" id="tfaQr"></div>
+        <p class="muted-p">Or enter this key manually: <code id="tfaSecret" class="secret"></code></p>
+        <p><a id="tfaLink" href="#" class="link-btn">Open in authenticator app</a></p>
+        <form id="tfaEnableForm" autocomplete="off">
+          <div class="field"><label>2. Enter the 6-digit code it shows</label><input name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8" /></div>
+          <div class="submit-row"><button type="submit" class="btn btn-solid"><span>Confirm and Turn On</span></button><span class="spinner"></span></div>
+          <div class="error-msg" role="alert"></div>
+        </form>
+      </div>
+      <div id="tfaOn" style="display:none;">
+        <p class="muted-p"><span class="status-badge ok">On</span> A code from your authenticator app is required at every sign-in. If you lose your phone, it can be reset on the server with <code>npm run admin -- reset-2fa &lt;username&gt;</code>.</p>
+        <form id="tfaDisableForm" autocomplete="off">
+          <div class="field"><label>Password (to turn it off)</label><input type="password" name="password" required autocomplete="current-password" /></div>
+          <div class="submit-row"><button type="submit" class="btn btn-danger"><span>Turn Off</span></button><span class="spinner"></span></div>
+          <div class="error-msg" role="alert"></div>
+        </form>
+      </div>
     </div>
   </div>
 </div>
@@ -659,6 +779,7 @@
 
 <script src="i18n-data.js"></script>
 <script src="lang.js"></script>
+<script src="api.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

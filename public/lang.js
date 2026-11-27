@@ -28,6 +28,8 @@
     localStorage.setItem(STORAGE_KEY, lang);
     applyLanguage(lang);
     updateSwitcherUI(lang);
+    // Lets script.js re-render listings (their text is stored per language).
+    document.dispatchEvent(new CustomEvent('tablo:lang', { detail: lang }));
   }
 
   function translateTextNode(node, lang) {

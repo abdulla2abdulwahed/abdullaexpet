@@ -355,6 +355,7 @@ header.scrolled, header.solid {
 .listing .meta { display: flex; gap: 18px; color: var(--muted); font-size: 13px; margin-bottom: 18px; flex-wrap: wrap; }
 .listing .meta span { display: inline-flex; align-items: center; gap: 6px; }
 .listing .meta svg { width: 15px; height: 15px; color: var(--gold); }
+.listing .meta .meta-stars { color: var(--gold); letter-spacing: 1px; }
 .listing .foot {
   margin-top: auto; display: flex; align-items: center; justify-content: space-between;
   padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08);

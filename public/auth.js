@@ -42,12 +42,9 @@
       if (spinner) spinner.style.display = 'inline-block';
       try {
         const fd = new FormData(form);
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: fd.get('email'), password: fd.get('password') })
+        const { data } = await window.tabloApi.post('/api/auth/login', {
+          json: { email: fd.get('email'), password: fd.get('password') }
         });
-        const data = await res.json();
         if (data.ok) window.location.href = 'profile.html';
         else showBox(errEl, data.error || 'Login failed');
       } finally {
@@ -72,10 +69,8 @@
       }
       if (spinner) spinner.style.display = 'inline-block';
       try {
-        const res = await fetch('/api/auth/signup', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
+        const { data } = await window.tabloApi.post('/api/auth/signup', {
+          json: {
             name: fd.get('name'),
             email: fd.get('email'),
             phone: fd.get('phone'),
@@ -83,9 +78,8 @@
             age: fd.get('age'),
             gender: fd.get('gender'),
             password: fd.get('password')
-          })
+          }
         });
-        const data = await res.json();
         if (data.ok) window.location.href = 'profile.html';
         else showBox(errEl, data.error || 'Could not create account');
       } finally {
@@ -114,18 +108,15 @@
       hideBox($('profileSuccess'));
       hideBox($('profileError'));
       const fd = new FormData(profileForm);
-      const res = await fetch('/api/auth/profile', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
+      const { data: result } = await window.tabloApi.put('/api/auth/profile', {
+        json: {
           name: fd.get('name'),
           phone: fd.get('phone'),
           whatsapp: fd.get('whatsapp'),
           age: fd.get('age'),
           gender: fd.get('gender')
-        })
+        }
       });
-      const result = await res.json();
       if (result.ok) { fillProfile(result.user); showBox($('profileSuccess')); }
       else showBox($('profileError'), result.error || 'Could not update profile');
     });
@@ -136,18 +127,15 @@
       hideBox($('passwordSuccess'));
       hideBox($('passwordError'));
       const fd = new FormData(passwordForm);
-      const res = await fetch('/api/auth/password', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ currentPassword: fd.get('currentPassword'), newPassword: fd.get('newPassword') })
+      const { data: result } = await window.tabloApi.put('/api/auth/password', {
+        json: { currentPassword: fd.get('currentPassword'), newPassword: fd.get('newPassword') }
       });
-      const result = await res.json();
       if (result.ok) { passwordForm.reset(); showBox($('passwordSuccess')); }
       else showBox($('passwordError'), result.error || 'Could not update password');
     });
 
     $('logoutBtn').addEventListener('click', async () => {
-      await fetch('/api/auth/logout', { method: 'POST' });
+      await window.tabloApi.post('/api/auth/logout');
       window.location.href = 'index.html';
     });
   }

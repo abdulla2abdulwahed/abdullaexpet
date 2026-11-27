@@ -583,7 +583,27 @@ window.TABLO_I18N = {
     "Car published": "ئۆتۆمبێل بڵاوکرایەوە",
     "Incorrect password": "وشەی نهێنی هەڵەیە",
     "Could not delete post": "بابەتەکە نەسڕایەوە",
-    "Could not save post": "بابەتەکە پاشەکەوت نەکرا"
+    "Could not save post": "بابەتەکە پاشەکەوت نەکرا",
+
+    /* ---- Listing cards (phase 1: prices and structured fields) ---- */
+    "Price on request": "بۆ نرخ پەیوەندی بکە",
+    "/ month": "/ مانگانە",
+    "/ day": "/ ڕۆژانە",
+    "/ person": "/ بۆ هەر کەسێک",
+    "Nights": "شەو",
+    "Manual": "دەستی",
+    "Flight": "فڕین",
+    "Hotel": "هۆتێل",
+    "Visa": "ڤیزا",
+    "Transfer": "گواستنەوە",
+    "Tours": "گەشتەکان",
+    "Meals": "ژەمەکان",
+    "Insurance": "بیمە",
+    "min read": "خولەک خوێندنەوە",
+    "Exclusive": "تایبەت",
+    "Price reduced": "نرخ دابەزێنراو",
+    "Hot deal": "ئۆفەری تایبەت",
+    "Limited offer": "ئۆفەری سنووردار"
   },
 
   ar: {
@@ -1165,6 +1185,26 @@ window.TABLO_I18N = {
     "Car published": "تم نشر السيارة",
     "Incorrect password": "كلمة مرور غير صحيحة",
     "Could not delete post": "تعذر حذف العنصر",
-    "Could not save post": "تعذر حفظ العنصر"
+    "Could not save post": "تعذر حفظ العنصر",
+
+    /* ---- Listing cards (phase 1: prices and structured fields) ---- */
+    "Price on request": "السعر عند الطلب",
+    "/ month": "/ شهرياً",
+    "/ day": "/ يومياً",
+    "/ person": "/ للشخص",
+    "Nights": "ليالٍ",
+    "Manual": "يدوي",
+    "Flight": "طيران",
+    "Hotel": "فندق",
+    "Visa": "تأشيرة",
+    "Transfer": "نقل",
+    "Tours": "جولات",
+    "Meals": "وجبات",
+    "Insurance": "تأمين",
+    "min read": "دقائق قراءة",
+    "Exclusive": "حصري",
+    "Price reduced": "تم تخفيض السعر",
+    "Hot deal": "عرض مميز",
+    "Limited offer": "عرض محدود"
   }
 };
