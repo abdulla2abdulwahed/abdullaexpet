@@ -1,35 +1,33 @@
-const fs = require('fs');
+// Registry of every data file. All reads/writes go through lib/store.js
+// (crash-safe writes, no silent "empty database" on a bad read).
 const path = require('path');
+const config = require('./config');
+const { JsonFile } = require('./lib/store');
+const { DEFAULT_LOCATIONS, createLocations } = require('./lib/locations');
 
-const DB_PATH = path.join(__dirname, 'data', 'db.json');
 const TYPES = ['blog', 'property', 'travel', 'car'];
+const LISTING_TYPES = ['property', 'travel', 'car'];
 
-function emptyDB() {
-  return { blog: [], property: [], travel: [], car: [] };
+function file(name) {
+  return path.join(config.DATA_DIR, name);
 }
 
-function readDB() {
-  if (!fs.existsSync(DB_PATH)) {
-    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-    fs.writeFileSync(DB_PATH, JSON.stringify(emptyDB(), null, 2), 'utf8');
-  }
-  const raw = fs.readFileSync(DB_PATH, 'utf8');
-  try {
-    const parsed = JSON.parse(raw);
-    for (const t of TYPES) if (!Array.isArray(parsed[t])) parsed[t] = [];
-    return parsed;
-  } catch {
-    return emptyDB();
-  }
+const files = {
+  listings: new JsonFile(file('db.json'), { blog: [], property: [], travel: [], car: [] }),
+  meta: new JsonFile(file('meta.json'), null),
+  admins: new JsonFile(file('admins.json'), []),
+  locations: new JsonFile(file('locations.json'), DEFAULT_LOCATIONS),
+  users: new JsonFile(file('users.json'), []),
+  logins: new JsonFile(file('logins.json'), [], { pretty: false }),
+  visits: new JsonFile(file('visits.json'), [], { pretty: false })
+};
+
+function listings() {
+  const db = files.listings.get();
+  for (const t of TYPES) if (!Array.isArray(db[t])) db[t] = [];
+  return db;
 }
 
-// Serialize writes so concurrent admin requests can't clobber each other.
-let writeChain = Promise.resolve();
-function writeDB(data) {
-  writeChain = writeChain.then(() =>
-    fs.promises.writeFile(DB_PATH, JSON.stringify(data, null, 2), 'utf8')
-  );
-  return writeChain;
-}
+const locations = createLocations(files.locations);
 
-module.exports = { readDB, writeDB, TYPES };
+module.exports = { TYPES, LISTING_TYPES, files, listings, locations, file };

@@ -11,7 +11,11 @@ server/.env
 # Dependencies
 server/node_modules/
 
-# Runtime data (admin-added posts, user accounts, uploaded images)
-server/data/*.json
+# Runtime data: listings, accounts, sessions, analytics, backups, uploads.
+# Never commit these; they live only on the server.
+server/data/
 server/uploads/*
 !server/uploads/.gitkeep
+
+# Local archives
+*.rar
