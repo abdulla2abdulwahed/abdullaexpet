@@ -65,6 +65,8 @@
         const parentTag = node.parentElement && node.parentElement.tagName;
         if (parentTag && SKIP_TAGS.has(parentTag)) return NodeFilter.FILTER_REJECT;
         if (node.parentElement && node.parentElement.closest('svg')) return NodeFilter.FILTER_REJECT;
+        // Content that is already stored per language (e.g. hero slides).
+        if (node.parentElement && node.parentElement.closest('[data-i18n-skip]')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -73,9 +75,10 @@
     while ((n = walker.nextNode())) nodes.push(n);
     nodes.forEach((node) => translateTextNode(node, lang));
 
-    document.querySelectorAll('[placeholder]').forEach((el) => translateAttr(el, 'placeholder', lang));
-    document.querySelectorAll('[aria-label]').forEach((el) => translateAttr(el, 'aria-label', lang));
-    document.querySelectorAll('[title]').forEach((el) => translateAttr(el, 'title', lang));
+    const attrTargets = (sel) => Array.from(document.querySelectorAll(sel)).filter((el) => !el.closest('[data-i18n-skip]'));
+    attrTargets('[placeholder]').forEach((el) => translateAttr(el, 'placeholder', lang));
+    attrTargets('[aria-label]').forEach((el) => translateAttr(el, 'aria-label', lang));
+    attrTargets('[title]').forEach((el) => translateAttr(el, 'title', lang));
   }
 
   function applyLanguage(lang) {

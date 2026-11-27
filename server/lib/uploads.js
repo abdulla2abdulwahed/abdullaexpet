@@ -22,7 +22,8 @@ const MB = 1024 * 1024;
 const IMAGE_MAX_BYTES = 15 * MB;
 const VIDEO_MAX_BYTES = 150 * MB;
 
-// Upload field name -> what it accepts and how many files.
+// Upload field name -> what it accepts and how many files. Optional `exts`
+// narrows the accepted formats; optional `maxBytes` lowers the size cap.
 const FIELDS = {
   images: { kind: 'image', maxCount: 30 },
   panoramas: { kind: 'image', maxCount: 12 },
@@ -30,7 +31,12 @@ const FIELDS = {
   heroImage: { kind: 'image', maxCount: 1 },
   ogImage: { kind: 'image', maxCount: 1 },
   photo: { kind: 'image', maxCount: 1 },
-  video: { kind: 'video', maxCount: 1 }
+  video: { kind: 'video', maxCount: 1 },
+  // Homepage slider. Background videos autoplay for every visitor, so they
+  // are limited to formats all browsers play (no MOV) and kept smaller.
+  heroRender: { kind: 'image', maxCount: 1 },
+  heroVideo: { kind: 'video', maxCount: 1, exts: ['.mp4', '.webm'], maxBytes: 50 * MB },
+  heroVideoMobile: { kind: 'video', maxCount: 1, exts: ['.mp4', '.webm'], maxBytes: 25 * MB }
 };
 
 const IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -69,6 +75,11 @@ function sniff(file) {
   return null;
 }
 
+function formatError(spec) {
+  if (spec.kind === 'image') return 'Only JPEG, PNG or WEBP images are allowed';
+  return spec.exts ? 'Only MP4 or WEBM videos are allowed here' : 'Only MP4, MOV or WEBM videos are allowed';
+}
+
 function removeQuietly(file) {
   if (file) fs.unlink(file, () => {});
 }
@@ -76,7 +87,15 @@ function removeQuietly(file) {
 function makeMulter() {
   ensureDir(config.UPLOAD_TMP_DIR);
   const storage = multer.diskStorage({
-    destination: (req, file, cb) => cb(null, config.UPLOAD_TMP_DIR),
+    // Re-created if missing (e.g. someone cleaned out the data folder).
+    destination: (req, file, cb) => {
+      try {
+        ensureDir(config.UPLOAD_TMP_DIR);
+        cb(null, config.UPLOAD_TMP_DIR);
+      } catch (err) {
+        cb(err);
+      }
+    },
     filename: (req, file, cb) => cb(null, `${crypto.randomUUID()}.upload`)
   });
   return multer({
@@ -87,12 +106,9 @@ function makeMulter() {
       if (!spec) return cb(new ValidationError(`Unexpected upload field "${file.fieldname}"`));
       // First, cheap gate on the browser-reported type; the real check happens
       // after the bytes arrive (see verifyAndStore).
-      const allowed = spec.kind === 'video' ? VIDEO_MIMES : IMAGE_MIMES;
-      if (!allowed.includes(file.mimetype)) {
-        return cb(new ValidationError(spec.kind === 'video'
-          ? 'Only MP4, MOV or WEBM videos are allowed'
-          : 'Only JPEG, PNG or WEBP images are allowed'));
-      }
+      let allowed = spec.kind === 'video' ? VIDEO_MIMES : IMAGE_MIMES;
+      if (spec.exts && spec.exts.every((e) => e !== '.mov')) allowed = allowed.filter((m) => m !== 'video/quicktime');
+      if (!allowed.includes(file.mimetype)) return cb(new ValidationError(formatError(spec)));
       cb(null, true);
     }
   });
@@ -142,11 +158,15 @@ function verifyAndStore(req) {
     for (const f of files) {
       const spec = FIELDS[f.fieldname];
       const detected = sniff(f.path);
-      if (!detected || detected.kind !== spec.kind) {
-        throw new ValidationError(`"${f.originalname}" is not a real ${spec.kind === 'video' ? 'MP4/MOV/WEBM video' : 'JPEG/PNG/WEBP image'}`);
+      const formats = spec.exts ? 'MP4/WEBM video' : spec.kind === 'video' ? 'MP4/MOV/WEBM video' : 'JPEG/PNG/WEBP image';
+      if (!detected || detected.kind !== spec.kind || (spec.exts && !spec.exts.includes(detected.ext))) {
+        throw new ValidationError(`"${f.originalname}" is not a real ${formats}`);
       }
       if (detected.kind === 'image' && f.size > IMAGE_MAX_BYTES) {
         throw new ValidationError(`"${f.originalname}" is too large (max ${IMAGE_MAX_BYTES / MB} MB per image)`);
+      }
+      if (spec.maxBytes && f.size > spec.maxBytes) {
+        throw new ValidationError(`"${f.originalname}" is too large (max ${spec.maxBytes / MB} MB here)`);
       }
       checked.push({ f, detected });
     }

@@ -603,7 +603,16 @@ window.TABLO_I18N = {
     "Exclusive": "تایبەت",
     "Price reduced": "نرخ دابەزێنراو",
     "Hot deal": "ئۆفەری تایبەت",
-    "Limited offer": "ئۆفەری سنووردار"
+    "Limited offer": "ئۆفەری سنووردار",
+    /* ---- Hero slider ---- */
+    "Highlights": "دیارترینەکان",
+    "Slideshow": "سلایدشۆ",
+    "Slide %1 of %2": "سلایدی %1 لە %2",
+    "Previous slide": "سلایدی پێشوو",
+    "Next slide": "سلایدی دواتر",
+    "Go to slide %1": "بڕۆ بۆ سلایدی %1",
+    "Pause slideshow": "ڕاگرتنی سلایدەکان",
+    "Play slideshow": "دەستپێکردنەوەی سلایدەکان"
   },
 
   ar: {
@@ -1205,6 +1214,15 @@ window.TABLO_I18N = {
     "Exclusive": "حصري",
     "Price reduced": "تم تخفيض السعر",
     "Hot deal": "عرض مميز",
-    "Limited offer": "عرض محدود"
+    "Limited offer": "عرض محدود",
+    /* ---- Hero slider ---- */
+    "Highlights": "أبرز العروض",
+    "Slideshow": "عرض شرائح",
+    "Slide %1 of %2": "الشريحة %1 من %2",
+    "Previous slide": "الشريحة السابقة",
+    "Next slide": "الشريحة التالية",
+    "Go to slide %1": "انتقل إلى الشريحة %1",
+    "Pause slideshow": "إيقاف العرض مؤقتاً",
+    "Play slideshow": "تشغيل العرض"
   }
 };

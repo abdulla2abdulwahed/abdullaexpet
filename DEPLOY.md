@@ -154,6 +154,40 @@ rate limiter needs one setting changed for that.
 
 ---
 
+## Hero slider update
+
+No data migration is needed: slides are stored in a new file, `server/data/hero.json`,
+which is created the first time you save a slide or the slider settings. Deploy with
+the normal "Every deploy" steps above (back up, upload, `npm ci`, restart). The
+`npm run migrate -- --dry-run` step will simply report that nothing needs migrating.
+
+**The homepage must be served by Node, not directly by nginx.** The slides are put
+into the homepage by the server. The nginx config above (`proxy_pass` for everything)
+already does this. If your nginx config has its own `root` / `try_files` lines that
+serve files from the `public` folder itself, the slider will not appear: tell me and
+I'll adjust the config.
+
+### Test it
+
+1. Admin → **Hero Slider** (new item under Dashboard). Click **New Slide**.
+2. Upload a background image, fill in the Kurdish tab, then the English tab. The
+   preview on the right follows the tab you're on; switch **Desktop / Phone**.
+3. Publish. Open the homepage: the slider replaces the standard hero.
+4. Add a second slide and **link it to a property** with no title or image of its own:
+   it shows that property's title, cover photo and price.
+5. Drag the handle on the left of a row to reorder (on a phone too); the homepage
+   follows the new order.
+6. Turn a slide's switch off: it disappears from the homepage. The eye icon still
+   previews it on the homepage, for signed-in staff only.
+7. Set **Show from** to tomorrow: the slide shows "Scheduled" and isn't on the homepage
+   until then (Erbil time).
+8. Homepage checks: it changes slide every few seconds; it stops while the mouse is
+   over it; swipe works on a phone; arrows/dots work; switch to KU/AR and the slider
+   flips to right-to-left.
+9. Delete every slide (or turn them all off): the standard hero comes back.
+
+---
+
 ## Rolling back
 
 If something goes wrong, restore the backup from step 1 (code **and** data together:

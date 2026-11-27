@@ -170,6 +170,7 @@
     loginForm.style.display = '';
     $('loginError').textContent = message ? t(message) : '';
     Object.keys(cache).forEach((k) => { cache[k] = null; });
+    hero = null;
   }
 
   async function checkSession() {
@@ -247,8 +248,8 @@
   // Title/description (etc.) in 3 languages, as tabs.
   function buildI18nBlock(block) {
     const fields = block.dataset.fields.split('|').map((f) => {
-      const [name, label, kind, req] = f.split(':');
-      return { name, label, kind, required: req === 'required' };
+      const [name, label, kind, req, max] = f.split(':');
+      return { name, label, kind, required: req === 'required', max: Number(max) || 0 };
     });
     const tabs = document.createElement('div');
     tabs.className = 'lang-tabs';
@@ -275,7 +276,7 @@
         label.textContent = `${f.label}${f.required ? ' *' : ''}`;
         const input = document.createElement(f.kind === 'textarea' ? 'textarea' : 'input');
         input.name = `${f.name}_${lang.code}`;
-        input.maxLength = f.kind === 'textarea' ? 8000 : 160;
+        input.maxLength = f.max || (f.kind === 'textarea' ? 8000 : 160);
         if (f.required) input.dataset.titleField = '1';
         wrap.append(label, input);
         pane.appendChild(wrap);
@@ -385,6 +386,12 @@
       newBtn.style.display = 'none';
       loadRecent();
       loadAnalytics();
+    } else if (key === 'hero') {
+      pageTitle.textContent = 'Hero Slider';
+      newBtn.style.display = '';
+      newBtnLabel.textContent = 'New Slide';
+      newBtn.setAttribute('aria-label', 'New Slide');
+      loadHero();
     } else {
       pageTitle.textContent = document.querySelector(`.view[data-view="${key}"] h2`).textContent;
       newBtn.style.display = '';
@@ -407,6 +414,7 @@
   }
 
   async function refreshCounts() {
+    fetchHero();
     await Promise.all(TYPES.map(async (type) => {
       const posts = cache[type] || await fetchType(type);
       const n = posts ? posts.length : 0;
@@ -709,6 +717,10 @@
   }
 
   newBtn.addEventListener('click', () => {
+    if (currentSection === 'hero') {
+      openHeroModal(null);
+      return;
+    }
     resetForm(currentSection);
     retranslate();
     openModal($(`modal-${currentSection}`));
@@ -759,6 +771,502 @@
         busy(form, false);
       }
     });
+  });
+
+  // ---------- Hero slider ----------
+  const HERO_STATE = {
+    live: 'Live',
+    hidden: 'Hidden',
+    scheduled: 'Scheduled',
+    ended: 'Ended',
+    listing_missing: 'Listing deleted',
+    listing_unavailable: 'Listing not public'
+  };
+  const HERO_TEXT = ['kicker', 'title1', 'title2', 'subtitle', 'buttonText', 'priceChip'];
+  const LISTING_PAGE = { property: '/properties.html', travel: '/travel.html', car: '/cars.html' };
+  // Slide property -> upload field name and client-side size cap (the server checks too).
+  const HERO_FILES = {
+    image: { field: 'heroImage', max: 15, label: 'image' },
+    video: { field: 'heroVideo', max: 50, label: 'video' },
+    videoMobile: { field: 'heroVideoMobile', max: 25, label: 'phone video' },
+    render: { field: 'heroRender', max: 15, label: 'render' }
+  };
+  const GRIP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>';
+  const EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EDIT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>';
+  const DEL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+
+  const heroForm = $('form-hero');
+  const heroModal = $('modal-hero');
+  const heroList = $('list-hero');
+  const heroSettingsForm = $('heroSettingsForm');
+  const heroPreview = window.TabloHero ? window.TabloHero.preview($('heroPreviewSlot')) : null;
+  let hero = null; // { settings, slides, limits } from the server
+  let heroEditing = null; // the slide open in the editor (null = new slide)
+  let heroDevice = 'desktop';
+  const heroBlobs = {}; // slide property -> object URL of a file picked but not yet uploaded
+
+  function fmtDay(d) {
+    if (!d) return '';
+    return new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  async function fetchHero() {
+    const res = await call('GET', '/api/admin/hero');
+    if (!res || !res.ok) return null;
+    hero = res.data;
+    document.querySelectorAll('[data-count="hero"], [data-count-pill="hero"]').forEach((el) => (el.textContent = hero.slides.length));
+    return hero;
+  }
+
+  function slideTitle(s) {
+    const own = [pick(s.title1), pick(s.title2)].filter(Boolean).join(' ');
+    return own || (s.listing ? pick(s.listing.title) : '') || pick(s.kicker) || '(no title)';
+  }
+
+  // HTML: the listing title is isolated so Kurdish/Arabic text keeps its direction.
+  function heroSubHtml(s) {
+    const parts = [escapeHtml(s.mediaType === 'video' ? 'Video' : 'Image')];
+    if (s.listing) parts.push(`Linked: <bdi>${escapeHtml(pick(s.listing.title) || s.linkType)}</bdi>`);
+    if (s.startDate) parts.push(escapeHtml(`from ${fmtDay(s.startDate)}`));
+    if (s.endDate) parts.push(escapeHtml(`until ${fmtDay(s.endDate)}`));
+    return parts.join(' · ');
+  }
+
+  function stateTitle(s) {
+    switch (s.state) {
+      case 'scheduled': return `Appears on ${fmtDay(s.startDate)}`;
+      case 'ended': return `Ended after ${fmtDay(s.endDate)}`;
+      case 'listing_missing': return 'The linked listing was deleted. Link another listing or none.';
+      case 'listing_unavailable': return `The linked listing is ${STATUS_LABEL[s.listing && s.listing.status] || 'not active'}, so this slide is not shown.`;
+      case 'hidden': return 'Turned off';
+      default: return 'Showing on the homepage now';
+    }
+  }
+
+  function heroRowHtml(s) {
+    const thumb = s.image || (s.listing && s.listing.cover) || s.render;
+    return `
+      <div class="t-row hero-row" data-id="${escapeHtml(s.id)}">
+        <button class="drag-handle" type="button" aria-label="Move this slide: drag, or press the up and down arrow keys" title="Drag to reorder">${GRIP_SVG}</button>
+        ${thumb ? `<img class="thumb-sm" src="${escapeHtml(thumb)}" alt="" loading="lazy">` : '<div class="thumb-sm"></div>'}
+        <div class="hero-main">
+          <div class="t-title" dir="auto">${escapeHtml(slideTitle(s))}</div>
+          <div class="t-sub">${heroSubHtml(s)}</div>
+        </div>
+        <div class="hero-state"><span class="st ${escapeHtml(s.state)}" title="${escapeHtml(stateTitle(s))}">${escapeHtml(HERO_STATE[s.state] || s.state)}</span></div>
+        <label class="switch" title="Show on the homepage">
+          <input type="checkbox" ${s.visible ? 'checked' : ''} aria-label="Show on the homepage" />
+          <span class="switch-ui"></span>
+        </label>
+        <div class="row-actions">
+          <a class="row-view" href="/?heroPreview=${encodeURIComponent(s.id)}" target="_blank" rel="noopener" aria-label="Preview on the homepage" title="Preview on the homepage (only you can see it)">${EYE_SVG}</a>
+          <button class="row-edit" type="button" aria-label="Edit">${EDIT_SVG}</button>
+          <button class="row-del admin-only" type="button" aria-label="Delete">${DEL_SVG}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderHeroList() {
+    const total = hero.slides.length;
+    const live = hero.slides.filter((s) => s.state === 'live').length;
+    $('heroSummary').textContent = total
+      ? `${total} slide${total === 1 ? '' : 's'}, ${live} showing now. Drag the handle to change the order. ` +
+        'Hidden, scheduled and ended slides are skipped; with none showing, the homepage keeps its standard hero.'
+      : 'With no slides, the homepage keeps its standard hero.';
+    if (!total) {
+      heroList.innerHTML = `<div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/></svg>
+        <p>No slides yet. Click "New Slide" to add the first one.</p></div>`;
+      retranslate();
+      return;
+    }
+    heroList.innerHTML = `<div class="t-row t-head hero-row"><div></div><div></div><div>Slide</div><div>Status</div><div>Show</div><div></div></div>` +
+      hero.slides.map(heroRowHtml).join('');
+    heroList.querySelectorAll('.hero-row[data-id]').forEach((row) => {
+      const slide = hero.slides.find((s) => s.id === row.dataset.id);
+      const toggle = row.querySelector('.switch input');
+      toggle.addEventListener('change', () => setSlideVisible(slide, toggle.checked, toggle));
+      row.querySelector('.row-edit').addEventListener('click', () => openHeroModal(slide));
+      row.querySelector('.row-del').addEventListener('click', () => deleteSlide(slide));
+    });
+    retranslate();
+  }
+
+  async function loadHero() {
+    if (!hero) heroList.innerHTML = '<div class="loading-row">Loading…</div>';
+    const data = await fetchHero();
+    if (!data) return;
+    heroSettingsForm.autoplay.checked = !!data.settings.autoplay;
+    heroSettingsForm.interval.value = data.settings.interval;
+    heroSettingsForm.transition.value = data.settings.transition;
+    renderHeroList();
+  }
+
+  async function setSlideVisible(slide, visible, input) {
+    input.disabled = true;
+    const res = await call('PUT', `/api/admin/hero/slides/${slide.id}`, { json: { visible } });
+    input.disabled = false;
+    if (!res) return;
+    if (!res.data.ok) {
+      input.checked = !visible;
+      toast(res.data.error || 'Could not update the slide', 'error');
+      return;
+    }
+    hero.slides = hero.slides.map((s) => (s.id === slide.id ? res.data.slide : s));
+    renderHeroList();
+    const again = heroList.querySelector(`.hero-row[data-id="${slide.id}"] .switch input`);
+    if (again) again.focus();
+    toast(visible ? 'Slide turned on' : 'Slide turned off');
+  }
+
+  async function deleteSlide(slide) {
+    const ok = await confirmDialog(`Delete the slide "${slideTitle(slide)}"? Its uploaded image, render and videos are deleted too. This cannot be undone.`);
+    if (!ok) return;
+    const res = await call('DELETE', `/api/admin/hero/slides/${slide.id}`);
+    if (!res) return;
+    if (res.data.ok) {
+      toast('Slide deleted');
+      loadHero();
+    } else {
+      toast(res.data.error || 'Could not delete', 'error');
+    }
+  }
+
+  heroSettingsForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = heroSettingsForm.querySelector('.error-msg');
+    err.textContent = '';
+    busy(heroSettingsForm, true);
+    try {
+      const res = await call('PUT', '/api/admin/hero/settings', {
+        json: {
+          autoplay: heroSettingsForm.autoplay.checked,
+          interval: heroSettingsForm.interval.value,
+          transition: heroSettingsForm.transition.value
+        }
+      });
+      if (!res) return;
+      if (res.data.ok) {
+        hero.settings = res.data.settings;
+        toast('Slider settings saved');
+      } else {
+        err.textContent = t(res.data.error || 'Could not save');
+      }
+    } finally {
+      busy(heroSettingsForm, false);
+    }
+  });
+
+  // ----- Reordering: drag the handle (mouse or touch), or arrow keys on it -----
+  // Only the neighbouring rows are moved in the page, never the dragged row
+  // itself, so the browser keeps tracking the pointer.
+  let orderTimer = 0;
+  function queueOrderSave() {
+    clearTimeout(orderTimer);
+    orderTimer = setTimeout(saveHeroOrder, 450);
+  }
+  async function saveHeroOrder() {
+    const ids = Array.from(heroList.querySelectorAll('.hero-row[data-id]')).map((r) => r.dataset.id);
+    if (ids.join() === hero.slides.map((s) => s.id).join()) return;
+    const res = await call('PUT', '/api/admin/hero/order', { json: { ids } });
+    if (!res) return;
+    if (res.data.ok) {
+      hero.slides = ids.map((id) => hero.slides.find((s) => s.id === id));
+      toast('New order saved');
+    } else {
+      toast(res.data.error || 'Could not save the order', 'error');
+      loadHero();
+    }
+  }
+  const isSlideRow = (el) => !!(el && el.dataset && el.dataset.id);
+  function moveRow(row, dir) {
+    if (dir < 0 && isSlideRow(row.previousElementSibling)) heroList.insertBefore(row.previousElementSibling, row.nextElementSibling);
+    else if (dir > 0 && isSlideRow(row.nextElementSibling)) heroList.insertBefore(row.nextElementSibling, row);
+    else return false;
+    return true;
+  }
+  let drag = null;
+  heroList.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('.drag-handle');
+    if (!handle || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    drag = { row: handle.closest('.hero-row'), pointerId: e.pointerId };
+    drag.row.classList.add('dragging');
+  });
+  heroList.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    const y = e.clientY;
+    const mid = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.top + r.height / 2;
+    };
+    const next = drag.row.nextElementSibling;
+    const prev = drag.row.previousElementSibling;
+    if (isSlideRow(next) && y > mid(next)) moveRow(drag.row, 1);
+    else if (isSlideRow(prev) && y < mid(prev)) moveRow(drag.row, -1);
+    if (y < 90) window.scrollBy(0, -14);
+    else if (y > window.innerHeight - 90) window.scrollBy(0, 14);
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    drag.row.classList.remove('dragging');
+    drag = null;
+    queueOrderSave();
+  }
+  heroList.addEventListener('pointerup', endDrag);
+  heroList.addEventListener('pointercancel', endDrag);
+  heroList.addEventListener('keydown', (e) => {
+    const handle = e.target.closest('.drag-handle');
+    if (!handle || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    if (moveRow(handle.closest('.hero-row'), e.key === 'ArrowUp' ? -1 : 1)) queueOrderSave();
+  });
+
+  // ----- Editor -----
+  function fileBlock(key) {
+    return heroForm.querySelector(`[data-file="${key}"]`);
+  }
+  // What the preview shows for a media slot: a newly picked file, else the
+  // saved one (unless "remove" is ticked).
+  function currentFile(key) {
+    if (heroBlobs[key]) return heroBlobs[key];
+    const removing = fileBlock(key).querySelector('.remove-check input').checked;
+    return heroEditing && heroEditing[key] && !removing ? heroEditing[key] : '';
+  }
+  function syncFileBlock(key) {
+    const block = fileBlock(key);
+    const prev = block.querySelector('.file-prev');
+    const src = currentFile(key);
+    if (src) {
+      if (prev.getAttribute('src') !== src) prev.src = src;
+      prev.hidden = false;
+    } else {
+      prev.removeAttribute('src');
+      prev.hidden = true;
+    }
+    block.querySelector('.remove-check').hidden = !(heroEditing && heroEditing[key]) || !!heroBlobs[key];
+  }
+  function clearHeroBlobs() {
+    Object.keys(heroBlobs).forEach((k) => {
+      URL.revokeObjectURL(heroBlobs[k]);
+      delete heroBlobs[k];
+    });
+  }
+  function syncMediaType() {
+    const video = heroForm.mediaType.value === 'video';
+    heroForm.querySelector('.video-fields').hidden = !video;
+    heroForm.querySelector('.when-video').hidden = !video;
+  }
+
+  Object.entries(HERO_FILES).forEach(([key, spec]) => {
+    const block = fileBlock(key);
+    const input = block.querySelector('input[type=file]');
+    input.addEventListener('change', () => {
+      const err = heroForm.querySelector('.error-msg');
+      err.textContent = '';
+      if (heroBlobs[key]) URL.revokeObjectURL(heroBlobs[key]);
+      delete heroBlobs[key];
+      const file = input.files[0];
+      if (file && file.size > spec.max * 1024 * 1024) {
+        input.value = '';
+        err.textContent = t(`That ${spec.label} is ${(file.size / 1048576).toFixed(0)} MB; the limit is ${spec.max} MB.`);
+      } else if (file) {
+        heroBlobs[key] = URL.createObjectURL(file);
+      }
+      syncFileBlock(key);
+      renderHeroPreview();
+    });
+    block.querySelector('.remove-check input').addEventListener('change', () => {
+      syncFileBlock(key);
+      renderHeroPreview();
+    });
+  });
+
+  async function fillListingOptions(type, selectedId) {
+    const sel = heroForm.linkId;
+    if (!type) {
+      sel.innerHTML = '<option value="">Choose a type first</option>';
+      sel.disabled = true;
+      return;
+    }
+    sel.disabled = true;
+    sel.innerHTML = '<option value="">Loading…</option>';
+    // Always fresh, so the preview shows the listing's current title and price.
+    const posts = (await fetchType(type)) || cache[type] || [];
+    let html = '<option value="">Choose a listing…</option>' + posts.map((p) => {
+      const status = p.status && p.status !== 'active' ? ` (${STATUS_LABEL[p.status] || p.status})` : '';
+      return `<option value="${escapeHtml(p.id)}">${escapeHtml((pick(p.title) || '(untitled)') + status)}</option>`;
+    }).join('');
+    // Keep a deleted listing selectable so the slide can be saved unchanged.
+    if (selectedId && !posts.some((p) => p.id === selectedId)) html += `<option value="${escapeHtml(selectedId)}">(deleted listing)</option>`;
+    sel.innerHTML = html;
+    sel.disabled = false;
+    if (selectedId) sel.value = selectedId;
+    retranslate();
+  }
+
+  function listingForPreview() {
+    const type = heroForm.linkType.value;
+    const id = heroForm.linkId.value;
+    const p = type && id ? (cache[type] || []).find((x) => x.id === id) : null;
+    if (!p) return null;
+    return {
+      type,
+      id,
+      title: p.title,
+      cover: p.cover || (p.images && p.images[0]) || '',
+      price: p.price,
+      currency: p.currency,
+      dealType: p.dealType,
+      priceUnit: p.priceUnit,
+      url: LISTING_PAGE[type]
+    };
+  }
+
+  function formSlide() {
+    const fd = new FormData(heroForm);
+    const text = (k) => {
+      const o = {};
+      LANGS.forEach((l) => { o[l.code] = String(fd.get(`${k}_${l.code}`) || ''); });
+      return o;
+    };
+    const video = heroForm.mediaType.value === 'video';
+    return {
+      mediaType: video ? 'video' : 'image',
+      image: currentFile('image'),
+      video: video ? currentFile('video') : '',
+      videoMobile: video ? currentFile('videoMobile') : '',
+      render: currentFile('render'),
+      kicker: text('kicker'),
+      title1: text('title1'),
+      title2: text('title2'),
+      subtitle: text('subtitle'),
+      buttonText: text('buttonText'),
+      priceChip: text('priceChip'),
+      buttonLink: String(fd.get('buttonLink') || '').trim(),
+      listing: listingForPreview()
+    };
+  }
+
+  function activeHeroLang() {
+    const tab = heroForm.querySelector('.lang-tab.active');
+    return tab ? tab.dataset.lang : 'ku';
+  }
+
+  let previewTimer = 0;
+  function renderHeroPreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(drawHeroPreview, 120);
+  }
+  function drawHeroPreview() {
+    if (!heroPreview || !heroModal.classList.contains('open')) return;
+    const slide = formSlide();
+    const lang = activeHeroLang();
+    $('heroPreviewLang').textContent = LANGS.find((l) => l.code === lang).label;
+    const r = window.TabloHero.resolve(slide, lang);
+    $('heroPreviewEmpty').hidden = !!(r.image || r.video || r.title1 || r.title2 || r.kicker);
+    heroPreview.render(slide, { lang, mobile: heroDevice === 'mobile' });
+    scaleHeroPreview();
+  }
+  function scaleHeroPreview() {
+    const frame = $('heroPreviewFrame');
+    const width = heroDevice === 'mobile' ? 390 : 1280;
+    $('heroPreviewStage').style.transform = `scale(${frame.clientWidth / width})`;
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(scaleHeroPreview).observe($('heroPreviewFrame'));
+
+  $('heroDeviceSeg').querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
+    heroDevice = btn.dataset.device;
+    $('heroDeviceSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+    $('heroPreviewFrame').dataset.device = heroDevice;
+    drawHeroPreview();
+  }));
+
+  heroForm.addEventListener('input', renderHeroPreview);
+  heroForm.addEventListener('change', (e) => {
+    if (e.target.name === 'mediaType') syncMediaType();
+    if (e.target.name === 'linkType') {
+      fillListingOptions(e.target.value).then(renderHeroPreview);
+      return;
+    }
+    renderHeroPreview();
+  });
+  heroForm.querySelector('.i18n-block').addEventListener('click', (e) => {
+    if (e.target.closest('.lang-tab')) renderHeroPreview();
+  });
+
+  // Stop the preview video and free picked files when the editor closes.
+  new MutationObserver(() => {
+    if (!heroModal.classList.contains('open')) {
+      if (heroPreview) heroPreview.destroy();
+      clearHeroBlobs();
+    }
+  }).observe(heroModal, { attributes: true, attributeFilter: ['class'] });
+
+  async function openHeroModal(slide) {
+    if (!slide && hero && hero.slides.length >= hero.limits.maxSlides) {
+      toast(`You can have up to ${hero.limits.maxSlides} slides. Delete one first.`, 'error');
+      return;
+    }
+    heroEditing = slide;
+    clearHeroBlobs();
+    heroForm.reset();
+    heroForm.querySelector('.error-msg').textContent = '';
+    const block = heroForm.querySelector('.i18n-block');
+    block.querySelector('.lang-tab').click();
+    if (slide) {
+      HERO_TEXT.forEach((k) => {
+        LANGS.forEach((l) => setField(heroForm, `${k}_${l.code}`, (slide[k] || {})[l.code]));
+      });
+      heroForm.querySelector(`input[name=mediaType][value="${slide.mediaType === 'video' ? 'video' : 'image'}"]`).checked = true;
+      setField(heroForm, 'buttonLink', slide.buttonLink);
+      setField(heroForm, 'startDate', slide.startDate);
+      setField(heroForm, 'endDate', slide.endDate);
+      heroForm.querySelector('input[type=checkbox][name=visible]').checked = !!slide.visible;
+      heroForm.linkType.value = slide.linkType || '';
+    }
+    await fillListingOptions(heroForm.linkType.value, slide && slide.linkId);
+    updateLangDots(block);
+    syncMediaType();
+    Object.keys(HERO_FILES).forEach(syncFileBlock);
+    $('heroModalTitle').textContent = t(slide ? 'Edit Slide' : 'Add Slide');
+    heroForm.querySelector('button[type=submit] span').textContent = t(slide ? 'Save Changes' : 'Publish Slide');
+    retranslate();
+    openModal(heroModal);
+    drawHeroPreview();
+  }
+
+  heroForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = heroForm.querySelector('.error-msg');
+    err.textContent = '';
+    busy(heroForm, true);
+    try {
+      const fd = new FormData(heroForm);
+      Object.values(HERO_FILES).forEach(({ field }) => {
+        const f = fd.get(field);
+        fd.delete(field);
+        if (f && f.size > 0) fd.append(field, f);
+      });
+      const editing = heroEditing;
+      const url = editing ? `/api/admin/hero/slides/${editing.id}` : '/api/admin/hero/slides';
+      const res = await call(editing ? 'PUT' : 'POST', url, { body: fd });
+      if (!res) return;
+      if (res.data.ok) {
+        closeModal(heroModal);
+        const shown = res.data.slide.state === 'live';
+        toast(editing ? 'Slide updated' : shown ? 'Slide published' : 'Slide saved (not showing yet)');
+        loadHero();
+      } else {
+        err.textContent = t(res.data.error || (res.status === 413 ? 'The upload is too large.' : 'Could not save'));
+      }
+    } catch {
+      err.textContent = t('Could not reach the server. Check your connection and try again.');
+    } finally {
+      busy(heroForm, false);
+    }
   });
 
   // ---------- Account security ----------

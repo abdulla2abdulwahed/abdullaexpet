@@ -17,6 +17,7 @@ const analytics = require('./analytics');
 const authRoutes = require('./auth-routes');
 const adminAuth = require('./routes/admin-auth');
 const posts = require('./routes/posts');
+const hero = require('./routes/hero');
 
 function createApp() {
   if (!config.SESSION_SECRET || config.SESSION_SECRET.length < 32) {
@@ -102,11 +103,13 @@ function createApp() {
     }
   });
   app.use('/api/admin/posts', posts.adminRouter());
+  app.use('/api/admin/hero', hero.adminRouter());
   app.use('/api/posts', posts.publicRouter());
   app.use('/api/auth', authRoutes.router());
   app.use('/api', (req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
 
   // ---------- Pages & files ----------
+  app.get(['/', '/index.html'], hero.homePage());
   app.get('/tabloadmin', (req, res) => res.sendFile(path.join(config.SITE_ROOT, 'tabloadmin.html')));
   app.use('/uploads', serveUploads());
   app.use(express.static(config.SITE_ROOT, { dotfiles: 'deny' }));

@@ -9,6 +9,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="icon" type="image/png" href="tablo-icon.png" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="hero-slider.css" />
 <style>
   :root { --sidebar-w: 250px; --topbar-h: 68px; }
   body { padding-top: 0; overflow-x: hidden; }
@@ -314,6 +315,119 @@
   .qr-box { background: #fff; padding: 10px; width: 200px; height: 200px; border-radius: 8px; margin-bottom: 14px; }
   .qr-box svg { width: 100%; height: 100%; display: block; }
   code.secret, .muted-p code { font-family: ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; word-break: break-all; color: var(--text); }
+
+  /* ---------- Shared form layout ---------- */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+  @media (max-width: 560px) { .row2, .row3 { grid-template-columns: 1fr; } }
+  .error-msg { color: #ef7b7b; font-size: 13.5px; line-height: 1.5; margin-top: 12px; }
+  .error-msg:empty { display: none; }
+
+  /* ---------- Hero slider manager ---------- */
+  .hero-settings { margin-bottom: 18px; }
+  .hero-settings form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 22px; }
+  .hero-settings .field { margin: 0; min-width: 150px; }
+  .hero-settings .check { min-height: 48px; }
+  .hero-settings .btn { min-height: 48px; }
+  .hero-note { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 14px; }
+  .hero-note b { color: var(--text); font-weight: 500; }
+  .data-table .t-row.hero-row {
+    grid-template-columns: 40px 64px minmax(0, 1fr) 150px 60px 140px;
+    grid-template-areas: "handle thumb main state toggle actions";
+  }
+  .hero-row > .drag-handle { grid-area: handle; }
+  .hero-row > .thumb-sm { grid-area: thumb; width: 64px; height: 40px; }
+  .hero-row > .hero-main { grid-area: main; min-width: 0; }
+  .hero-row > .hero-state { grid-area: state; }
+  .hero-row > .switch { grid-area: toggle; }
+  .hero-row > .row-actions { grid-area: actions; }
+  .hero-row .t-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-row.dragging { background: rgba(201,162,75,0.08) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.45); position: relative; z-index: 2; }
+  .drag-handle {
+    width: 40px; height: 44px; display: grid; place-items: center; border: none; background: none;
+    color: var(--muted); cursor: grab; border-radius: 6px; touch-action: none;
+  }
+  .drag-handle:hover, .drag-handle:focus-visible { color: var(--gold-light); background: rgba(255,255,255,0.04); }
+  .drag-handle:active { cursor: grabbing; }
+  .drag-handle svg { width: 18px; height: 18px; }
+  .st.live { color: #7fd1a0; border-color: rgba(127,209,160,0.4); }
+  .st.scheduled { color: #8fb8e8; border-color: rgba(143,184,232,0.4); }
+  .st.ended, .st.listing_missing, .st.listing_unavailable { color: #e2a565; border-color: rgba(226,165,101,0.4); }
+  .switch { position: relative; display: inline-flex; width: 48px; height: 44px; align-items: center; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .switch .switch-ui { width: 42px; height: 24px; border-radius: 24px; background: rgba(255,255,255,0.14); position: relative; transition: background 0.2s; }
+  .switch .switch-ui::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #d9d6cf; transition: transform 0.2s; }
+  .switch input:checked + .switch-ui { background: var(--gold); }
+  .switch input:checked + .switch-ui::after { transform: translateX(18px); background: #1a1404; }
+  .switch input:focus-visible + .switch-ui { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+  [dir="rtl"] .switch .switch-ui::after { left: auto; right: 3px; }
+  [dir="rtl"] .switch input:checked + .switch-ui::after { transform: translateX(-18px); }
+  .row-view { border: 1px solid var(--line); color: var(--gold-light); padding: 7px 8px; border-radius: 6px; display: grid; place-items: center; transition: all 0.2s; }
+  .row-view svg { width: 15px; height: 15px; }
+  .row-view:hover { background: var(--gold-light); color: #1a0a0a; }
+  @media (max-width: 900px) {
+    .data-table .t-row.hero-row {
+      grid-template-columns: 34px 52px minmax(0, 1fr) 52px;
+      grid-template-areas: "handle thumb main toggle" "handle thumb state actions";
+      row-gap: 6px;
+    }
+    .hero-row > .thumb-sm { width: 52px; height: 52px; }
+    .hero-row > .row-actions { justify-content: flex-end; }
+    .hero-row .t-sub { display: block; }
+    .hero-row.t-head { display: none; }
+  }
+
+  .modal.modal-wide { max-width: 1180px; }
+  .hero-editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: start; }
+  .hero-preview-pane { position: sticky; top: 0; }
+  @media (max-width: 980px) {
+    .hero-editor { grid-template-columns: 1fr; }
+    .hero-preview-pane { position: static; order: -1; }
+  }
+  .form-section { border: 1px solid var(--card-line); padding: 18px 18px 4px; margin-bottom: 16px; }
+  .form-section-title { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px; }
+  .form-section > .hint { display: block; font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: -8px 0 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 999px; padding: 3px; margin-bottom: 16px; }
+  .seg label, .seg button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+    cursor: pointer; color: var(--muted); font-size: 13px; background: none; border: none; font-family: inherit;
+  }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .seg label:has(input:checked), .seg button.active { background: var(--gold); color: #1a1404; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+  .file-row { display: flex; align-items: center; gap: 12px; }
+  .file-row input[type=file] { flex: 1; min-width: 0; }
+  .file-prev { width: 84px; height: 56px; border-radius: 6px; object-fit: cover; background: #000; border: 1px solid var(--card-line); flex-shrink: 0; }
+  .file-prev[hidden] { display: none; }
+  img.file-prev.contain { object-fit: contain; background: repeating-conic-gradient(#222 0% 25%, #1a1a1a 0% 50%) 50% / 12px 12px; }
+  .remove-check { min-height: 36px; font-size: 13px; color: var(--muted); }
+  .remove-check[hidden] { display: none; }
+  .video-fields[hidden], .when-video[hidden] { display: none; }
+
+  .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .preview-head .section-title { margin: 0; }
+  .preview-head .seg { margin: 0; }
+  .preview-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--card-line); border-radius: 14px; }
+  /* Sized from the height so the whole phone fits inside the dialog. */
+  .preview-frame[data-device="mobile"] {
+    width: auto; max-width: 100%; height: min(560px, calc(72vh - 150px)); margin: 0 auto;
+    aspect-ratio: 390 / 760; border-radius: 30px; border-width: 6px; border-color: #1c1c1f;
+  }
+  .preview-stage { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+  .preview-frame[data-device="mobile"] .preview-stage { width: 390px; height: 760px; }
+  .preview-slot { position: absolute; inset: 0; }
+  .preview-frame[data-device="desktop"] .hs { --hs-safe-bottom: 56px; }
+  .preview-frame[data-device="mobile"] .hs { --hs-safe-bottom: 28px; --hs-safe-top: 88px; }
+  .preview-search-ghost {
+    position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: 0; pointer-events: none;
+    width: 932px; height: 56px; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.25); border-bottom: none;
+  }
+  .preview-frame[data-device="mobile"] .preview-search-ghost { width: 342px; height: 28px; }
+  .preview-empty { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 24px; background: #0b0b0c; }
+  .preview-empty[hidden] { display: none; }
+  .preview-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 10px; }
+  .preview-note b { color: var(--gold-light); font-weight: 500; }
 </style>
 </head>
 <body>
@@ -373,6 +487,10 @@
       <button class="nav-item active" data-section="dashboard">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
         Dashboard
+      </button>
+      <button class="nav-item" data-section="hero">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M8 20h2M12 20h2M16 20h2" stroke-linecap="round"/></svg>
+        Hero Slider <span class="nav-count" data-count="hero">0</span>
       </button>
       <button class="nav-item" data-section="blog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>
@@ -484,6 +602,26 @@
           </button>
         </div>
         <div class="login-table admin-only" id="loginsTable"></div>
+      </section>
+
+      <!-- Hero slider -->
+      <section class="view" data-view="hero">
+        <div class="view-head">
+          <div class="left"><h2>Hero Slider</h2><span class="count-pill" data-count-pill="hero">0</span></div>
+        </div>
+        <div class="panel hero-settings admin-only">
+          <div class="section-title">Slider settings</div>
+          <form id="heroSettingsForm" novalidate>
+            <label class="check"><input type="checkbox" name="autoplay" value="1" /> Play automatically</label>
+            <div class="field"><label>Seconds per slide</label><input name="interval" type="number" min="3" max="30" step="1" inputmode="numeric" /></div>
+            <div class="field"><label>Transition</label><select name="transition"><option value="fade">Fade</option><option value="slide">Slide</option></select></div>
+            <button class="btn" type="submit"><span>Save settings</span></button>
+            <span class="spinner"></span>
+            <div class="error-msg" role="alert" style="flex-basis:100%;"></div>
+          </form>
+        </div>
+        <p class="hero-note" id="heroSummary"></p>
+        <div class="data-table" id="list-hero"></div>
       </section>
 
       <!-- Blog -->
@@ -760,6 +898,107 @@
   </div>
 </div>
 
+<!-- ===== Hero slide editor ===== -->
+<div class="modal-overlay" id="modal-hero">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle">
+    <div class="modal-head"><h3 id="heroModalTitle">Add Slide</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="hero-editor">
+        <form id="form-hero" novalidate>
+          <div class="form-section">
+            <div class="form-section-title">Background</div>
+            <div class="seg" role="radiogroup" aria-label="Background type">
+              <label><input type="radio" name="mediaType" value="image" checked /> Image</label>
+              <label><input type="radio" name="mediaType" value="video" /> Video</label>
+            </div>
+            <div class="field" data-file="image">
+              <label>Background image <span class="when-video" hidden>(shown while the video loads)</span></label>
+              <div class="file-row"><img class="file-prev" alt="" hidden /><input type="file" name="heroImage" accept="image/jpeg,image/png,image/webp" /></div>
+              <label class="check remove-check" hidden><input type="checkbox" name="removeImage" value="1" /> Remove the current image</label>
+              <span class="hint">JPEG, PNG or WEBP, max 15 MB. A wide photo, at least 1920 × 1080. Leave empty on a slide linked to a listing to use the listing's cover photo.</span>
+            </div>
+            <div class="video-fields" hidden>
+              <div class="field" data-file="video">
+                <label>Background video (computers and tablets)</label>
+                <div class="file-row"><video class="file-prev" muted playsinline hidden></video><input type="file" name="heroVideo" accept="video/mp4,video/webm" /></div>
+                <label class="check remove-check" hidden><input type="checkbox" name="removeVideo" value="1" /> Remove the current video</label>
+                <span class="hint">MP4 or WEBM, max 50 MB. It plays silently on a loop for every visitor, so keep it short (10–20 seconds) and ideally under 10 MB.</span>
+              </div>
+              <div class="field" data-file="videoMobile">
+                <label>Phone version (optional)</label>
+                <div class="file-row"><video class="file-prev" muted playsinline hidden></video><input type="file" name="heroVideoMobile" accept="video/mp4,video/webm" /></div>
+                <label class="check remove-check" hidden><input type="checkbox" name="removeVideoMobile" value="1" /> Remove the current phone video</label>
+                <span class="hint">MP4 or WEBM, max 25 MB, ideally under 4 MB. Phones load this lighter file; without it they get the main video.</span>
+              </div>
+            </div>
+            <div class="field" data-file="render">
+              <label>3D render image (optional)</label>
+              <div class="file-row"><img class="file-prev contain" alt="" hidden /><input type="file" name="heroRender" accept="image/png,image/webp,image/jpeg" /></div>
+              <label class="check remove-check" hidden><input type="checkbox" name="removeRender" value="1" /> Remove the current render</label>
+              <span class="hint">Floats beside the text, with the price chip on it. A PNG or WEBP with a transparent background looks best.</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Text</div>
+            <div class="i18n-block" data-fields="kicker:Small line above the title:input::80|title1:Title, line 1:input::80|title2:Title, line 2 (gold):input::80|subtitle:Subtitle:textarea::280|buttonText:Button text:input::40|priceChip:Price chip:input::60"></div>
+            <div class="field">
+              <label>Button link</label>
+              <input name="buttonLink" maxlength="500" autocomplete="off" placeholder="/properties.html or https://…" />
+              <span class="hint">A page on this site, or a full link starting with https://. The button only shows when it has a link (or the slide is linked to a listing).</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Link to a listing (optional)</div>
+            <div class="row2">
+              <div class="field"><label>Listing type</label>
+                <select name="linkType"><option value="">No listing</option><option value="property">Property</option><option value="travel">Travel package</option><option value="car">Car</option></select>
+              </div>
+              <div class="field"><label>Listing</label><select name="linkId" disabled><option value="">Choose a type first</option></select></div>
+            </div>
+            <span class="hint">Anything you leave empty above (title, background image, price chip, button link) is taken from the listing and stays in sync when the listing changes. While the listing is hidden, sold, rented or deleted, the slide is not shown.</span>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Schedule and visibility</div>
+            <div class="row2">
+              <div class="field"><label>Show from</label><input type="date" name="startDate" /></div>
+              <div class="field"><label>Show until</label><input type="date" name="endDate" /></div>
+            </div>
+            <span class="hint">Optional, in Erbil time: the slide appears at the start of the first day and disappears after the last day. Leave both empty to show it all the time.</span>
+            <div class="field">
+              <input type="hidden" name="visible" value="0" />
+              <label class="check"><input type="checkbox" name="visible" value="1" checked /> Show on the homepage</label>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-solid"><span>Publish Slide</span></button>
+            <span class="spinner"></span>
+          </div>
+          <div class="error-msg" role="alert"></div>
+        </form>
+
+        <aside class="hero-preview-pane" aria-label="Live preview">
+          <div class="preview-head">
+            <div class="section-title">Live preview</div>
+            <div class="seg" id="heroDeviceSeg">
+              <button type="button" data-device="desktop" class="active">Desktop</button>
+              <button type="button" data-device="mobile">Phone</button>
+            </div>
+          </div>
+          <div class="preview-frame" id="heroPreviewFrame" data-device="desktop">
+            <div class="preview-stage" id="heroPreviewStage"><div class="preview-slot" id="heroPreviewSlot"></div><div class="preview-search-ghost"></div></div>
+            <div class="preview-empty" id="heroPreviewEmpty">Add a background image or video to see the preview.</div>
+          </div>
+          <p class="preview-note">Showing the <b id="heroPreviewLang">کوردی</b> text: switch the language tabs to preview the others. The dashed bar marks where the homepage search box overlaps the slide.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- ===== Confirm dialog ===== -->
 <div class="modal-overlay confirm-modal" id="confirmModal">
   <div class="modal">
@@ -780,6 +1019,7 @@
 <script src="i18n-data.js"></script>
 <script src="lang.js"></script>
 <script src="api.js"></script>
+<script src="hero-slider.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
