@@ -606,7 +606,7 @@ window.TABLO_I18N = {
     "Limited offer": "ئۆفەری سنووردار",
     /* ---- Hero slider ---- */
     "Highlights": "دیارترینەکان",
-    "Slideshow": "سلایدشۆ",
+    "Slideshow": "سلایدەکان",
     "Slide %1 of %2": "سلایدی %1 لە %2",
     "Previous slide": "سلایدی پێشوو",
     "Next slide": "سلایدی دواتر",
@@ -1217,7 +1217,7 @@ window.TABLO_I18N = {
     "Limited offer": "عرض محدود",
     /* ---- Hero slider ---- */
     "Highlights": "أبرز العروض",
-    "Slideshow": "عرض شرائح",
+    "Slideshow": "عرض الشرائح",
     "Slide %1 of %2": "الشريحة %1 من %2",
     "Previous slide": "الشريحة السابقة",
     "Next slide": "الشريحة التالية",
