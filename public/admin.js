@@ -138,6 +138,35 @@
     if (spin) spin.classList.toggle('on', on);
   }
 
+  // Upload limits in MB, the same caps the server enforces
+  // (server/lib/uploads.js). nginx refuses any request over 100 MB, so one
+  // save carries at most perSave MB of files; the rest is room for the text.
+  // Checked before sending, so nobody waits through a long upload on mobile
+  // data only to have it refused.
+  const UPLOAD = { image: 10, video: 60, perSave: 95 };
+  const MiB = 1024 * 1024;
+  const sizeMB = (bytes) => (bytes / MiB).toFixed(bytes < 10 * MiB ? 1 : 0);
+  const isVideoFile = (f) => /^video\//.test(f.type) || /\.(mp4|mov|webm)$/i.test(f.name);
+
+  // Returns a message if the files in `fd` break a limit, else ''.
+  // `caps` sets a different per-file limit for named fields.
+  function uploadProblem(fd, caps) {
+    let total = 0;
+    for (const [field, value] of fd.entries()) {
+      if (!(value instanceof File) || !value.size) continue;
+      total += value.size;
+      const max = (caps && caps[field]) || (isVideoFile(value) ? UPLOAD.video : UPLOAD.image);
+      if (value.size > max * MiB) {
+        return t(`"${value.name}" is ${sizeMB(value.size)} MB; the limit is ${max} MB.`);
+      }
+    }
+    if (total > UPLOAD.perSave * MiB) {
+      return t(`These files add up to ${sizeMB(total)} MB, but one save can carry at most ${UPLOAD.perSave} MB. ` +
+        'Save the video in a separate save, or use fewer or smaller photos.');
+    }
+    return '';
+  }
+
   // Central API call: handles expired sessions in one place.
   async function call(method, url, opts) {
     const res = await api.request(url, Object.assign({ method }, opts));
@@ -752,6 +781,11 @@
           fd.delete(name);
           files.forEach((f) => fd.append(name, f));
         });
+        const problem = uploadProblem(fd);
+        if (problem) {
+          errorEl.textContent = problem;
+          return;
+        }
         const url = editId ? `/api/admin/posts/${type}/${editId}` : `/api/admin/posts/${type}`;
         const res = await call(editId ? 'PUT' : 'POST', url, { body: fd });
         if (!res) return;
@@ -786,10 +820,10 @@
   const LISTING_PAGE = { property: '/properties.html', travel: '/travel.html', car: '/cars.html' };
   // Slide property -> upload field name and client-side size cap (the server checks too).
   const HERO_FILES = {
-    image: { field: 'heroImage', max: 15, label: 'image' },
-    video: { field: 'heroVideo', max: 50, label: 'video' },
-    videoMobile: { field: 'heroVideoMobile', max: 25, label: 'phone video' },
-    render: { field: 'heroRender', max: 15, label: 'render' }
+    image: { field: 'heroImage', max: UPLOAD.image, label: 'image' },
+    video: { field: 'heroVideo', max: 40, label: 'video' },
+    videoMobile: { field: 'heroVideoMobile', max: 20, label: 'phone video' },
+    render: { field: 'heroRender', max: UPLOAD.image, label: 'render' }
   };
   const GRIP_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>';
   const EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1250,6 +1284,12 @@
         fd.delete(field);
         if (f && f.size > 0) fd.append(field, f);
       });
+      const caps = Object.fromEntries(Object.values(HERO_FILES).map(({ field, max }) => [field, max]));
+      const problem = uploadProblem(fd, caps);
+      if (problem) {
+        err.textContent = problem;
+        return;
+      }
       const editing = heroEditing;
       const url = editing ? `/api/admin/hero/slides/${editing.id}` : '/api/admin/hero/slides';
       const res = await call(editing ? 'PUT' : 'POST', url, { body: fd });

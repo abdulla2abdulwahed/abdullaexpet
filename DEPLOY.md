@@ -112,7 +112,10 @@ migrations package-lock.json package.json routes scripts server.js users-db.js`.
 cd /var/www/tablorealestate-restore/staging/server && sudo npm ci --omit=dev --ignore-scripts
 ```
 
-`--ignore-scripts`: none of the site's packages need install scripts, so none run as root.
+`--ignore-scripts` stops package install scripts from running as root. The site
+doesn't need any: none of the 82 packages this installs has an install script or
+native code. Password hashing uses `bcryptjs`, which is plain JavaScript; there is no
+`bcrypt`, `argon2` or `sharp`. So the site starts exactly as it would without the flag.
 
 ## 5. Settings in server/.env
 
@@ -138,6 +141,14 @@ sudo stat -c '%U:%G %a' "$F"       # must still print root:tablorealestate 640
 Expected names: `ADMIN_PASSWORD` (removed in step 9), `SESSION_SECRET`, `PORT`,
 `DATA_ENCRYPTION_KEY`, `PUBLIC_ORIGIN`. `NODE_ENV=production` is already set by the
 systemd unit.
+
+Then save a copy of `.env` with the new key. The step 2 backup was made before the
+key existed:
+
+```bash
+sudo cp -p /var/www/tablorealestate-restore/tablo/server/.env /root/tablorealestate-backups/env-$(date +%F-%H%M) && \
+sudo ls -l /root/tablorealestate-backups | tail -3     # the env-… copy: root tablorealestate, -rw-r-----
+```
 
 ## 6. Preview the data migration (changes nothing)
 
@@ -189,26 +200,36 @@ sudo cp /etc/nginx/sites-available/tablo /root/nginx-tablo-$(date +%F-%H%M).bak
 If any of the three lines is missing, add it inside `location / { ... }` with
 `sudo nano /etc/nginx/sites-available/tablo`.
 
-Raise the upload size from 10M to 64M, then test and reload:
+Raise the upload size from 10M to 100M, then test and reload:
 
 ```bash
-sudo sed -i -E 's/^([[:space:]]*)client_max_body_size[[:space:]]+10[mM];/\1client_max_body_size 64M;/' /etc/nginx/sites-available/tablo
-sudo grep -n "client_max_body_size" /etc/nginx/sites-available/tablo      # should now say 64M
+sudo sed -i -E 's/^([[:space:]]*)client_max_body_size[[:space:]]+10[mM];/\1client_max_body_size 100M;/' /etc/nginx/sites-available/tablo
+sudo grep -n "client_max_body_size" /etc/nginx/sites-available/tablo      # should now say 100M
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
 - If the `grep` prints nothing, the 10M limit is set somewhere else. Add
-  `client_max_body_size 64M;` on its own line inside the `server { listen 443 ... }`
+  `client_max_body_size 100M;` on its own line inside the `server { listen 443 ... }`
   block, just above `location /`, then run the last line.
 - `nginx -t` checks the whole configuration first, and nothing changes if it fails.
   A reload doesn't interrupt either site.
 - To undo: copy the `.bak` from `/root` back over `/etc/nginx/sites-available/tablo`,
   then run `sudo nginx -t && sudo systemctl reload nginx`.
 
-**About 64M:** one save in the admin can then carry about 64 MB in total. The site
-itself accepts listing videos up to 150 MB and photos up to 15 MB each (up to 30 per
-listing). A save bigger than 64 MB is refused by nginx, for example a long video, or
-many large photos uploaded in one go. Setting `200M` here instead allows those.
+**About 100M:** this matches the site's own limits:
+
+| Upload | Limit |
+|---|---|
+| Photos | 10 MB each |
+| Listing video | 60 MB |
+| Slide video | 40 MB |
+| Slide phone video | 20 MB |
+
+The admin also refuses any single save over 95 MB of files before sending anything;
+the rest of the 100 MB is room for the form's text. The message says to save the
+video separately, or use fewer or smaller photos. Saving a video on its own keeps the
+listing's photos. If you ever change this number, the limits in
+`server/lib/uploads.js` and `public/admin.js` (`UPLOAD`) need to change with it.
 
 ## 8. Switch to the new version (site offline for a minute or two)
 
@@ -298,7 +319,9 @@ rollback). The next deploy's step 3 removes it.
    Google Authenticator, sign out, sign back in: it asks for the 6-digit code.
 4. Type a wrong password 5 times for any username: the account locks for 15 minutes.
 5. Public site → Properties: cards show prices (or "Price on request").
-6. tablosystem.cloud still works as before.
+6. Edit a listing, choose a photo over 10 MB and save: the admin says the limit is
+   10 MB straight away, without uploading it.
+7. tablosystem.cloud still works as before.
 
 **Hero slider** (no extra steps: slides are stored in `server/data/hero.json`, created
 when you first save a slide; nginx already passes the homepage to Node, which the
@@ -343,7 +366,8 @@ sits in your OneDrive folder.
   sign-in fails until you run `admin.js reset-2fa USERNAME` for each account (nothing
   else is lost).
 - It belongs with the data: if you ever move or restore `server/data` elsewhere, take
-  `server/.env` with it. The step 2 backup contains both.
+  `server/.env` with it. The copy from step 5 (`/root/tablorealestate-backups/env-…`)
+  holds the key; later deploys' step 2 backups contain both.
 
 ---
 

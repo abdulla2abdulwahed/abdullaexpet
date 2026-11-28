@@ -19,8 +19,11 @@ const { ensureDir } = require('./store');
 const { ValidationError } = require('./validate');
 
 const MB = 1024 * 1024;
-const IMAGE_MAX_BYTES = 15 * MB;
-const VIDEO_MAX_BYTES = 150 * MB;
+// Sized for visitors on mobile data, and to fit nginx's 100 MB request limit
+// (client_max_body_size 100M). The admin checks the same caps, and a 95 MB
+// total per save, before sending anything (public/admin.js UPLOAD).
+const IMAGE_MAX_BYTES = 10 * MB;
+const VIDEO_MAX_BYTES = 60 * MB;
 
 // Upload field name -> what it accepts and how many files. Optional `exts`
 // narrows the accepted formats; optional `maxBytes` lowers the size cap.
@@ -35,8 +38,8 @@ const FIELDS = {
   // Homepage slider. Background videos autoplay for every visitor, so they
   // are limited to formats all browsers play (no MOV) and kept smaller.
   heroRender: { kind: 'image', maxCount: 1 },
-  heroVideo: { kind: 'video', maxCount: 1, exts: ['.mp4', '.webm'], maxBytes: 50 * MB },
-  heroVideoMobile: { kind: 'video', maxCount: 1, exts: ['.mp4', '.webm'], maxBytes: 25 * MB }
+  heroVideo: { kind: 'video', maxCount: 1, exts: ['.mp4', '.webm'], maxBytes: 40 * MB },
+  heroVideoMobile: { kind: 'video', maxCount: 1, exts: ['.mp4', '.webm'], maxBytes: 20 * MB }
 };
 
 const IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/webp'];
