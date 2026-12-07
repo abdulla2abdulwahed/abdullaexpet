@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablo — تابلۆ</title>
+<meta name="description" content="Tablo — Real Estate, Travel & Car Rental in Erbil, Dream City.">
+<link rel="icon" type="image/png" href="img/tablo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident local brand from Erbil — warm, clear, modern; not dark-luxury cliché.
+   IDEA: the company "tablo" (signboard): one board, three doors — home, trip, car.
+   PICTURE: hero collage of Tablo's own listing posters fanned like cards on a purple field.
+   COLOUR and TYPE: logo purple #7A6379 dominant, gold #D6AF3A accent, white panels; Noto Kufi Arabic + Vazirmatn.
+   LAYOUT: sticky header with language switch, hero (text+search | poster fan), division doors, listings per division, contact, footer. */
+:root{color-scheme:light dark;--p:#7A6379;--pd:#5b4659;--g:#D6AF3A;
+--bg:light-dark(#F8F6F9,#141016);--card:light-dark(#fff,#1f1922);--ink:light-dark(#2B2230,#f0eaf2);--mute:light-dark(#6d6272,#b2a7b7);--line:light-dark(#e8e2eb,#342a39);--soft:light-dark(#efe9f0,#1a141d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,"Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Vazirmatn,sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+:lang(en) h1,:lang(en) h2,:lang(en) h3{font-family:Vazirmatn,sans-serif;font-weight:800}
+h1{font-size:clamp(32px,5vw,54px);font-weight:800}h2{font-size:clamp(26px,3.3vw,38px)}h3{font-size:18px}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:1340px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font:800 22px/1 Vazirmatn,sans-serif;color:var(--p);letter-spacing:.02em}
+.brand b span{color:var(--g)}
+nav{display:flex;gap:2px;flex:1;justify-content:center}
+nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;color:var(--mute);white-space:nowrap}
+nav a:hover{background:var(--soft);color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.lang button{border:0;background:transparent;color:var(--mute);font:700 13px Vazirmatn,sans-serif;min-width:40px;min-height:34px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--p);color:#fff}
+.menu{display:none;border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:12px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;border:0;font:700 15px Vazirmatn,sans-serif;cursor:pointer;text-decoration:none;background:var(--g);color:#2B2230;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px #b89220}
+.btn.o{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.p{background:var(--p);color:#fff}
+.btn svg{width:18px;height:18px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#9a8399 0,#7A6379 45%,#4f3c4e 100%);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -1px -10%;height:70px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;position:relative;z-index:1;padding-bottom:40px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#ffffff1c;border:1px solid #ffffff30;padding:6px 14px;border-radius:99px;font-size:14px;margin-bottom:18px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--g)}
+.hero h1 em{font-style:normal;color:var(--g)}
+.lead{font-size:18px;color:#f1e9f2;max-width:520px;margin:16px 0 26px}
+.search{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 24px 50px -24px #000a;max-width:560px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-height:42px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Vazirmatn,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}
+.sf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+input,select,textarea{font:16px Vazirmatn,sans-serif;min-height:46px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.fan{position:relative;aspect-ratio:1/0.9}
+.fan img{position:absolute;width:68%;border-radius:18px;box-shadow:0 30px 60px -20px #0009;border:4px solid #fff;transition:transform .4s}
+.fan img:nth-child(1){top:4%;inset-inline-start:0;transform:rotate(-7deg)}
+.fan img:nth-child(2){top:22%;inset-inline-end:0;transform:rotate(6deg)}
+.fan img:nth-child(3){bottom:0;inset-inline-start:16%;transform:rotate(-1deg);z-index:2}
+.fan:hover img:nth-child(1){transform:rotate(-10deg) translateY(-8px)}.fan:hover img:nth-child(2){transform:rotate(9deg) translateY(-8px)}
+.stats{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.stats b{display:block;font:800 26px Vazirmatn;color:var(--g)}.stats span{font-size:14px;color:#e9dfea}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.door:hover{transform:translateY(-6px);box-shadow:0 26px 44px -26px #7A637999}
+.door .lg{width:96px;height:96px;border-radius:20px;background:#fff;padding:8px;border:1px solid var(--line)}
+.door .lg img{width:100%;height:100%;object-fit:contain}
+.door p{margin:0;color:var(--mute)}
+.door .n{position:absolute;top:22px;inset-inline-end:22px;background:var(--soft);color:var(--p);font-weight:700;font-size:14px;padding:4px 12px;border-radius:99px}
+:root[data-theme=dark] .door .n{color:var(--g)}
+.door .go{margin-top:auto;font-weight:700;color:var(--p);display:flex;gap:6px;align-items:center}
+:root[data-theme=dark] .door .go{color:var(--g)}
+.sub{color:var(--mute);max-width:640px;margin:8px 0 0}
+/* listings */
+.alt{background:var(--soft)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.chips button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Vazirmatn,sans-serif;cursor:pointer}
+.chips button.on{background:var(--p);border-color:var(--p);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 36px -24px #2B223088}
+.card .im{aspect-ratio:16/10;background:var(--soft);position:relative;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:var(--g);color:#2B2230;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--mute);font-size:14px}
+.meta span{display:inline-flex;gap:5px;align-items:center}.meta svg{width:16px;height:16px}
+.card .ft{display:flex;gap:8px;margin-top:auto;padding-top:12px}
+.card .ft .btn{flex:1;min-height:42px;font-size:14px;padding:0 12px}
+.more{display:flex;justify-content:center;margin-top:26px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.svc div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:12px;align-items:center;font-weight:600}
+.svc i{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none;font-style:normal;color:var(--p)}
+.svc svg{width:22px;height:22px}
+.tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:start}
+.tform{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.tform .full{grid-column:1/-1}
+/* contact */
+.contact{background:linear-gradient(160deg,#7A6379,#4f3c4e);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cl{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+.cl a,.cl div{display:flex;gap:12px;align-items:center;text-decoration:none;background:#ffffff14;border:1px solid #ffffff24;border-radius:14px;padding:12px 14px}
+.cl i{width:40px;height:40px;border-radius:10px;background:var(--g);color:#2B2230;display:grid;place-items:center;flex:none}
+.cl svg{width:20px;height:20px}.cl small{display:block;color:#e2d6e3;font-size:13px}
+.contact form{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:12px;align-self:start}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:12px;background:#ffffff1c;display:grid;place-items:center}
+.soc svg{width:20px;height:20px}
+footer{background:#2B2230;color:#cbbfcc;padding:26px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wa{position:fixed;bottom:18px;inset-inline-end:18px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px #0007;z-index:30}
+.wa svg{width:30px;height:30px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:980px){nav{display:none}nav.open{display:flex;position:absolute;top:100%;inset-inline:0;flex-direction:column;background:var(--card);padding:10px;border-bottom:1px solid var(--line)}.menu{display:grid;place-items:center}.hd{position:relative;justify-content:space-between}.lang{margin-inline-start:auto}}
+@media(max-width:900px){.hg,.cg,.tg{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.fan{max-width:460px;width:100%;margin:auto}.svc{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.sf{grid-template-columns:1fr}.svc{grid-template-columns:1fr}.tform{grid-template-columns:1fr}.stats{gap:18px}.brand b{display:none}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a class="brand" href="#top"><img src="img/tablo-icon.png" alt=""><b>TAB<span>LO</span></b></a>
+  <nav id="nav">
+    <a href="#top" data-i="home"></a><a href="#properties" data-i="props"></a><a href="#cars" data-i="cars"></a><a href="#travel" data-i="travel"></a><a href="#contact" data-i="contact"></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ku">کوردی</button><button data-l="ar">عربي</button><button data-l="en">EN</button></div>
+  <button class="menu" id="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap hg">
+  <div>
+    <span class="eyebrow"><i></i><span data-i="where"></span></span>
+    <h1><span data-i="h1a"></span><br><em data-i="h1b"></em></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="search">
+      <div class="tabs" role="tablist" id="stabs">
+        <button role="tab" data-k="properties" data-i="props"></button>
+        <button role="tab" data-k="cars" data-i="cars"></button>
+        <button role="tab" data-k="travel" data-i="travel"></button>
+      </div>
+      <form class="sf" id="sform">
+        <label><span data-i="type"></span><select id="sType"></select></label>
+        <label id="sExtraL"><span id="sExtraT"></span><select id="sExtra"></select></label>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i="search"></span></button>
+      </form>
+    </div>
+    <div class="stats"><div><b id="stP"></b><span data-i="stP"></span></div><div><b id="stC"></b><span data-i="stC"></span></div><div><b>24/7</b><span data-i="stS"></span></div></div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <img src="img/property-4.webp" alt=""><img src="img/car-0.webp" alt=""><img src="img/property-2.webp" alt="">
+  </div>
+</div></section>
+
+<section class="band" id="divisions" style="padding-top:20px"><div class="wrap">
+  <h2 data-i="divT"></h2><p class="sub" data-i="divS"></p>
+  <div class="doors">
+    <a class="door" href="#properties"><span class="n" id="nP"></span><div class="lg"><img src="img/logo-estate.webp" alt="Tablo Real Estate"></div><h3 data-i="props"></h3><p data-i="dP"></p><span class="go" data-i="seeAll"></span></a>
+    <a class="door" href="#cars"><span class="n" id="nC"></span><div class="lg"><img src="img/logo-car.webp" alt="Tablo Car Rental"></div><h3 data-i="cars"></h3><p data-i="dC"></p><span class="go" data-i="seeAll"></span></a>
+    <a class="door" href="#travel"><div class="lg"><img src="img/logo-travel.webp" alt="Tablo Travel"></div><h3 data-i="travel"></h3><p data-i="dT"></p><span class="go" data-i="planTrip"></span></a>
+  </div>
+</div></section>
+
+<section class="band alt" id="properties"><div class="wrap">
+  <div class="sh"><div><h2 data-i="propT"></h2><p class="sub" data-i="propS"></p></div></div>
+  <div class="chips" id="pChips"></div>
+  <div class="grid" id="pGrid"></div>
+</div></section>
+
+<section class="band" id="cars"><div class="wrap">
+  <div class="sh"><div><h2 data-i="carT"></h2><p class="sub" data-i="carS"></p></div></div>
+  <div class="chips" id="cChips"></div>
+  <div class="grid" id="cGrid"></div>
+  <div class="more"><button class="btn o" id="cMore" data-i="showMore"></button></div>
+</div></section>
+
+<section class="band alt" id="travel"><div class="wrap tg">
+  <div>
+    <h2 data-i="trT"></h2><p class="sub" data-i="trS"></p>
+    <div class="svc" id="svc"></div>
+  </div>
+  <form class="tform" id="tform">
+    <h3 class="full" data-i="planTrip"></h3>
+    <label class="full"><span data-i="dest"></span><input id="tDest" required></label>
+    <label><span data-i="date"></span><input type="date" id="tDate"></label>
+    <label><span data-i="pax"></span><input type="number" id="tPax" min="1" value="2"></label>
+    <button class="btn p full" type="submit" data-i="sendWa"></button>
+  </form>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cg">
+  <div>
+    <h2 data-i="contactT"></h2><p style="color:#eee3ef;margin-top:8px" data-i="contactS"></p>
+    <ul class="cl">
+      <li><a href="tel:+9647502651919"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span><small data-i="call"></small><span dir="ltr">0750 265 1919</span></span></a></li>
+      <li><a href="mailto:info@tablocompany.net"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></i><span><small data-i="email"></small>info@tablocompany.net</span></a></li>
+      <li><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span><small data-i="visit"></small><span data-i="addr"></span></span></a></li>
+    </ul>
+    <div class="soc">
+      <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61570019833830" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+      <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2c-1.5 0-2.9-.4-4-1.2v6.3A5.7 5.7 0 1 1 10.3 9.6v3.3a2.5 2.5 0 1 0 2.4 2.5V3z"/></svg></a>
+    </div>
+  </div>
+  <form id="cform">
+    <h3 data-i="msgT"></h3>
+    <label><span data-i="name"></span><input id="cName" required autocomplete="name"></label>
+    <label><span data-i="interest"></span><select id="cInt"></select></label>
+    <label><span data-i="msg"></span><textarea id="cMsg" rows="3"></textarea></label>
+    <button class="btn" type="submit" data-i="sendWa"></button>
+    <p class="note" style="margin:0" data-i="waNote"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Tablo · <span data-i="footer"></span></span><span dir="ltr">info@tablocompany.net · 0750 265 1919</span></div></footer>
+
+<a class="wa" id="waFab" href="https://wa.me/9647502651919" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+
+<script>{
+const WA='9647502651919';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=m=>`https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+
+/* Real listings from tablorealestate.com/api/posts (titles tidied) */
+const props=[
+ {t:'Spanish Village',c:'townhouse',img:'property-0',area:'250–1050'},
+ {t:'Spanish Village 2',c:'townhouse',img:'property-1',area:'250–1050'},
+ {t:'Olive Garden',c:'villa',img:'property-2',area:'250–1050'},
+ {t:'Olive Garden',c:'townhouse',img:'property-3',area:'250–1050'},
+ {t:'British Village',c:'villa',img:'property-4',area:'250–1050'},
+ {t:'British Village',c:'villa',img:'property-5',area:'250–1050'}];
+const cars=[
+ {t:'BMW X3',y:2023,b:'BMW',img:'car-0'},{t:'BYD',y:2025,b:'BYD',img:'car-1'},{t:'Land Rover Defender',y:2020,b:'Land Rover',img:'car-2'},
+ {t:'Toyota Camry',y:2023,b:'Toyota',img:'car-3'},{t:'Toyota Hilux',y:2022,b:'Toyota',img:'car-4'},{t:'MG 5',y:2025,b:'MG',img:'car-5'},
+ {t:'MG 5',y:2025,b:'MG',img:'car-6'},{t:'Nissan Sentra',y:2016,b:'Nissan',img:'car-7'},{t:'MG 5',y:2024,b:'MG',img:'car-8'},
+ {t:'Hyundai Elantra',y:2024,b:'Hyundai',img:'car-9'},{t:'Toyota Corolla',y:2023,b:'Toyota',img:'car-10'},{t:'MG 5',y:2025,b:'MG',img:'car-11'}];
+
+const T={
+ku:{home:'سەرەکی',props:'خانووبەرە',cars:'بەکرێدانی ئۆتۆمبێل',travel:'گەشت و گوزار',contact:'پەیوەندی',where:'هەولێر · دریم سیتی',
+h1a:'ماڵ، ئۆتۆمبێل و گەشت',h1b:'هەمووی لە تابلۆ',lead:'موڵکی نوێ لە باشترین پرۆژەکانی هەولێر، ئۆتۆمبێلی بەکرێ بە ڕۆژانە، مانگانە و ساڵانە، و ڕێکخستنی گەشتەکەت. هەمووی لە یەک شوێن.',
+type:'جۆر',search:'گەڕان',stP:'پرۆژەی خانووبەرە',stC:'ئۆتۆمبێلی بەکرێ',stS:'پشتگیری',
+divT:'سێ خزمەتگوزاری، یەک تیم',divS:'هەرچییەکت پێویستە، تیمی تابلۆ لە دریم سیتی ئامادەیە یارمەتیت بدات.',
+dP:'ڤێلا و تاون هاوس بۆ فرۆشتن لە پرۆژەکانی هەولێر.',dC:'ئۆتۆمبێلی نوێ بۆ کرێ: ڕۆژانە، مانگانە و ساڵانە.',dT:'بلیت، هوتێل، ڤیزا و پاکێجی گەشت.',seeAll:'هەمووی ببینە ←',planTrip:'گەشتەکەت پلان بکە ←',
+propT:'موڵکەکانی تابلۆ',propS:'پرۆژە نوێیەکانی هەولێر. بۆ نرخ و وردەکاری، ڕاستەوخۆ لە واتسئاپ پرسیار بکە.',
+all:'هەموو',villa:'ڤێلا',townhouse:'تاون هاوس',forSale:'بۆ فرۆشتن',forRent:'بۆ کرێ',area:'م²',erbil:'هەولێر',details:'وردەکاری',call:'پەیوەندی',
+carT:'بەکرێدانی ئۆتۆمبێل',carS:'ڕۆژانە، مانگانە و ساڵانە. هەموو ئۆتۆمبێلەکان ئۆتۆماتیکن.',auto:'ئۆتۆماتیک',seats:'٥ کورسی',reserve:'بەکرێ بگرە',showMore:'ئۆتۆمبێلی زیاتر',showLess:'کەمتر',
+trT:'گەشت و گوزار',trS:'پێمان بڵێ دەتەوێت بچیتە کوێ، ئێمە هەموو شتێکت بۆ ڕێکدەخەین.',svc:['بلیتی فڕۆکە','حجزی هوتێل','ڤیزا','گەشتی خێزانی','هەنگوینی مانگ','عومرە'],
+dest:'بۆ کوێ؟',date:'بەرواری ڕۆیشتن',pax:'ژمارەی گەشتیار',sendWa:'ناردن بە واتسئاپ',
+contactT:'سەردانمان بکە یان پەیوەندی بکە',contactS:'نووسینگەکەمان لە دریم سیتی، هەولێرە. لە واتسئاپ خێراترین وەڵام وەردەگریت.',email:'ئیمەیڵ',visit:'ناونیشان',addr:'هەولێر، دریم سیتی',
+msgT:'نامەیەک بنێرە',name:'ناوت',interest:'پرسیارەکەت دەربارەی',msg:'نامە',waNote:'نامەکەت لە واتسئاپ دەکرێتەوە، تەنها Send دابگرە.',footer:'خانووبەرە · ئۆتۆمبێل · گەشت',
+mP:'سڵاو تابلۆ، دەمەوێت زانیاری زیاترم هەبێت دەربارەی ',mC:'سڵاو تابلۆ، دەمەوێت ئەم ئۆتۆمبێلە بەکرێ بگرم: ',mT:'سڵاو تابلۆ، دەمەوێت گەشتێک ڕێکبخەم.'},
+ar:{home:'الرئيسية',props:'العقارات',cars:'تأجير السيارات',travel:'السفر والسياحة',contact:'اتصل بنا',where:'أربيل · دريم سيتي',
+h1a:'بيت، سيارة ورحلة',h1b:'كلها في تابلو',lead:'عقارات جديدة في أفضل مشاريع أربيل، سيارات للإيجار يومي وشهري وسنوي، وتنظيم رحلتك. كل شيء في مكان واحد.',
+type:'النوع',search:'بحث',stP:'مشاريع عقارية',stC:'سيارات للإيجار',stS:'دعم',
+divT:'ثلاث خدمات، فريق واحد',divS:'مهما كان طلبك، فريق تابلو في دريم سيتي جاهز لمساعدتك.',
+dP:'فلل وتاون هاوس للبيع في مشاريع أربيل.',dC:'سيارات حديثة للإيجار: يومي، شهري وسنوي.',dT:'تذاكر، فنادق، فيزا وباقات سفر.',seeAll:'عرض الكل ←',planTrip:'خطط لرحلتك ←',
+propT:'عقارات تابلو',propS:'أحدث مشاريع أربيل. للسعر والتفاصيل، اسألنا مباشرة على واتساب.',
+all:'الكل',villa:'فيلا',townhouse:'تاون هاوس',forSale:'للبيع',forRent:'للإيجار',area:'م²',erbil:'أربيل',details:'التفاصيل',call:'اتصال',
+carT:'تأجير السيارات',carS:'يومي، شهري وسنوي. جميع السيارات أوتوماتيك.',auto:'أوتوماتيك',seats:'٥ مقاعد',reserve:'احجز الآن',showMore:'سيارات أكثر',showLess:'أقل',
+trT:'السفر والسياحة',trS:'أخبرنا إلى أين تريد الذهاب، ونحن نرتب لك كل شيء.',svc:['تذاكر طيران','حجز فنادق','فيزا','رحلات عائلية','شهر العسل','عمرة'],
+dest:'إلى أين؟',date:'تاريخ السفر',pax:'عدد المسافرين',sendWa:'إرسال عبر واتساب',
+contactT:'زورنا أو تواصل معنا',contactS:'مكتبنا في دريم سيتي، أربيل. أسرع رد عبر واتساب.',email:'البريد الإلكتروني',visit:'العنوان',addr:'أربيل، دريم سيتي',
+msgT:'أرسل رسالة',name:'الاسم',interest:'استفسارك عن',msg:'الرسالة',waNote:'ستفتح رسالتك في واتساب، فقط اضغط إرسال.',footer:'عقارات · سيارات · سفر',
+mP:'مرحباً تابلو، أريد معلومات أكثر عن ',mC:'مرحباً تابلو، أريد استئجار هذه السيارة: ',mT:'مرحباً تابلو، أريد ترتيب رحلة.'},
+en:{home:'Home',props:'Real Estate',cars:'Car Rental',travel:'Travel',contact:'Contact',where:'Erbil · Dream City',
+h1a:'Homes, cars and trips',h1b:'all at Tablo',lead:'New properties in Erbil’s best projects, cars for daily, monthly and yearly rental, and travel planned for you. All in one place.',
+type:'Type',search:'Search',stP:'Property projects',stC:'Rental cars',stS:'Support',
+divT:'Three services, one team',divS:'Whatever you need, the Tablo team in Dream City is ready to help.',
+dP:'Villas and townhouses for sale in Erbil’s projects.',dC:'Modern cars for rent: daily, monthly and yearly.',dT:'Tickets, hotels, visas and travel packages.',seeAll:'See all →',planTrip:'Plan your trip →',
+propT:'Tablo properties',propS:'The latest projects in Erbil. Ask on WhatsApp for prices and details.',
+all:'All',villa:'Villa',townhouse:'Townhouse',forSale:'For sale',forRent:'For rent',area:'m²',erbil:'Erbil',details:'Details',call:'Call',
+carT:'Car rental',carS:'Daily, monthly and yearly. All cars are automatic.',auto:'Automatic',seats:'5 seats',reserve:'Reserve',showMore:'More cars',showLess:'Show less',
+trT:'Travel',trS:'Tell us where you want to go and we’ll arrange everything.',svc:['Flight tickets','Hotel booking','Visas','Family trips','Honeymoon','Umrah'],
+dest:'Where to?',date:'Departure date',pax:'Travellers',sendWa:'Send via WhatsApp',
+contactT:'Visit or contact us',contactS:'Our office is in Dream City, Erbil. WhatsApp gets the fastest reply.',email:'Email',visit:'Address',addr:'Dream City, Erbil, Iraq',
+msgT:'Send a message',name:'Your name',interest:'Interested in',msg:'Message',waNote:'Your message opens in WhatsApp — just tap Send.',footer:'Real Estate · Cars · Travel',
+mP:'Hello Tablo, I’d like more details about ',mC:'Hello Tablo, I’d like to rent the ',mT:'Hello Tablo, I’d like to plan a trip.'}};
+
+let L='ku',pF='all',cF='all',cAll=false,sk='properties';
+const t=k=>T[L][k];
+const ic={area:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h6V3"/></svg>',pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',seat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg>'};
+const svcIc=['<path d="M2 16l20-8-6 12-3-5z"/>','<path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/>','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>','<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5"/>','<path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/>','<path d="M12 3v18M5 8l7-5 7 5M5 21V8M19 21V8"/>'];
+
+function chips(el,opts,cur,cb){el.innerHTML=opts.map(o=>`<button type="button" data-v="${esc(o.v)}" class="${o.v===cur?'on':''}">${esc(o.l)}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)cb(b.dataset.v)}}
+const brands=['all',...new Set(cars.map(c=>c.b))];
+
+function drawProps(){
+ chips($('#pChips'),['all','villa','townhouse'].map(v=>({v,l:t(v)})),pF,v=>{pF=v;drawProps()});
+ $('#pGrid').innerHTML=props.filter(p=>pF==='all'||p.c===pF).map(p=>`<article class="card"><div class="im"><img loading="lazy" src="img/${p.img}.webp" alt="${esc(p.t)}"><span class="badge">${t('forSale')}</span></div><div class="b"><h3 dir="ltr" style="text-align:start">${esc(p.t)}</h3><div class="meta"><span>${ic.pin}${t('erbil')}</span><span>${esc(t(p.c))}</span><span>${ic.area}<bdi>${p.area}</bdi> ${t('area')}</span></div><div class="ft"><a class="btn p" href="${wa(t('mP')+p.t)}">${t('details')}</a><a class="btn o" href="tel:+9647502651919">${t('call')}</a></div></div></article>`).join('')}
+function drawCars(){
+ chips($('#cChips'),brands.map(v=>({v,l:v==='all'?t('all'):v})),cF,v=>{cF=v;drawCars()});
+ const list=cars.filter(c=>cF==='all'||c.b===cF),show=cAll||cF!=='all'?list:list.slice(0,8);
+ $('#cGrid').innerHTML=show.map(c=>`<article class="card"><div class="im"><img loading="lazy" src="img/${c.img}.webp" alt="${esc(c.t)}"><span class="badge">${t('forRent')}</span></div><div class="b"><h3 dir="ltr" style="text-align:start">${esc(c.t)} <span style="color:var(--mute);font-weight:500">${c.y}</span></h3><div class="meta"><span>${ic.gear}${t('auto')}</span><span>${ic.seat}${t('seats')}</span></div><div class="ft"><a class="btn" href="${wa(t('mC')+c.t+' '+c.y)}">${t('reserve')}</a></div></div></article>`).join('');
+ $('#cMore').parentElement.style.display=cF==='all'?'flex':'none';$('#cMore').textContent=cAll?t('showLess'):t('showMore')}
+$('#cMore').onclick=()=>{cAll=!cAll;drawCars()};
+
+function drawSearch(){
+ document.querySelectorAll('#stabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===sk));
+ const opt=a=>a.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+ if(sk==='properties'){$('#sType').innerHTML=opt(['all','villa','townhouse'].map(v=>[v,t(v)]));$('#sExtraL').style.display='';$('#sExtraT').textContent=t('visit');$('#sExtra').innerHTML=opt([['erbil',t('erbil')]])}
+ else if(sk==='cars'){$('#sType').innerHTML=opt(brands.map(v=>[v,v==='all'?t('all'):v]));$('#sExtraL').style.display='none'}
+ else{$('#sType').innerHTML=opt(t('svc').map(s=>[s,s]));$('#sExtraL').style.display='none'}}
+$('#stabs').onclick=e=>{const b=e.target.closest('button');if(b){sk=b.dataset.k;drawSearch()}};
+$('#sform').onsubmit=e=>{e.preventDefault();const v=$('#sType').value;
+ if(sk==='properties'){pF=v;drawProps();location.hash='properties'}
+ else if(sk==='cars'){cF=v;drawCars();location.hash='cars'}
+ else{$('#tDest').placeholder=v;location.hash='travel';$('#tDest').focus()}};
+
+$('#tform').onsubmit=e=>{e.preventDefault();const m=`${t('mT')}\n${t('dest')} ${$('#tDest').value}\n${t('date')}: ${$('#tDate').value||'-'}\n${t('pax')}: ${$('#tPax').value}`;location.href=wa(m)};
+$('#cform').onsubmit=e=>{e.preventDefault();location.href=wa(`${$('#cName').value} — ${$('#cInt').value}\n${$('#cMsg').value}`)};
+
+function setLang(l){L=l;try{localStorage.setItem('tablo-lang',l)}catch{}
+ const h=document.documentElement;h.lang=l==='ku'?'ckb':l;h.dir=l==='en'?'ltr':'rtl';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('#svc').innerHTML=t('svc').map((s,i)=>`<div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${svcIc[i]}</svg></i>${esc(s)}</div>`).join('');
+ $('#cInt').innerHTML=['props','cars','travel'].map(k=>`<option>${esc(t(k))}</option>`).join('');
+ $('#nP').textContent=props.length;$('#nC').textContent=cars.length;$('#stP').textContent=props.length;$('#stC').textContent=cars.length+'+';
+ drawSearch();drawProps();drawCars()}
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
+$('#menu').onclick=()=>$('#nav').classList.toggle('open');
+$('#nav').onclick=e=>{if(e.target.closest('a'))$('#nav').classList.remove('open')};
+let saved='ku';try{saved=localStorage.getItem('tablo-lang')||'ku'}catch{}
+setLang(T[saved]?saved:'ku');
+}</script>
+</body>
+</html>
