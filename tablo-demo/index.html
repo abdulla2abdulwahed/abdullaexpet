@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablo — تابلۆ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, trustworthy local company — confident, not flashy.
+   IDEA: a company signboard ("tablo") with three doors: car, travel, home.
+   PICTURE: a dusk city scene — house, road with car, plane trailing a gold arc like the logo swoosh.
+   COLOUR and TYPE: brand purple #7A6379 dominant fields, gold #D6AF3A accent, white panels; Noto Kufi Arabic titles + Vazirmatn text.
+   LAYOUT: sticky header, hero with search panel, three division doors, one listing band per division, contact, footer. */
+:root{color-scheme:light dark;
+--p:#7A6379;--pd:#5b4659;--g:#D6AF3A;--gd:#b8922060;
+--bg:light-dark(#F8F6F9,#17121a);--card:light-dark(#fff,#221b26);--ink:light-dark(#2B2230,#efe9f1);--mute:light-dark(#6d6272,#b3a8b8);--line:light-dark(#e7e1ea,#352b3a);--band:light-dark(#7A6379,#3a2b3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Vazirmatn,"Noto Kufi Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Kufi Arabic",Vazirmatn,sans-serif;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px);font-weight:800}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:auto;flex-wrap:wrap}
+.brand{font:800 28px/1 "Noto Kufi Arabic",sans-serif;text-decoration:none;display:flex;align-items:baseline;gap:2px;direction:ltr}
+.brand b{color:var(--p)}.brand span{color:var(--g)}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-weight:500;color:var(--mute)}
+nav a:hover,nav a:focus-visible{background:var(--line);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:12px;border:0;font:700 16px Vazirmatn,sans-serif;cursor:pointer;text-decoration:none;background:var(--g);color:#2B2230;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px #b8922099}
+.btn.o{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--band),light-dark(#5b4659,#241a26));color:#fff;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:end}
+.hero p.lead{font-size:18px;color:#f1e9f2;max-width:520px;margin:16px 0 26px}
+.hero h1 em{font-style:normal;color:var(--g)}
+.scene{width:100%;height:auto;display:block}
+.plane{animation:fly 6s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translate(-14px,-8px)}}
+/* search */
+.search{background:var(--card);color:var(--ink);border-radius:18px;padding:18px;box-shadow:0 20px 50px -20px #0008;margin-bottom:-60px;position:relative;z-index:2}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Vazirmatn,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--p);border-color:var(--p);color:#fff}
+.sf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+input,select,textarea{font:16px Vazirmatn,sans-serif;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.after-hero{padding-top:100px}
+/* divisions */
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.door{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.door:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px #7A637999}
+.door .lg{background:#fff;display:grid;place-items:center;padding:20px;aspect-ratio:16/10}
+.door .lg img{max-height:100%;max-width:70%;object-fit:contain}
+.door div.t{padding:20px 22px 24px;border-top:4px solid var(--g);flex:1;display:flex;flex-direction:column;gap:8px}
+.door p{margin:0;color:var(--mute)}.door .go{margin-top:auto;color:var(--p);font-weight:700}
+:root[data-theme=dark] .door .go{color:var(--g)}
+.sub{color:var(--mute);max-width:640px;margin:10px 0 0}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.why div{background:var(--card);border-radius:16px;padding:18px;border:1px solid var(--line)}
+.why svg{width:36px;height:36px;color:var(--g)}.why b{display:block;margin:6px 0 2px}.why span{color:var(--mute);font-size:14px}
+/* listings */
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.sec-h img{height:84px;background:#fff;border-radius:16px;padding:6px}
+.alt{background:light-dark(#efe9f0,#1d1620)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.chips button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Vazirmatn,sans-serif;cursor:pointer}
+.chips button.on{background:var(--g);border-color:var(--g);color:#2B2230;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;position:relative}
+.card .im svg{width:100%;height:100%;display:block}
+.tag{position:absolute;top:12px;right:12px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.price{font:800 22px "Noto Kufi Arabic",sans-serif;color:var(--p);white-space:nowrap}
+:root[data-theme=dark] .price{color:var(--g)}
+.price small{font:500 13px Vazirmatn;color:var(--mute)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:30px}
+.svc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.svc span{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:12px;font-weight:500}
+/* contact */
+.contact{background:var(--band);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.contact form{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:12px}
+.cl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}.cl li{display:flex;gap:12px;align-items:center}
+.cl i{width:42px;height:42px;border-radius:12px;background:#ffffff1f;display:grid;place-items:center;font-style:normal;color:var(--g);flex:none}
+footer{background:#2B2230;color:#cbbfcc;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.wa{position:fixed;bottom:18px;left:18px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px #0007;z-index:30}
+.wa svg{width:30px;height:30px}
+dialog{border:0;border-radius:20px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#2B223099}
+dialog form{padding:24px;display:grid;gap:12px}
+.ok{background:#e9f6ec;color:#1d5b2c;border-radius:12px;padding:12px;display:none}
+@media(max-width:900px){.hgrid,.cgrid{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,minmax(0,1fr))}.sf{grid-template-columns:1fr 1fr}nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+@media(max-width:600px){.sf{grid-template-columns:1fr}.hd .btn{display:none}.why{grid-template-columns:1fr}.door .lg{aspect-ratio:16/8}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <a class="brand" href="#top" aria-label="Tablo"><b>T</b><span>ablo</span></a>
+  <nav aria-label="بەشەکان">
+    <a href="#top">سەرەکی</a><a href="#cars">بەکرێدانی ئۆتۆمبێل</a><a href="#travel">گەشت و گوزار</a><a href="#estate">خانووبەرە</a><a href="#contact">پەیوەندی</a>
+  </nav>
+  <a class="btn" href="#contact">پەیوەندیمان پێوە بکە</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div class="hgrid">
+    <div style="padding-bottom:40px">
+      <h1>ئۆتۆمبێل، گەشت و خانوو<br><em>هەمووی لە تابلۆ</em></h1>
+      <p class="lead">ئۆتۆمبێلێک بەکرێ بگرە، گەشتێک ڕێکبخە، یان ماڵی داهاتووت بدۆزەرەوە. سێ خزمەتگوزاری بە یەک تیم و یەک ژمارە.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#divisions">بەشەکان ببینە</a><a class="btn o" href="#contact">پرسیار بکە</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 600 380" role="img" aria-label="شار، خانوو، ئۆتۆمبێل و فڕۆکە">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b7f99"/><stop offset="1" stop-color="#e9c97a"/></linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5269"/><stop offset="1" stop-color="#4a3749"/></linearGradient>
+        <clipPath id="cp"><rect width="600" height="380" rx="28"/></clipPath>
+      </defs>
+      <g clip-path="url(#cp)">
+        <rect width="600" height="380" fill="url(#sky)"/>
+        <circle cx="440" cy="250" r="70" fill="#f4d77d"/>
+        <path d="M0 260 Q150 200 300 245 T600 230 V380 H0Z" fill="#8a6f88" opacity=".7"/>
+        <g fill="#5f4a5e">
+          <rect x="40" y="170" width="44" height="120"/><rect x="92" y="130" width="34" height="160"/><rect x="134" y="190" width="50" height="100"/>
+          <rect x="470" y="160" width="40" height="130"/><rect x="516" y="190" width="56" height="100"/>
+        </g>
+        <g fill="#f4d77d" opacity=".8"><rect x="50" y="185" width="8" height="10"/><rect x="66" y="205" width="8" height="10"/><rect x="100" y="150" width="7" height="9"/><rect x="112" y="175" width="7" height="9"/><rect x="480" y="180" width="8" height="10"/><rect x="530" y="210" width="8" height="10"/></g>
+        <!-- house -->
+        <g transform="translate(250 150)">
+          <rect x="10" y="62" width="120" height="92" rx="6" fill="#D6AF3A"/>
+          <rect x="10" y="62" width="120" height="10" fill="#b8922a"/>
+          <path d="M-8 70 L70 10 L148 70 Z" fill="#7A6379"/><path d="M70 10 L148 70 L138 72 L70 22Z" fill="#9a8399"/>
+          <rect x="104" y="20" width="14" height="34" fill="#D6AF3A"/>
+          <rect x="54" y="100" width="32" height="54" rx="4" fill="#5b4659"/>
+          <rect x="22" y="88" width="24" height="22" rx="3" fill="#fff6d8"/><rect x="96" y="88" width="24" height="22" rx="3" fill="#fff6d8"/>
+        </g>
+        <path d="M0 304 H600 V380 H0Z" fill="url(#hill)"/>
+        <path d="M0 336 H600" stroke="#D6AF3A" stroke-width="4" stroke-dasharray="26 18"/>
+        <!-- car -->
+        <g transform="translate(70 270)">
+          <ellipse cx="90" cy="60" rx="92" ry="8" fill="#0004"/>
+          <path d="M10 44 Q12 26 40 22 L66 6 Q80 0 118 2 Q140 4 156 22 Q178 26 182 42 L182 52 H10Z" fill="#D6AF3A"/>
+          <path d="M72 10 Q82 6 112 7 L132 24 H58Z" fill="#fff4d0" opacity=".9"/>
+          <path d="M10 44 H182" stroke="#b8922a" stroke-width="3"/>
+          <circle cx="50" cy="54" r="14" fill="#2B2230"/><circle cx="50" cy="54" r="6" fill="#ccc"/>
+          <circle cx="146" cy="54" r="14" fill="#2B2230"/><circle cx="146" cy="54" r="6" fill="#ccc"/>
+          <rect x="172" y="34" width="10" height="5" rx="2" fill="#fff"/>
+        </g>
+        <!-- plane with gold swoosh -->
+        <path d="M60 120 Q260 20 520 60" fill="none" stroke="#D6AF3A" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+        <g class="plane" transform="translate(500 34) rotate(-12)" fill="#fff">
+          <path d="M0 18 L70 14 Q84 15 84 20 Q84 25 70 26 L0 22Z"/>
+          <path d="M30 18 L48 -6 L58 -6 L48 18Z"/><path d="M30 22 L48 44 L58 44 L48 22Z"/>
+          <path d="M4 18 L-4 4 L4 4 L14 18Z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="search" role="search">
+    <div class="tabs" role="tablist" id="stabs">
+      <button role="tab" aria-selected="true" data-k="cars">ئۆتۆمبێل</button>
+      <button role="tab" aria-selected="false" data-k="travel">گەشت</button>
+      <button role="tab" aria-selected="false" data-k="estate">خانووبەرە</button>
+    </div>
+    <form class="sf" id="sform"></form>
+  </div>
+</div></section>
+
+<section class="band after-hero" id="divisions"><div class="wrap">
+  <h2>سێ بەش، یەک ناو</h2>
+  <p class="sub">هەر بەشێک تیمی تایبەتی خۆی هەیە، بەڵام هەموویان بە هەمان ستانداردی تابلۆ کار دەکەن.</p>
+  <div class="doors">
+    <a class="door" href="#cars"><div class="lg"><img src="logo-car.webp" alt="Tablo Car Rental"></div><div class="t"><h3>بەکرێدانی ئۆتۆمبێل</h3><p>ئۆتۆمبێلی نوێ و پاک، ڕۆژانە، هەفتانە یان مانگانە، بە شۆفێر یان بێ شۆفێر.</p><span class="go">ئۆتۆمبێلەکان ببینە ←</span></div></a>
+    <a class="door" href="#travel"><div class="lg"><img src="logo-travel.webp" alt="Tablo Travel"></div><div class="t"><h3>گەشت و گوزار</h3><p>پاکێجی گەشت، بلیتی فڕۆکە، ڤیزا و حجزی هوتێل بە باشترین نرخ.</p><span class="go">گەشتەکان ببینە ←</span></div></a>
+    <a class="door" href="#estate"><div class="lg"><img src="logo-estate.webp" alt="Tablo Real Estate"></div><div class="t"><h3>خانووبەرە</h3><p>کڕین، فرۆشتن و بەکرێدانی خانوو، شوقە، زەوی و دوکان.</p><span class="go">موڵکەکان ببینە ←</span></div></a>
+  </div>
+  <div class="why">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8 12l3 3 5-6"/></svg><b>گرێبەستی ڕوون</b><span>هیچ تێچوونێکی شاراوە نییە</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>پشتگیری ٢٤/٧</b><span>هەمیشە لە خزمەتتداین</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg><b>یەک ژمارە بۆ هەموو</b><span>ئۆتۆمبێل، گەشت و خانوو</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg><b>نرخی گونجاو</b><span>پێشکەشکردنی تایبەت بۆ کڕیارانی بەردەوام</span></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="cars"><div class="wrap">
+  <div class="sec-h"><div><h2>بەکرێدانی ئۆتۆمبێل</h2><p class="sub">ئۆتۆمبێلەکەت هەڵبژێرە و لە چەند خولەکێکدا داوای بکە.</p></div><img src="logo-car.webp" alt=""></div>
+  <div class="chips" id="carChips"></div>
+  <div class="grid" id="carGrid"></div>
+</div></section>
+
+<section class="band" id="travel"><div class="wrap">
+  <div class="sec-h"><div><h2>گەشت و گوزار</h2><p class="sub">پاکێجە ئامادەکان، یان گەشتێکی تایبەت بەخۆت داوا بکە.</p></div><img src="logo-travel.webp" alt=""></div>
+  <div class="svc"><span>بلیتی فڕۆکە</span><span>حجزی هوتێل</span><span>ڤیزا</span><span>گەشتی هەنگوینی مانگ</span><span>عومرە و حەج</span><span>گواستنەوە لە فڕۆکەخانە</span></div>
+  <div class="chips" id="tripChips"></div>
+  <div class="grid" id="tripGrid"></div>
+</div></section>
+
+<section class="band alt" id="estate"><div class="wrap">
+  <div class="sec-h"><div><h2>خانووبەرە</h2><p class="sub">کڕین یان بەکرێگرتن، موڵکی گونجاو بۆ خۆت بدۆزەرەوە.</p></div><img src="logo-estate.webp" alt=""></div>
+  <div class="chips" id="estChips"></div>
+  <div class="grid" id="estGrid"></div>
+  <p class="note">هەموو ئۆتۆمبێل، گەشت و موڵکەکان نموونەن و دواتر بە زانیاریی ڕاستەقینە دەگۆڕدرێن.</p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div>
+    <h2>پەیوەندیمان پێوە بکە</h2>
+    <p style="color:#f1e9f2;margin-top:10px">پرسیارت هەیە؟ نامەیەک بنێرە یان ڕاستەوخۆ پەیوەندی بکە.</p>
+    <ul class="cl">
+      <li><i>☎</i><span dir="ltr">0750 000 0000</span></li>
+      <li><i>✉</i><span>info@tablo.example</span></li>
+      <li><i>⌖</i><span>هەولێر، شەقامی ١٠٠ مەتری</span></li>
+      <li><i>◷</i><span>شەممە تا پێنجشەممە، ٩ی بەیانی تا ٩ی شەو</span></li>
+    </ul>
+  </div>
+  <form id="cform">
+    <label>ناوت<input required name="n" autocomplete="name"></label>
+    <label>ژمارەی مۆبایل<input required name="p" type="tel" dir="ltr" autocomplete="tel"></label>
+    <label>بەش<select name="d"><option>بەکرێدانی ئۆتۆمبێل</option><option>گەشت و گوزار</option><option>خانووبەرە</option></select></label>
+    <label>نامە<textarea name="m" rows="3"></textarea></label>
+    <button class="btn" type="submit">ناردن</button>
+    <div class="ok" id="cok">سوپاس! ئەمە تەنها نموونەیە، لە وێبسایتی ڕاستەقینەدا نامەکە دەگاتە تیمەکە.</div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© ٢٠٢٦ Tablo — بەکرێدانی ئۆتۆمبێل · گەشت و گوزار · خانووبەرە</span><span>Instagram · Facebook · TikTok · Snapchat</span></div></footer>
+
+<a class="wa" href="https://wa.me/9647500000000" aria-label="واتسئاپ"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+
+<dialog id="dlg"><form method="dialog" id="bform">
+  <h3 id="dt">داواکاری</h3>
+  <label>ناوت<input required autocomplete="name"></label>
+  <label>ژمارەی مۆبایل<input required type="tel" dir="ltr"></label>
+  <label id="dd">بەروار<input type="date"></label>
+  <div class="ok" id="bok">داواکارییەکەت وەرگیرا (نموونە). تیمی تابلۆ پەیوەندیت پێوە دەکات.</div>
+  <div style="display:flex;gap:10px"><button class="btn" id="bsend" type="button">ناردنی داواکاری</button><button class="btn o" value="x">داخستن</button></div>
+</form></dialog>
+
+<script>{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>v.toLocaleString('en-US');
+
+const cars=[
+ {name:'Toyota Camry',y:2025,t:'سیدان',c:'#e9e4ec',seats:5,gear:'ئۆتۆماتیک',fuel:'بەنزین',p:55},
+ {name:'Kia Sportage',y:2024,t:'SUV',c:'#D6AF3A',seats:5,gear:'ئۆتۆماتیک',fuel:'بەنزین',p:70},
+ {name:'Toyota Land Cruiser',y:2025,t:'SUV',c:'#2B2230',seats:7,gear:'ئۆتۆماتیک',fuel:'بەنزین',p:140},
+ {name:'Hyundai Elantra',y:2024,t:'سیدان',c:'#7A6379',seats:5,gear:'ئۆتۆماتیک',fuel:'بەنزین',p:45},
+ {name:'Mercedes S-Class',y:2024,t:'لۆکس',c:'#1c1c22',seats:5,gear:'ئۆتۆماتیک',fuel:'بەنزین',p:220},
+ {name:'Toyota Hiace',y:2023,t:'ڤان',c:'#f2f2f2',seats:12,gear:'دەستی',fuel:'دیزڵ',p:95}];
+const trips=[
+ {to:'ئیستانبوڵ',d:5,t:'ئەوروپا و تورکیا',p:650,c1:'#c0392b',c2:'#f5b041',inc:'فڕۆکە + هوتێل + گەشت'},
+ {to:'دوبەی',d:4,t:'کەنداو',p:720,c1:'#d4a017',c2:'#f7dc6f',inc:'فڕۆکە + هوتێل ٤ ئەستێرە'},
+ {to:'باکۆ',d:5,t:'ئاسیا',p:590,c1:'#1f618d',c2:'#85c1e9',inc:'فڕۆکە + هوتێل + ڕێبەر'},
+ {to:'مالدیڤ',d:6,t:'هەنگوینی مانگ',p:1850,c1:'#117a65',c2:'#76d7c4',inc:'ڤیلای سەر ئاو + نانخواردن'},
+ {to:'مەککە',d:10,t:'عومرە',p:1200,c1:'#5b4659',c2:'#D6AF3A',inc:'فڕۆکە + هوتێل نزیک حەرەم + ڤیزا'},
+ {to:'تفلیس',d:4,t:'ئاسیا',p:480,c1:'#6c3483',c2:'#d2b4de',inc:'فڕۆکە + هوتێل + گەشتی شار'}];
+const est=[
+ {k:'فرۆشتن',t:'ڤێلا',loc:'هەولێر، دریم سیتی',r:5,b:4,a:400,p:420000},
+ {k:'کرێ',t:'شوقە',loc:'هەولێر، ئێمپایەر',r:3,b:2,a:160,p:900,m:1},
+ {k:'فرۆشتن',t:'شوقە',loc:'هەولێر، گوندی ئەڵمانی',r:2,b:2,a:120,p:95000},
+ {k:'فرۆشتن',t:'زەوی',loc:'هەولێر، ڕێگای پیرمام',r:0,b:0,a:300,p:60000},
+ {k:'کرێ',t:'دوکان',loc:'هەولێر، شەقامی ١٠٠ مەتری',r:0,b:1,a:80,p:1500,m:1},
+ {k:'کرێ',t:'خانوو',loc:'هەولێر، ئەنکاوە',r:4,b:3,a:250,p:1300,m:1}];
+
+const carSvg=c=>`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#efe7c9"/><rect y="150" width="320" height="50" fill="#d8cdb0"/><ellipse cx="160" cy="152" rx="120" ry="9" fill="#0002"/><path d="M45 130 Q47 104 85 98 L120 74 Q138 66 190 68 Q220 70 240 96 Q272 100 278 122 L278 138 H45Z" fill="${c}" stroke="#0002" stroke-width="2"/><path d="M128 78 Q140 73 185 74 L212 98 H112Z" fill="#cfe3f2"/><circle cx="96" cy="140" r="19" fill="#2B2230"/><circle cx="96" cy="140" r="8" fill="#bbb"/><circle cx="228" cy="140" r="19" fill="#2B2230"/><circle cx="228" cy="140" r="8" fill="#bbb"/></svg>`;
+const tripSvg=(a,b)=>`<svg viewBox="0 0 320 200"><defs><linearGradient id="g${a.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g${a.slice(1)})"/><circle cx="250" cy="60" r="28" fill="#fff6"/><path d="M0 160 Q80 120 160 150 T320 140 V200 H0Z" fill="#0003"/><path d="M40 70 Q160 20 280 50" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 8"/><path d="M270 44 l18 2 -14 10z" fill="#fff"/></svg>`;
+const estSvg=t=>`<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#e8e0ea"/><rect y="160" width="320" height="40" fill="#cfd8b8"/>${t==='زەوی'?'<path d="M30 175 L290 175" stroke="#7A6379" stroke-width="3" stroke-dasharray="8 6"/><rect x="140" y="120" width="40" height="30" fill="#D6AF3A"/><path d="M160 150 V175" stroke="#5b4659" stroke-width="4"/>':`<rect x="${t==='شوقە'?110:90}" y="${t==='شوقە'?40:90}" width="${t==='شوقە'?100:140}" height="${t==='شوقە'?122:72}" fill="#D6AF3A"/>${t==='شوقە'?[0,1,2,3].map(i=>`<rect x="124" y="${52+i*26}" width="20" height="14" fill="#fff6d8"/><rect x="176" y="${52+i*26}" width="20" height="14" fill="#fff6d8"/>`).join(''):`<path d="M78 94 L160 46 L242 94Z" fill="#7A6379"/><rect x="146" y="120" width="28" height="42" fill="#5b4659"/><rect x="104" y="110" width="26" height="20" fill="#fff6d8"/><rect x="190" y="110" width="26" height="20" fill="#fff6d8"/>`}`}</svg>`;
+
+function chips(el,opts,cb){let cur=opts[0];el.innerHTML=opts.map((o,i)=>`<button type="button" class="${i?'':'on'}">${esc(o)}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cur=b.textContent;cb(cur)};cb(cur)}
+const empty='<div class="empty">هیچ ئەنجامێک نییە</div>';
+
+const drawCars=(f,max=1e9)=>{$('#carGrid').innerHTML=cars.filter(c=>(f==='هەموو'||c.t===f)&&c.p<=max).map(c=>`<article class="card"><div class="im">${carSvg(c.c)}<span class="tag">${esc(c.t)}</span></div><div class="b"><h3 dir="ltr" style="text-align:right">${esc(c.name)}</h3><div class="meta"><span>${c.y}</span><span>${c.seats} کورسی</span><span>${esc(c.gear)}</span><span>${esc(c.fuel)}</span></div><div class="row"><span class="price">$${c.p}<small> / ڕۆژ</small></span><button class="btn" data-book="${esc(c.name)}" data-kind="car">بەکرێ بگرە</button></div></div></article>`).join('')||empty};
+const drawTrips=f=>{$('#tripGrid').innerHTML=trips.filter(t=>f==='هەموو'||t.t===f).map(t=>`<article class="card"><div class="im">${tripSvg(t.c1,t.c2)}<span class="tag">${t.d} ڕۆژ</span></div><div class="b"><h3>${esc(t.to)}</h3><div class="meta"><span>${esc(t.inc)}</span></div><div class="row"><span class="price">$${n(t.p)}<small> / کەس</small></span><button class="btn" data-book="گەشتی ${esc(t.to)}" data-kind="trip">داوای بکە</button></div></div></article>`).join('')||empty};
+const drawEst=f=>{$('#estGrid').innerHTML=est.filter(e=>f==='هەموو'||e.k===f||e.t===f).map(e=>`<article class="card"><div class="im">${estSvg(e.t)}<span class="tag">${esc(e.k)}</span></div><div class="b"><h3>${esc(e.t)} — ${esc(e.loc.split('،')[1]||e.loc)}</h3><div class="meta"><span>${esc(e.loc)}</span>${e.r?`<span>${e.r} ژوور</span>`:''}${e.b?`<span>${e.b} حەمام</span>`:''}<span>${e.a} م²</span></div><div class="row"><span class="price">$${n(e.p)}${e.m?'<small> / مانگ</small>':''}</span><button class="btn" data-book="${esc(e.t)} لە ${esc(e.loc)}" data-kind="est">پەیوەندی</button></div></div></article>`).join('')||empty};
+
+chips($('#carChips'),['هەموو','سیدان','SUV','لۆکس','ڤان'],drawCars);
+chips($('#tripChips'),['هەموو','ئەوروپا و تورکیا','کەنداو','ئاسیا','هەنگوینی مانگ','عومرە'],drawTrips);
+chips($('#estChips'),['هەموو','فرۆشتن','کرێ','شوقە','ڤێلا','خانوو','زەوی','دوکان'],drawEst);
+
+/* hero search */
+const forms={
+ cars:`<label>شوێنی وەرگرتن<select><option>هەولێر</option><option>سلێمانی</option><option>دهۆک</option><option>فڕۆکەخانەی هەولێر</option></select></label><label>جۆر<select name="t"><option>هەموو</option><option>سیدان</option><option>SUV</option><option>لۆکس</option><option>ڤان</option></select></label><label>بەرزترین نرخ / ڕۆژ<select name="m"><option value="1e9">هەر نرخێک</option><option value="60">تا $60</option><option value="100">تا $100</option></select></label>`,
+ travel:`<label>بۆ کوێ؟<select name="t"><option>هەموو</option><option>ئەوروپا و تورکیا</option><option>کەنداو</option><option>ئاسیا</option><option>هەنگوینی مانگ</option><option>عومرە</option></select></label><label>بەرواری ڕۆیشتن<input type="date"></label><label>ژمارەی گەشتیار<input type="number" min="1" value="2"></label>`,
+ estate:`<label>مەبەست<select name="t"><option>هەموو</option><option>فرۆشتن</option><option>کرێ</option></select></label><label>جۆری موڵک<select><option>هەموو</option><option>شوقە</option><option>ڤێلا</option><option>زەوی</option></select></label><label>شار<select><option>هەولێر</option><option>سلێمانی</option><option>دهۆک</option></select></label>`};
+let sk='cars';
+const setTab=k=>{sk=k;document.querySelectorAll('#stabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));$('#sform').innerHTML=forms[k]+'<button class="btn" type="submit">گەڕان</button>'};
+$('#stabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.k)};
+setTab('cars');
+const pick=(box,val)=>{box.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x.textContent===val)})};
+$('#sform').onsubmit=e=>{e.preventDefault();const t=e.target.t?.value||'هەموو';
+ if(sk==='cars'){pick($('#carChips'),t);drawCars(t,+e.target.m.value);location.hash='cars'}
+ else if(sk==='travel'){pick($('#tripChips'),t);drawTrips(t);location.hash='travel'}
+ else{pick($('#estChips'),t);drawEst(t);location.hash='estate'}};
+
+/* booking dialog */
+const dlg=$('#dlg');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;
+ $('#dt').textContent=b.dataset.book;$('#dd').firstChild.textContent=b.dataset.kind==='est'?'کاتی سەردان':b.dataset.kind==='trip'?'بەرواری گەشت':'بەرواری وەرگرتن';
+ $('#bok').style.display='none';dlg.showModal()});
+$('#bsend').onclick=()=>{const f=$('#bform');if(!f.reportValidity())return;$('#bok').style.display='block'};
+$('#cform').onsubmit=e=>{e.preventDefault();$('#cok').style.display='block';e.target.reset()};
+}</script>
+</body>
+</html>
