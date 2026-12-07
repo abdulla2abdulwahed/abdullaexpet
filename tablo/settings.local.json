@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Force | Select-Object Name, @{N='KB';E={[math]::Round\\($_.Length/1KB,1\\)}})",
+      "Bash(python -m http.server 8000 --bind 127.0.0.1)",
+      "Bash(node tablo-favicon-removed-check.js)"
+    ]
+  }
+}
