@@ -89,3 +89,6 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 # lint/reports/
+
+# Deploy bundle built for the user (not source)
+tablo-update.zip
