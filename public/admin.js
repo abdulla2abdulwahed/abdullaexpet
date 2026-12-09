@@ -19,7 +19,8 @@
     '/contact.html': 'Contact',
     '/login.html': 'Log In',
     '/signup.html': 'Sign Up',
-    '/profile.html': 'My Profile'
+    '/profile.html': 'My Profile',
+    '/listing.html': 'Listing details'
   };
 
   const api = window.tabloApi;
@@ -184,6 +185,10 @@
     loginView.style.display = 'none';
     appShell.style.display = 'flex';
     $('whoName').textContent = user.username;
+    $('whoami').dataset.initial = (user.username || '?').trim().charAt(0);
+    $('greetName').textContent = user.username;
+    const hour = new Date().getHours();
+    $('greeting').textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
     $('whoRole').textContent = user.role === 'admin' ? 'Admin' : 'Editor';
     document.body.classList.toggle('role-editor', user.role !== 'admin');
     loadOptions().then(() => {
@@ -413,7 +418,7 @@
     if (key === 'dashboard') {
       pageTitle.textContent = 'Dashboard';
       newBtn.style.display = 'none';
-      loadRecent();
+      loadRecent().then(loadAttention);
       loadAnalytics();
     } else if (key === 'hero') {
       pageTitle.textContent = 'Hero Slider';
@@ -433,6 +438,12 @@
 
   navItems.forEach((item) => item.addEventListener('click', () => setSection(item.dataset.section)));
   $('sidebarToggle').addEventListener('click', () => sidebar.classList.toggle('open'));
+  $('sidebarBackdrop').addEventListener('click', () => sidebar.classList.remove('open'));
+  // Dashboard shortcuts: open the list, then its "New" form.
+  document.querySelectorAll('[data-quick]').forEach((b) => b.addEventListener('click', () => {
+    setSection(b.dataset.quick);
+    newBtn.click();
+  }));
 
   // ---------- Data loading ----------
   async function fetchType(type) {
@@ -522,19 +533,118 @@
     });
   }
 
+  // Search box + status filter above each list (built once per list).
+  const SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>';
+  function listTools(type) {
+    const container = $(`list-${type}`);
+    let tools = container.previousElementSibling;
+    if (tools && tools.classList.contains('list-tools')) return tools;
+    tools = document.createElement('div');
+    tools.className = 'list-tools';
+    const statuses = type === 'blog' ? ['active', 'hidden'] : type === 'property' ? ['active', 'hidden', 'sold', 'rented'] : type === 'car' ? ['active', 'hidden', 'rented'] : ['active', 'hidden'];
+    tools.innerHTML = `
+      <label class="search">${SEARCH_SVG}<input type="search" placeholder="Search by title, brand or area" aria-label="Search" /></label>
+      <select aria-label="Filter">
+        <option value="">All statuses</option>
+        ${statuses.map((st) => `<option value="${st}">${escapeHtml(STATUS_LABEL[st])}</option>`).join('')}
+        ${type !== 'blog' ? '<option value="noprice">No price yet</option>' : ''}
+        <option value="nophoto">No photo</option>
+      </select>
+      <span class="found"></span>`;
+    container.parentNode.insertBefore(tools, container);
+    let timer;
+    tools.querySelector('input').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => renderList(type), 150); });
+    tools.querySelector('select').addEventListener('change', () => renderList(type));
+    return tools;
+  }
+  function postHaystack(post) {
+    return [post.title, post.destination].flatMap((v) => (v ? Object.values(v) : []))
+      .concat([post.slug, post.brand, post.addressText, post.category, locationName(post.city)])
+      .filter(Boolean).join(' ').toLowerCase();
+  }
+  function renderList(type) {
+    const container = $(`list-${type}`);
+    const posts = cache[type] || [];
+    const tools = listTools(type);
+    if (!posts.length) {
+      tools.hidden = true;
+      container.innerHTML = emptyStateHtml(type === 'blog' ? 'blog posts' : type === 'car' ? 'cars' : `${type} listings`);
+      retranslate();
+      return;
+    }
+    tools.hidden = false;
+    const q = tools.querySelector('input').value.trim().toLowerCase();
+    const f = tools.querySelector('select').value;
+    const shown = posts.filter((p) => {
+      if (q && !postHaystack(p).includes(q)) return false;
+      if (f === 'noprice') return formatPrice(type, p) === null;
+      if (f === 'nophoto') return !(p.images && p.images.length);
+      if (f) return (p.status || 'active') === f;
+      return true;
+    });
+    tools.querySelector('.found').textContent = `${shown.length} / ${posts.length}`;
+    if (!shown.length) {
+      container.innerHTML = `<div class="empty-state">${SEARCH_SVG}<p>Nothing matches this search.</p></div>`;
+    } else {
+      container.innerHTML = HEAD_ROW + shown.map((p) => rowHtml(type, p)).join('');
+      bindRows(container, shown.map((post) => ({ type, post })));
+    }
+    retranslate();
+  }
+
   async function loadList(type) {
     const container = $(`list-${type}`);
     container.innerHTML = '<div class="loading-row">Loading…</div>';
     const posts = await fetchType(type);
     if (posts === null) return;
     document.querySelectorAll(`[data-count-pill="${type}"], [data-count="${type}"]`).forEach((el) => (el.textContent = posts.length));
-    if (!posts.length) {
-      container.innerHTML = emptyStateHtml(type === 'blog' ? 'blog posts' : type === 'car' ? 'cars' : `${type} listings`);
+    renderList(type);
+  }
+
+  // ---------- Needs attention (dashboard) ----------
+  // Things visitors notice: no price, no photo, a title missing in a
+  // language, or a listing left hidden. Each row opens the editor.
+  const WARN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>';
+  const OK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>';
+  function issuesOf(type, post) {
+    const out = [];
+    const status = post.status || 'active';
+    if (status !== 'active') return out; // hidden / sold items don't need fixing
+    if (!(post.images && post.images.length)) out.push({ bad: true, text: 'No photo' });
+    if (type !== 'blog' && formatPrice(type, post) === null) out.push({ text: 'No price yet' });
+    const title = post.title || {};
+    const missing = LANGS.filter((l) => !(title[l.code] || '').trim()).map((l) => l.label);
+    if (missing.length) out.push({ text: `${t('Title missing in')} ${missing.join('، ')}` });
+    return out;
+  }
+  function loadAttention() {
+    const list = $('attentionList');
+    const score = $('attentionScore');
+    const rows = [];
+    let total = 0;
+    TYPES.forEach((type) => (cache[type] || []).forEach((post) => {
+      const issues = issuesOf(type, post);
+      if (!issues.length) return;
+      total += 1;
+      rows.push({ type, post, issues });
+    }));
+    rows.sort((a, b) => b.issues.length - a.issues.length || b.post.createdAt - a.post.createdAt);
+    score.classList.toggle('good', !total);
+    score.textContent = total ? `${total} ${t(total === 1 ? 'item' : 'items')}` : t('All good');
+    if (!total) {
+      list.innerHTML = `<div class="att-ok">${OK_SVG}<span>Every active listing has a photo, a price and its title in all three languages.</span></div>`;
       retranslate();
       return;
     }
-    container.innerHTML = HEAD_ROW + posts.map((p) => rowHtml(type, p)).join('');
-    bindRows(container, posts.map((post) => ({ type, post })));
+    const shown = rows.slice(0, 6);
+    list.innerHTML = '<ul class="att-list">' + shown.map(({ post, issues }) => `
+      <li class="att-item${issues.some((i) => i.bad) ? ' bad' : ''}">
+        <span class="dot-ic">${WARN_SVG}</span>
+        <div class="att-text"><b data-i18n-skip>${escapeHtml(pick(post.title) || post.slug || '(untitled)')}</b><span>${issues.map((i) => escapeHtml(t(i.text))).join(' · ')}</span></div>
+        <button class="btn" type="button">Fix</button>
+      </li>`).join('') + '</ul>' +
+      (rows.length > shown.length ? `<div class="loading-row" style="padding:14px">+ ${rows.length - shown.length} ${t('more')}</div>` : '');
+    list.querySelectorAll('.att-item .btn').forEach((b, i) => b.addEventListener('click', () => openEditModal(shown[i].type, shown[i].post)));
     retranslate();
   }
 
@@ -645,6 +755,68 @@
     }
   }
 
+  // ---------- Photo compression ----------
+  // Phone photos are often 3–8 MB. Before upload, gallery photos larger than
+  // 2400 px or 900 KB are redrawn at most 2400 px wide as WebP (JPEG where the
+  // browser can't encode WebP). Pages load several times faster and uploads
+  // finish on mobile data. A photo that would come out bigger is kept as is.
+  const SHRINK = { maxSide: 2400, minBytes: 900 * 1024, quality: 0.84 };
+  function loadBitmap(file) {
+    if (window.createImageBitmap) return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => createImageBitmap(file));
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(img.src); resolve(img); };
+      img.onerror = reject;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  async function shrinkPhoto(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+    let bmp;
+    try { bmp = await loadBitmap(file); } catch (e) { return file; }
+    const w = bmp.width, h = bmp.height;
+    const scale = Math.min(1, SHRINK.maxSide / Math.max(w, h));
+    if (scale === 1 && file.size < SHRINK.minBytes) return file;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    if (bmp.close) bmp.close();
+    const toBlob = (type) => new Promise((r) => canvas.toBlob(r, type, SHRINK.quality));
+    let blob = await toBlob('image/webp');
+    if (!blob || blob.type !== 'image/webp') blob = await toBlob('image/jpeg');
+    if (!blob || blob.size >= file.size) return file;
+    const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+    return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.' + ext, { type: blob.type, lastModified: Date.now() });
+  }
+  async function shrinkPhotos(fd, field, form) {
+    const files = fd.getAll(field).filter((f) => f instanceof File && f.size);
+    if (!files.length) return;
+    const note = form && form.querySelector('.compress-note');
+    if (note) { note.hidden = false; note.classList.add('busy'); note.textContent = t('Optimising photos…'); }
+    const before = files.reduce((n, f) => n + f.size, 0);
+    const out = [];
+    for (const f of files) out.push(await shrinkPhoto(f));
+    fd.delete(field);
+    out.forEach((f) => fd.append(field, f));
+    const after = out.reduce((n, f) => n + f.size, 0);
+    if (note) {
+      note.classList.remove('busy');
+      note.textContent = after < before ? `${t('Photos optimised')}: ${sizeMB(before)} MB → ${sizeMB(after)} MB` : '';
+      note.hidden = !(after < before);
+    }
+  }
+  // A note under each gallery input, filled in while saving.
+  document.querySelectorAll('.img-drop.multi').forEach((drop) => {
+    const note = document.createElement('div');
+    note.className = 'compress-note';
+    note.hidden = true;
+    note.setAttribute('data-i18n-skip', '');
+    drop.appendChild(note);
+  });
+
   // ---------- Image / video previews ----------
   document.querySelectorAll('.img-drop.multi input[type=file]').forEach((input) => {
     const prevMulti = input.previousElementSibling;
@@ -679,6 +851,7 @@
     delete form.dataset.editId;
     const prevMulti = form.querySelector('.prev-multi');
     if (prevMulti) prevMulti.innerHTML = '';
+    form.querySelectorAll('.compress-note').forEach((n) => { n.hidden = true; n.textContent = ''; });
     const vidPrev = form.querySelector('.vid-drop .prev');
     if (vidPrev) {
       if (vidPrev.dataset.blobUrl) URL.revokeObjectURL(vidPrev.dataset.blobUrl);
@@ -781,6 +954,7 @@
           fd.delete(name);
           files.forEach((f) => fd.append(name, f));
         });
+        await shrinkPhotos(fd, 'images', form);
         const problem = uploadProblem(fd);
         if (problem) {
           errorEl.textContent = problem;
