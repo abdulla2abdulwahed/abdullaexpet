@@ -16,6 +16,16 @@
   const RTL_LANGS = ['ku', 'ar'];
   const LANG_NAMES = { en: 'EN', ku: 'KU', ar: 'AR' };
 
+  // First visit to the public site: start in Kurdish (most visitors are in
+  // Kurdistan). Saved here, before the other scripts load, so script.js,
+  // hero-slider.js and auth.js all read the same language. The admin panel
+  // keeps its own default.
+  try {
+    if (!localStorage.getItem(STORAGE_KEY) && !/tabloadmin/.test(location.pathname)) {
+      localStorage.setItem(STORAGE_KEY, 'ku');
+    }
+  } catch (e) { /* storage blocked: falls back to English */ }
+
   const originalText = new WeakMap();
   const originalAttr = new WeakMap(); // element -> { placeholder, 'aria-label', title }
 
@@ -47,14 +57,19 @@
     if (!el.hasAttribute(attr)) return;
     if (!originalAttr.has(el)) originalAttr.set(el, {});
     const cache = originalAttr.get(el);
-    if (!(attr in cache)) cache[attr] = el.getAttribute(attr);
+    // A script may have set a new English value since we last translated it.
+    const current = el.getAttribute(attr);
+    if (!(attr in cache) || current !== cache['set:' + attr]) cache[attr] = current;
     const orig = cache[attr];
     const trimmed = orig.trim();
-    if (!trimmed) return;
-    if (lang === 'en') { el.setAttribute(attr, orig); return; }
-    const dict = window.TABLO_I18N && window.TABLO_I18N[lang];
-    const translation = dict && dict[trimmed];
-    if (translation) el.setAttribute(attr, orig.replace(trimmed, translation));
+    let next = orig;
+    if (trimmed && lang !== 'en') {
+      const dict = window.TABLO_I18N && window.TABLO_I18N[lang];
+      const translation = dict && dict[trimmed];
+      if (translation) next = orig.replace(trimmed, translation);
+    }
+    el.setAttribute(attr, next);
+    cache['set:' + attr] = next;
   }
 
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'PATH']);

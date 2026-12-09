@@ -114,8 +114,16 @@ test('unknown usernames lock the same way (no username probing)', async () => {
 });
 
 test('failed logins are logged without storing what was typed for unknown users', async () => {
-  const logins = JSON.parse(fs.readFileSync(path.join(process.env.TABLO_DATA_DIR, 'logins.json'), 'utf8'));
-  const ghost = logins.filter((l) => l.identifier.includes('unknown user'));
+  // The log is written asynchronously after each response: wait for it.
+  const file = path.join(process.env.TABLO_DATA_DIR, 'logins.json');
+  let logins = [];
+  let ghost = [];
+  for (let i = 0; i < 40; i++) {
+    logins = JSON.parse(fs.readFileSync(file, 'utf8'));
+    ghost = logins.filter((l) => l.identifier.includes('unknown user'));
+    if (ghost.length >= 4) break;
+    await new Promise((r) => setTimeout(r, 50));
+  }
   assert.ok(ghost.length >= 4);
   assert.ok(ghost.every((l) => !l.identifier.includes('ghost')));
   assert.ok(logins.some((l) => l.identifier === 'locktest' && !l.success));
@@ -270,6 +278,43 @@ test('listings: price + new fields, partial updates, public visibility', async (
   assert.ok(listed);
   assert.equal(listed.createdBy, undefined, 'private fields stripped');
   assert.deepEqual(listed.cityName, { ku: 'هەولێر', ar: 'أربيل', en: 'Erbil' });
+});
+
+test('listing detail: by slug or id; sold stays viewable, hidden is 404', async () => {
+  const c = await signIn('owner', OWNER_PW);
+  const fd = new FormData();
+  fd.append('title_en', 'Detail Test House');
+  fd.append('category', 'villa');
+  let r = await c.post('/api/admin/posts/property', { form: fd });
+  assert.equal(r.status, 201, JSON.stringify(r.data));
+  const p = r.data.post;
+  const pub = new Client(base);
+
+  r = await pub.get(`/api/posts/property/${p.slug}`);
+  assert.equal(r.status, 200);
+  assert.equal(r.data.post.id, p.id);
+  assert.equal(r.data.post.createdBy, undefined, 'private fields stripped');
+  r = await pub.get(`/api/posts/property/${p.id}`);
+  assert.equal(r.data.post.slug, p.slug);
+
+  const sold = new FormData();
+  sold.append('status', 'sold');
+  await c.put(`/api/admin/posts/property/${p.id}`, { form: sold });
+  r = await pub.get(`/api/posts/property/${p.slug}`);
+  assert.equal(r.status, 200, 'sold listing keeps its page');
+  assert.equal(r.data.post.status, 'sold');
+  r = await pub.get('/api/posts/property');
+  assert.ok(!r.data.posts.some((x) => x.id === p.id), 'sold listing is not in the list');
+
+  const hide = new FormData();
+  hide.append('status', 'hidden');
+  await c.put(`/api/admin/posts/property/${p.id}`, { form: hide });
+  r = await pub.get(`/api/posts/property/${p.slug}`);
+  assert.equal(r.status, 404);
+  r = await pub.get('/api/posts/property/no-such-thing');
+  assert.equal(r.status, 404);
+  r = await pub.get('/api/posts/nope/x');
+  assert.equal(r.status, 404);
 });
 
 test('listings: bad input is rejected with a clear message', async () => {

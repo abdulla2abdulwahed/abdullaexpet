@@ -1,5 +1,6 @@
 // Listings API.
 //   Public:  GET /api/posts/:type            active items only, private fields removed
+//            GET /api/posts/:type/:key       one item by slug or id (sold/rented too, never hidden)
 //   Admin:   GET /api/admin/posts/:type      everything, with ?q=&status=&featured=
 //            POST /api/admin/posts/:type     create (multipart form)
 //            PUT /api/admin/posts/:type/:id  update — only the fields sent are changed
@@ -34,6 +35,15 @@ function publicRouter() {
       .sort((a, b) => b.createdAt - a.createdAt)
       .map((p) => L.toPublic(type, p, locations));
     res.json({ ok: true, posts: list });
+  });
+  // One item for the detail page (listing.html), by slug or id. Sold and
+  // rented items stay viewable so shared links keep working; hidden never.
+  r.get('/:type/:key', validateType, (req, res) => {
+    const type = req.params.type;
+    const key = String(req.params.key || '').slice(0, 200);
+    const item = listings()[type].find((p) => (p.slug === key || p.id === key) && L.isPubliclyViewable(type, p));
+    if (!item) return res.status(404).json({ ok: false, error: 'Not found' });
+    res.json({ ok: true, post: L.toPublic(type, item, locations) });
   });
   return r;
 }

@@ -3,25 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sign Up — TABLO</title>
+<title>Create an Account — Tablo</title>
 <meta name="description" content="Create a Tablo account to save favourites and manage your profile." />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="theme-color" content="#221825" />
+<link rel="canonical" href="https://tablorealestate.com/signup.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Tablo" />
+<meta property="og:title" content="Create an Account — Tablo" />
+<meta property="og:description" content="Create a Tablo account to save favourites and manage your profile." />
+<meta property="og:url" content="https://tablorealestate.com/signup.html" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="tablo-icon.png" />
+<link rel="apple-touch-icon" href="tablo-icon.png" />
+<link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
-<style>
-  .auth-wrap { max-width: 520px; margin: 0 auto; }
-  .auth-links { text-align: center; margin-top: 20px; font-size: 14px; color: var(--muted); }
-  .auth-links a { color: var(--gold-light); }
-  .auth-links a:hover { text-decoration: underline; }
-</style>
 </head>
 <body>
 
+<!-- ===== Header ===== -->
 <header id="header" class="solid">
   <div class="container nav">
-    <a href="index.html" class="brand"><img src="tablo-icon.png" class="brand-icon" alt="" /><div><div class="word">TABLO</div><div class="sub">PROPERTIES · TRAVEL · CARS</div></div></a>
-    <nav>
+    <a href="index.html" class="brand" aria-label="Tablo">
+      <img src="tablo-icon.png" class="brand-icon" alt="" width="42" height="42" />
+      <div>
+        <div class="word">TABLO</div>
+        <div class="sub">PROPERTIES · TRAVEL · CARS</div>
+      </div>
+    </a>
+    <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html">Home</a></li>
         <li><a href="properties.html">Properties</a></li>
@@ -33,36 +44,41 @@
       </ul>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" aria-label="Favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
-      <a href="login.html" class="icon-btn" id="accountLink" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <button class="icon-btn" id="favBtn" type="button" aria-label="Favourites" title="Favourites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="count" id="favCount"></span>
+      </button>
+      <a href="login.html" class="icon-btn" id="accountLink" aria-label="Account" title="Account">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </header>
 
-<section class="page-banner" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=80')">
-  <div class="eyebrow">Account</div>
-  <h1>Create Your Account</h1>
-  <p>Join Tablo to save favourites and manage your profile.</p>
-  <div class="breadcrumb"><a href="index.html">Home</a> / Sign Up</div>
+<section class="page-banner slim" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=80')">
+  <div class="container">
+    <div class="eyebrow">Account</div>
+    <h1>Create Your Account</h1>
+    <p>Join Tablo to save favourites and manage your profile.</p>
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Sign Up</span></div>
+  </div>
 </section>
 
-<section class="section">
+<section class="section" style="padding-top:48px">
   <div class="container auth-wrap">
     <form class="form" id="signupForm">
-      <div id="formError" class="error-msg" style="display:none;background:rgba(226,101,101,0.1);border:1px solid rgba(226,101,101,0.4);color:#e26565;padding:12px 16px;margin-bottom:20px;font-size:14px;"></div>
-
-      <div class="field"><label>Full Name</label><input type="text" name="name" required maxlength="80" placeholder="John Doe" /></div>
+      <div id="formError" class="error-msg" role="alert"></div>
+      <div class="field"><label for="sName">Full Name</label><input id="sName" type="text" name="name" required maxlength="80" autocomplete="name" /></div>
       <div class="row">
-        <div class="field"><label>Email</label><input type="email" name="email" required placeholder="you@example.com" /></div>
-        <div class="field"><label>Phone Number</label><input type="tel" name="phone" required maxlength="30" placeholder="+964 750 ..." /></div>
+        <div class="field"><label for="sEmail">Email</label><input id="sEmail" type="email" name="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" /></div>
+        <div class="field"><label for="sPhone">Phone Number</label><input id="sPhone" type="tel" name="phone" required maxlength="30" placeholder="+964 750 ..." autocomplete="tel" dir="ltr" /></div>
       </div>
-      <div class="field"><label>WhatsApp Number (optional)</label><input type="tel" name="whatsapp" maxlength="30" placeholder="+964 750 ..." /></div>
+      <div class="field"><label for="sWa">WhatsApp Number (optional)</label><input id="sWa" type="tel" name="whatsapp" maxlength="30" placeholder="+964 750 ..." dir="ltr" /></div>
       <div class="row">
-        <div class="field"><label>Age (optional)</label><input type="number" name="age" min="13" max="120" placeholder="28" /></div>
+        <div class="field"><label for="sAge">Age (optional)</label><input id="sAge" type="number" name="age" min="13" max="120" /></div>
         <div class="field">
-          <label>Gender (optional)</label>
-          <select name="gender">
+          <label for="sGender">Gender (optional)</label>
+          <select name="gender" id="sGender">
             <option value="">Prefer not to say</option>
             <option value="male">Male</option>
             <option value="female">Female</option>
@@ -70,35 +86,59 @@
           </select>
         </div>
       </div>
-      <div class="field"><label>Password</label><input type="password" name="password" required minlength="8" placeholder="At least 8 characters" /></div>
-      <div class="field"><label>Confirm Password</label><input type="password" name="confirmPassword" required minlength="8" placeholder="Re-enter your password" /></div>
-
-      <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;">
-        <span>Create Account</span><span class="spinner" id="signupSpinner" style="display:none;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,0.3);border-top-color:#1a1404;animation:spin .7s linear infinite;margin-left:10px;"></span>
-      </button>
+      <div class="field"><label for="sPw">Password</label><input id="sPw" type="password" name="password" required minlength="8" placeholder="At least 8 characters" autocomplete="new-password" /></div>
+      <div class="field"><label for="sPw2">Confirm Password</label><input id="sPw2" type="password" name="confirmPassword" required minlength="8" placeholder="Re-enter your password" autocomplete="new-password" /></div>
+      <button type="submit" class="btn btn-solid btn-block"><span>Create Account</span><span class="spinner" id="signupSpinner" style="display:none"></span></button>
     </form>
     <div class="auth-links">Already have an account? <a href="login.html">Log in</a></div>
   </div>
 </section>
 
+<!-- ===== Footer ===== -->
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div class="word">TABLO</div>
+        <div class="logo-row"><img src="tablo-icon.png" alt="" width="46" height="46" /><div class="word">TABLO</div></div>
         <p>One destination for properties, travel and cars. Endless possibilities, exceptional experiences.</p>
         <h5>Follow Us</h5>
         <div class="socials">
-          <a href="https://www.facebook.com/profile.php?id=61578935197264" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61578935197264" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
         </div>
       </div>
-      <div><h5>Explore</h5><ul><li><a href="properties.html">Properties</a></li><li><a href="travel.html">Travel</a></li><li><a href="cars.html">Cars</a></li><li><a href="blog.html">Blog</a></li></ul></div>
-      <div><h5>Quick Links</h5><ul><li><a href="about.html">About Us</a></li><li><a href="travel.html">Book a Ticket</a></li><li><a href="cars.html">Take an Appointment</a></li><li><a href="properties.html">Real Estate Services</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-      <div><h5>Contact</h5><ul><li><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li><li><a href="tel:+9647502651919">(964) 750 265 1919</a></li><li><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Iraq · Erbil · Dream City</a></li></ul></div>
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="properties.html">Properties</a></li>
+          <li><a href="cars.html">Cars</a></li>
+          <li><a href="travel.html">Travel</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html?interest=list">List your property</a></li>
+          <li><a href="login.html">My account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul class="foot-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h6l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v6a1 1 0 0 1-1 1A18 18 0 0 1 3 6a1 1 0 0 1 1-1z"/></svg><a href="tel:+9647502651919"><span class="ltr">+964 750 265 1919</span></a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Dream City, Erbil, Iraq</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="copyright"><span>© 2026 Created by URVEX Company</span><span>One Destination. Endless Possibilities.</span></div>
+    <div class="copyright">
+      <span>© 2026 Tablo. All rights reserved.</span>
+      <span>Created by URVEX Company</span>
+    </div>
   </div>
 </footer>
 

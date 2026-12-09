@@ -3,11 +3,21 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TABLO — One Destination. Endless Possibilities.</title>
-<meta name="description" content="Tablo — Properties, Travel & Cars. One destination. Endless possibilities. Find your perfect place, explore the world, and drive your dream car." />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<title>Tablo — Real Estate, Car Rental & Travel in Erbil</title>
+<meta name="description" content="Tablo — properties for sale and rent, car rental and travel packages in Erbil, Kurdistan. One destination. Endless possibilities." />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="theme-color" content="#221825" />
+<link rel="canonical" href="https://tablorealestate.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Tablo" />
+<meta property="og:title" content="Tablo — Real Estate, Car Rental & Travel in Erbil" />
+<meta property="og:description" content="Tablo — properties for sale and rent, car rental and travel packages in Erbil, Kurdistan. One destination. Endless possibilities." />
+<meta property="og:url" content="https://tablorealestate.com/" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="tablo-icon.png" />
+<link rel="apple-touch-icon" href="tablo-icon.png" />
+<link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="style.css" />
 <link rel="stylesheet" href="hero-slider.css" />
 <!--HERO_PRELOAD-->
@@ -17,16 +27,16 @@
 <!-- ===== Header ===== -->
 <header id="header">
   <div class="container nav">
-    <a href="index.html" class="brand">
-      <img src="tablo-icon.png" class="brand-icon" alt="" />
+    <a href="index.html" class="brand" aria-label="Tablo">
+      <img src="tablo-icon.png" class="brand-icon" alt="" width="42" height="42" />
       <div>
         <div class="word">TABLO</div>
         <div class="sub">PROPERTIES · TRAVEL · CARS</div>
       </div>
     </a>
-    <nav>
+    <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
         <li><a href="properties.html">Properties</a></li>
         <li><a href="travel.html">Travel</a></li>
         <li><a href="cars.html">Cars</a></li>
@@ -36,13 +46,13 @@
       </ul>
     </nav>
     <div class="nav-actions">
-      <button class="icon-btn" aria-label="Favourites" title="Favourites">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      <button class="icon-btn" id="favBtn" type="button" aria-label="Favourites" title="Favourites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="count" id="favCount"></span>
       </button>
       <a href="login.html" class="icon-btn" id="accountLink" aria-label="Account" title="Account">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       </a>
-      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </div>
 </header>
@@ -51,188 +61,224 @@
 <!-- The server switches data-hero-mode to "slider" and fills #heroData when
      slides are live (admin: Hero Slider); otherwise this standard hero shows. -->
 <section class="hero" id="hero" data-hero-mode="static">
-  <div class="hero-static">
-    <h1>TABLO</h1>
-    <p class="tag">One Destination. Endless Possibilities.</p>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-static">
+    <div class="kicker"><b>Tablo</b><span>Real estate · Car rental · Travel</span></div>
+    <h1>One Destination.<br /><em>Endless Possibilities.</em></h1>
+    <p class="tag">Homes, cars and journeys — handled by one trusted team in Erbil.</p>
+    <div class="hero-actions">
+      <a href="properties.html" class="btn btn-solid">Explore Properties</a>
+      <a href="cars.html" class="btn btn-ghost">Rent a Car</a>
+    </div>
+    <div class="hero-points">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Office in Dream City, Erbil</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Fast replies on WhatsApp</span></span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg><span>Daily, monthly &amp; yearly car rental</span></span>
+    </div>
   </div>
   <div class="hero-slider-mount" id="heroSlider"></div>
 
   <div class="search-wrap">
-    <div class="search-tabs">
-      <button class="active" data-tab="properties">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
-        Properties
-      </button>
-      <button data-tab="travel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 16l20-7-7 20-3-8-10-5z"/></svg>
-        Travel
-      </button>
-      <button data-tab="cars">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l1.5-5h11L19 13"/><path d="M3 17h18v-4H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
-        Cars
-      </button>
-    </div>
-
-    <form class="search-bar" id="searchBar">
-      <div class="search-field">
-        <label id="f1Label">Location</label>
-        <div class="input-row">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          <input id="f1Input" type="text" placeholder="Enter location" />
+    <div class="search-card">
+      <div class="search-tabs" role="tablist">
+        <button class="active" type="button" data-tab="properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Properties</button>
+        <button type="button" data-tab="cars"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 13l1.5-5h11L19 13"/><path d="M3 17h18v-4H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>Cars</button>
+        <button type="button" data-tab="travel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 16l20-7-7 20-3-8-10-5z"/></svg>Travel</button>
+      </div>
+      <form class="search-bar" id="searchBar" role="search">
+        <div class="search-field">
+          <label id="f1Label" for="f1Input">Location</label>
+          <div class="input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><input id="f1Input" type="text" placeholder="Enter location" autocomplete="off" /></div>
         </div>
-      </div>
-      <div class="search-field">
-        <label id="f2Label">Type</label>
-        <div class="input-row">
-          <select id="f2Select"><option>All Types</option></select>
+        <div class="search-field">
+          <label id="f2Label" for="f2Select">Type</label>
+          <div class="input-row"><select id="f2Select"><option value="">All Types</option></select></div>
         </div>
-      </div>
-      <button class="search-submit" type="submit">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        Search
-      </button>
-    </form>
-  </div>
-</section>
-
-<!-- ===== Category Cards ===== -->
-<section class="cards">
-  <div class="container cards-grid">
-    <article class="card">
-      <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80')"></div>
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
-      <h3>Properties</h3>
-      <p>Find your perfect place to live, invest or grow.</p>
-      <a href="properties.html" class="link">Explore Properties</a>
-    </article>
-
-    <article class="card">
-      <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1505881502353-a1986add3762?auto=format&fit=crop&w=1200&q=80')"></div>
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 16l20-7-7 20-3-8-10-5z"/></svg></div>
-      <h3>Travel</h3>
-      <p>Explore the world with exclusive deals and unforgettable experiences.</p>
-      <a href="travel.html" class="link">Explore Travel</a>
-    </article>
-
-    <article class="card">
-      <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80')"></div>
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l1.5-5h11L19 13"/><path d="M3 17h18v-4H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
-      <h3>Cars</h3>
-      <p>Find, compare and drive your dream car today.</p>
-      <a href="cars.html" class="link">Explore Cars</a>
-    </article>
-  </div>
-</section>
-
-<!-- ===== Trust + App ===== -->
-<section class="strip">
-  <div class="trust">
-    <div class="trust-item">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/></svg></div>
-      <h4>Trusted Platform</h4>
-      <p>Verified listings and trusted partners you can rely on.</p>
-    </div>
-    <div class="trust-item">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="6" rx="1"/><rect x="18" y="13" width="4" height="6" rx="1"/></svg></div>
-      <h4>24/7 Support</h4>
-      <p>Our team is always here to assist you anytime.</p>
-    </div>
-    <div class="trust-item">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="9" r="6"/><path d="M9 14l-1.5 7L12 18l4.5 3L15 14"/></svg></div>
-      <h4>Best Prices</h4>
-      <p>Competitive prices and exclusive offers always.</p>
-    </div>
-    <div class="trust-item">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-      <h4>Secure Booking</h4>
-      <p>Your data and transactions are 100% secure.</p>
-    </div>
-    <div class="trust-item">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
-      <h4>Global Reach</h4>
-      <p>Connecting you to the best across the globe.</p>
-    </div>
-    <div class="trust-item">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.6 5.6 6 .7-4.4 4.2 1.2 6L12 16.8 6.6 19.5l1.2-6L3.4 9.3l6-.7L12 3z"/></svg></div>
-      <h4>Premium Experience</h4>
-      <p>Exceptional quality and service in everything we do.</p>
-    </div>
-  </div>
-
-  <div class="appbox">
-    <h4>The Tablo App</h4>
-    <p class="big">Everything you need in one app.</p>
-    <p class="dl">Download now!</p>
-    <div class="stores">
-      <div class="store">
-        <svg viewBox="0 0 24 24" fill="currentColor" color="#fff"><path d="M16.4 12.9c0-2 1.6-3 1.7-3.1-1-1.4-2.4-1.6-3-1.6-1.3-.1-2.5.7-3.1.7-.7 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2 1-.05 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.6 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.05 0-2.1-.8-2.1-3.3zM14.3 6.6c.6-.7 1-1.7.9-2.6-.85.03-1.9.6-2.5 1.3-.55.6-1 1.6-.9 2.5.95.07 1.9-.5 2.5-1.2z"/></svg>
-        <div><div class="s1">Download on the</div><div class="s2">App Store</div></div>
-      </div>
-      <div class="store">
-        <svg viewBox="0 0 24 24" fill="currentColor" color="#fff"><path d="M3.6 2.3c-.3.3-.5.8-.5 1.4v16.6c0 .6.2 1.1.5 1.4l.1.1 9.3-9.3v-.2L3.6 2.3zM16.3 15l-3.1-3.1 3.1-3.1 3.7 2.1c1 .6 1 1.5 0 2.1L16.3 15zM12.9 11.6l-9 9c.4.3 1 .3 1.6 0l10.7-6.1-3.3-2.9zM5.5 2.6c-.6-.3-1.2-.3-1.6 0l9 9 3.3-2.9L5.5 2.6z"/></svg>
-        <div><div class="s1">GET IT ON</div><div class="s2">Google Play</div></div>
-      </div>
+        <button class="search-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button>
+      </form>
     </div>
   </div>
 </section>
 
-<!-- ===== Partners ===== -->
-<section class="partners">
+<!-- ===== Divisions ===== -->
+<section class="section after-hero">
   <div class="container">
-    <div class="title">Featured Partners</div>
-    <div class="partners-row">
-      <span>EMAAR</span><span>DAMAC</span><span>NAKHEEL</span><span>ACCOR</span>
-      <span>Emirates</span><span>Qatar Airways</span><span>AVIS</span><span>BMW</span>
-      <span>Mercedes-Benz</span><span>Land Rover</span>
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Our services</div>
+        <h2>Everything you need, under one roof</h2>
+      </div>
+    </div>
+    <div class="cards-grid">
+      <article class="card reveal">
+        <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="logo-chip"><img src="img/logo-estate.webp" alt="Tablo Real Estate" /></div>
+        <span class="count-chip" data-count-for="property"></span>
+        <h3>Properties</h3>
+        <p>Find your perfect place to live, invest or grow.</p>
+        <span class="link">Explore Properties <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="card-link" href="properties.html" aria-label="Explore Properties"></a>
+      </article>
+      <article class="card reveal">
+        <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="logo-chip"><img src="img/logo-car.webp" alt="Tablo Car Rental" /></div>
+        <span class="count-chip" data-count-for="car"></span>
+        <h3>Cars</h3>
+        <p>Find, compare and drive your dream car today.</p>
+        <span class="link">Explore Cars <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="card-link" href="cars.html" aria-label="Explore Cars"></a>
+      </article>
+      <article class="card reveal">
+        <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1505881502353-a1986add3762?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="logo-chip"><img src="img/logo-travel.webp" alt="Tablo Travel" /></div>
+        <span class="count-chip" data-count-for="travel"></span>
+        <h3>Travel</h3>
+        <p>Explore the world with exclusive deals and unforgettable experiences.</p>
+        <span class="link">Explore Travel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <a class="card-link" href="travel.html" aria-label="Explore Travel"></a>
+      </article>
     </div>
   </div>
 </section>
+
+<!-- ===== Featured properties ===== -->
+<section class="section soft" id="homePropsSection">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Featured</div>
+        <h2>Featured Properties</h2>
+        <p>Hand-picked homes and investments in Erbil's best communities.</p>
+      </div>
+      <a class="link-arrow" href="properties.html">View all properties <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid-3" id="homeProps" data-home-type="property" data-limit="6"></div>
+  </div>
+</section>
+
+<!-- ===== Cars ===== -->
+<section class="section" id="homeCarsSection">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Car Rental</div>
+        <h2>Drive in comfort</h2>
+        <p>Modern, well-kept cars for daily, monthly and yearly rental.</p>
+      </div>
+      <div class="rail-nav" data-rail="homeCars">
+        <button type="button" data-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="rail" id="homeCars" data-home-type="car" data-limit="12"></div>
+    <div style="margin-top:18px"><a class="link-arrow" href="cars.html">View all cars <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ===== Travel (shown only when packages exist) ===== -->
+<section class="section soft" id="homeTravelSection" hidden>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">Travel</div>
+        <h2>Trips worth taking</h2>
+        <p>Packages with flights, hotels and visas arranged for you.</p>
+      </div>
+      <a class="link-arrow" href="travel.html">View all trips <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid-3" id="homeTravel" data-home-type="travel" data-limit="3"></div>
+  </div>
+</section>
+
+<!-- ===== Why Tablo ===== -->
+<section class="section dark">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Why Tablo</div>
+      <h2>Three services. One trusted team.</h2>
+      <p>We keep things simple: real listings, clear prices and people who answer.</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></svg></div><h4>Local office</h4><p>Visit us in Dream City, Erbil — real people, real advice.</p></div>
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><h4>Fast WhatsApp replies</h4><p>Message us any time and get answers about prices and availability.</p></div>
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h4>Clear prices</h4><p>Every listing shows its price, or tells you it's on request. No surprises.</p></div>
+      <div class="feature reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h4>Three languages</h4><p>Browse in Kurdish, Arabic or English.</p></div>
+    </div>
+    <div class="section-head center reveal" style="margin:84px 0 34px">
+      <div class="eyebrow">How it works</div>
+      <h2>From first look to keys in hand</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h4>Choose</h4><p>Browse properties, cars and trips and save your favourites.</p></div>
+      <div class="step reveal"><h4>Ask</h4><p>Tap WhatsApp or call — we reply quickly with details and availability.</p></div>
+      <div class="step reveal"><h4>Move in or drive off</h4><p>We handle the paperwork so you can enjoy the result.</p></div>
+    </div>
+  </div>
+</section>
+
+<div style="height:96px" aria-hidden="true"></div>
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div>
+        <h2>List your property with Tablo</h2>
+        <p>Selling or renting out a home? We'll photograph it, list it and find serious buyers.</p>
+      </div>
+      <div class="actions">
+        <a href="contact.html?interest=list" class="btn btn-solid">Get Started</a>
+        <a href="https://wa.me/9647502651919?text=Hello%20Tablo%2C%20I%27d%20like%20to%20know%20more." class="btn btn-ghost" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.383 3 4 8.383 4 15c0 2.386.7 4.605 1.905 6.472L4 29l7.72-1.865A11.94 11.94 0 0 0 16.001 27C22.617 27 28 21.617 28 15S22.617 3 16.001 3zm0 21.818c-1.98 0-3.86-.52-5.49-1.474l-.394-.233-4.584 1.107 1.129-4.474-.256-.407A9.77 9.77 0 0 1 6.182 15c0-5.418 4.401-9.818 9.819-9.818 5.417 0 9.818 4.4 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818zm5.386-7.36c-.295-.148-1.746-.862-2.017-.96-.27-.099-.467-.148-.664.148-.196.295-.76.96-.932 1.157-.172.196-.343.222-.638.074-.295-.148-1.246-.459-2.373-1.463-.877-.782-1.469-1.749-1.641-2.044-.172-.295-.018-.454.13-.601.134-.133.295-.344.442-.516.148-.172.196-.295.295-.492.098-.196.049-.369-.025-.517-.074-.148-.664-1.6-.91-2.192-.24-.577-.484-.5-.664-.51l-.566-.01c-.196 0-.516.074-.786.369-.27.295-1.03 1.007-1.03 2.455s1.055 2.847 1.202 3.043c.148.196 2.077 3.172 5.034 4.448.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.085 1.746-.714 1.992-1.404.246-.69.246-1.281.172-1.404-.074-.123-.27-.196-.566-.344z"/></svg><span>Chat on WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Tablo","url":"https://tablorealestate.com/","logo":"https://tablorealestate.com/tablo-logo.png","image":"https://tablorealestate.com/tablo-logo.png","telephone":"+9647502651919","email":"info@tablocompany.net","address":{"@type":"PostalAddress","streetAddress":"Dream City","addressLocality":"Erbil","addressCountry":"IQ"},"sameAs":["https://www.instagram.com/tablorealestate/","https://www.tiktok.com/@tablo.realestate","https://www.facebook.com/profile.php?id=61578935197264"]}</script>
+<script type="application/json" id="heroData">null</script>
 
 <!-- ===== Footer ===== -->
 <footer>
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <div class="word">TABLO</div>
+        <div class="logo-row"><img src="tablo-icon.png" alt="" width="46" height="46" /><div class="word">TABLO</div></div>
         <p>One destination for properties, travel and cars. Endless possibilities, exceptional experiences.</p>
         <h5>Follow Us</h5>
         <div class="socials">
-          <a href="https://www.facebook.com/profile.php?id=61578935197264" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
-          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61578935197264" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
         </div>
       </div>
       <div>
         <h5>Explore</h5>
         <ul>
           <li><a href="properties.html">Properties</a></li>
-          <li><a href="travel.html">Travel</a></li>
           <li><a href="cars.html">Cars</a></li>
+          <li><a href="travel.html">Travel</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </div>
       <div>
-        <h5>Quick Links</h5>
+        <h5>Company</h5>
         <ul>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="travel.html">Book a Ticket</a></li>
-          <li><a href="cars.html">Take an Appointment</a></li>
-          <li><a href="properties.html">Real Estate Services</a></li>
           <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="contact.html?interest=list">List your property</a></li>
+          <li><a href="login.html">My account</a></li>
         </ul>
       </div>
       <div>
         <h5>Contact</h5>
-        <ul>
-          <li><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li>
-          <li><a href="tel:+9647502651919">(964) 750 265 1919</a></li>
-          <li><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Iraq · Erbil · Dream City</a></li>
+        <ul class="foot-contact">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h6l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v6a1 1 0 0 1-1 1A18 18 0 0 1 3 6a1 1 0 0 1 1-1z"/></svg><a href="tel:+9647502651919"><span class="ltr">+964 750 265 1919</span></a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Dream City, Erbil, Iraq</a></li>
         </ul>
       </div>
     </div>
     <div class="copyright">
-      <span>© 2026 Created by URVEX Company</span>
-      <span>One Destination. Endless Possibilities.</span>
+      <span>© 2026 Tablo. All rights reserved.</span>
+      <span>Created by URVEX Company</span>
     </div>
   </div>
 </footer>
@@ -241,7 +287,6 @@
   <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.383 3 4 8.383 4 15c0 2.386.7 4.605 1.905 6.472L4 29l7.72-1.865A11.94 11.94 0 0 0 16.001 27C22.617 27 28 21.617 28 15S22.617 3 16.001 3zm0 21.818c-1.98 0-3.86-.52-5.49-1.474l-.394-.233-4.584 1.107 1.129-4.474-.256-.407A9.77 9.77 0 0 1 6.182 15c0-5.418 4.401-9.818 9.819-9.818 5.417 0 9.818 4.4 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818zm5.386-7.36c-.295-.148-1.746-.862-2.017-.96-.27-.099-.467-.148-.664.148-.196.295-.76.96-.932 1.157-.172.196-.343.222-.638.074-.295-.148-1.246-.459-2.373-1.463-.877-.782-1.469-1.749-1.641-2.044-.172-.295-.018-.454.13-.601.134-.133.295-.344.442-.516.148-.172.196-.295.295-.492.098-.196.049-.369-.025-.517-.074-.148-.664-1.6-.91-2.192-.24-.577-.484-.5-.664-.51l-.566-.01c-.196 0-.516.074-.786.369-.27.295-1.03 1.007-1.03 2.455s1.055 2.847 1.202 3.043c.148.196 2.077 3.172 5.034 4.448.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.085 1.746-.714 1.992-1.404.246-.69.246-1.281.172-1.404-.074-.123-.27-.196-.566-.344z"/></svg>
 </a>
 
-<script type="application/json" id="heroData">null</script>
 <script src="i18n-data.js"></script>
 <script src="lang.js"></script>
 <script src="hero-slider.js"></script>

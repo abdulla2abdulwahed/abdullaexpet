@@ -8,7 +8,19 @@ const config = require('../config');
 // tiles and 3D-tour embeds here, in one place.
 const CSP_SOURCES = {
   img: ['https://images.unsplash.com'],
-  frame: ['https://www.google.com']
+  // Google Maps embeds, plus the 3D-tour / video hosts listings may link
+  // (lib/listings.js TOUR_HOSTS); listing.js turns watch links into embeds.
+  frame: [
+    'https://www.google.com',
+    'https://my.matterport.com',
+    'https://kuula.co',
+    'https://*.kuula.co',
+    'https://momento360.com',
+    'https://*.momento360.com',
+    'https://*.cloudpano.com',
+    'https://www.youtube-nocookie.com',
+    'https://player.vimeo.com'
+  ]
 };
 
 function contentSecurityPolicy() {
