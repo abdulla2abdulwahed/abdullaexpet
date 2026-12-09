@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Profile — TABLO</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Manage your Tablo account details." />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="icon" type="image/png" href="tablo-icon.png" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .auth-wrap { max-width: 560px; margin: 0 auto; }
+  .profile-head { text-align: center; margin-bottom: 30px; }
+  .profile-avatar {
+    width: 72px; height: 72px; border-radius: 50%; background: rgba(201,162,75,0.12);
+    border: 1px solid var(--line); color: var(--gold-light); display: grid; place-items: center;
+    margin: 0 auto 16px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600;
+  }
+  .profile-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; }
+  .profile-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .form h3 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; margin-bottom: 18px; }
+  .form-divider { height: 1px; background: var(--card-line); margin: 30px 0; }
+  .field-static { color: var(--muted); font-size: 15px; padding: 13px 0; }
+  .success-msg-box {
+    display: none; background: rgba(201,162,75,0.12); border: 1px solid var(--line); color: var(--gold-light);
+    padding: 12px 16px; margin-bottom: 20px; font-size: 14px;
+  }
+  .error-msg-box {
+    display: none; background: rgba(226,101,101,0.1); border: 1px solid rgba(226,101,101,0.4); color: #e26565;
+    padding: 12px 16px; margin-bottom: 20px; font-size: 14px;
+  }
+  .logout-row { text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+
+<header id="header" class="solid">
+  <div class="container nav">
+    <a href="index.html" class="brand"><img src="tablo-icon.png" class="brand-icon" alt="" /><div><div class="word">TABLO</div><div class="sub">PROPERTIES · TRAVEL · CARS</div></div></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="properties.html">Properties</a></li>
+        <li><a href="travel.html">Travel</a></li>
+        <li><a href="cars.html">Cars</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Favourites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+      <a href="login.html" class="icon-btn" id="accountLink" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-banner" style="background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=80')">
+  <div class="eyebrow">Account</div>
+  <h1>My Profile</h1>
+  <p>Manage your personal details.</p>
+  <div class="breadcrumb"><a href="index.html">Home</a> / My Profile</div>
+</section>
+
+<section class="section">
+  <div class="container auth-wrap" id="profileWrap" style="display:none;">
+    <div class="profile-head">
+      <div class="profile-avatar" id="profileInitial">?</div>
+      <h2 id="profileName">—</h2>
+      <p id="profileEmail">—</p>
+    </div>
+
+    <form class="form" id="profileForm">
+      <div id="profileSuccess" class="success-msg-box">Profile updated.</div>
+      <div id="profileError" class="error-msg-box"></div>
+
+      <h3>Personal Details</h3>
+      <div class="field"><label>Full Name</label><input type="text" name="name" required maxlength="80" /></div>
+      <div class="row">
+        <div class="field"><label>Phone Number</label><input type="tel" name="phone" required maxlength="30" /></div>
+        <div class="field"><label>WhatsApp Number</label><input type="tel" name="whatsapp" maxlength="30" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Age</label><input type="number" name="age" min="13" max="120" /></div>
+        <div class="field">
+          <label>Gender</label>
+          <select name="gender">
+            <option value="">Prefer not to say</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;">Save Changes</button>
+    </form>
+
+    <div class="form-divider"></div>
+
+    <form class="form" id="passwordForm">
+      <div id="passwordSuccess" class="success-msg-box">Password updated.</div>
+      <div id="passwordError" class="error-msg-box"></div>
+
+      <h3>Change Password</h3>
+      <div class="field"><label>Current Password</label><input type="password" name="currentPassword" placeholder="Enter your current password" /></div>
+      <div class="field"><label>New Password</label><input type="password" name="newPassword" required minlength="8" placeholder="At least 8 characters" /></div>
+      <button type="submit" class="btn" style="width:100%;justify-content:center;">Update Password</button>
+    </form>
+
+    <div class="logout-row"><button class="btn" id="logoutBtn">Log Out</button></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="word">TABLO</div>
+        <p>One destination for properties, travel and cars. Endless possibilities, exceptional experiences.</p>
+        <h5>Follow Us</h5>
+        <div class="socials">
+          <a href="https://www.facebook.com/profile.php?id=61578935197264" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/tablorealestate/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@tablo.realestate" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="properties.html">Properties</a></li><li><a href="travel.html">Travel</a></li><li><a href="cars.html">Cars</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h5>Quick Links</h5><ul><li><a href="about.html">About Us</a></li><li><a href="travel.html">Book a Ticket</a></li><li><a href="cars.html">Take an Appointment</a></li><li><a href="properties.html">Real Estate Services</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="mailto:info@tablocompany.net">info@tablocompany.net</a></li><li><a href="tel:+9647502651919">(964) 750 265 1919</a></li><li><a href="https://maps.app.goo.gl/zxK6xh7kwLuH5McR9" target="_blank" rel="noopener noreferrer">Iraq · Erbil · Dream City</a></li></ul></div>
+    </div>
+    <div class="copyright"><span>© 2026 Created by URVEX Company</span><span>One Destination. Endless Possibilities.</span></div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/9647502651919?text=Hello%20Tablo%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.001 3C9.383 3 4 8.383 4 15c0 2.386.7 4.605 1.905 6.472L4 29l7.72-1.865A11.94 11.94 0 0 0 16.001 27C22.617 27 28 21.617 28 15S22.617 3 16.001 3zm0 21.818c-1.98 0-3.86-.52-5.49-1.474l-.394-.233-4.584 1.107 1.129-4.474-.256-.407A9.77 9.77 0 0 1 6.182 15c0-5.418 4.401-9.818 9.819-9.818 5.417 0 9.818 4.4 9.818 9.818 0 5.417-4.401 9.818-9.818 9.818zm5.386-7.36c-.295-.148-1.746-.862-2.017-.96-.27-.099-.467-.148-.664.148-.196.295-.76.96-.932 1.157-.172.196-.343.222-.638.074-.295-.148-1.246-.459-2.373-1.463-.877-.782-1.469-1.749-1.641-2.044-.172-.295-.018-.454.13-.601.134-.133.295-.344.442-.516.148-.172.196-.295.295-.492.098-.196.049-.369-.025-.517-.074-.148-.664-1.6-.91-2.192-.24-.577-.484-.5-.664-.51l-.566-.01c-.196 0-.516.074-.786.369-.27.295-1.03 1.007-1.03 2.455s1.055 2.847 1.202 3.043c.148.196 2.077 3.172 5.034 4.448.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.085 1.746-.714 1.992-1.404.246-.69.246-1.281.172-1.404-.074-.123-.27-.196-.566-.344z"/></svg>
+</a>
+
+<script src="i18n-data.js"></script>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+<script src="api.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

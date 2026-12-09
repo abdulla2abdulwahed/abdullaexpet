@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find / -maxdepth 4 -iname \"check.js\" 2>/dev/null)",
+      "Read(//c//**)",
+      "Bash(pkill -f \"http.server 8723\")",
+      "Bash(node --check \"c:\\\\Users\\\\abdul\\\\OneDrive\\\\Desktop\\\\tablo\\\\script.js\")",
+      "Bash(npm ls *)",
+      "Bash(npx --yes playwright install chromium)",
+      "Bash(node check_security.js)",
+      "Bash(pkill -f \"http.server 8743\")",
+      "Bash(node check_props.js)"
+    ]
+  }
+}

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — TABLO</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://images.unsplash.com data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<link rel="icon" type="image/png" href="tablo-icon.png" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="hero-slider.css" />
+<style>
+  :root { --sidebar-w: 250px; --topbar-h: 68px; }
+  body { padding-top: 0; overflow-x: hidden; }
+  a { text-decoration: none; }
+
+  /* ---------- Login ---------- */
+  .login-screen {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(201,162,75,0.10), transparent 60%),
+      radial-gradient(1000px 500px at 100% 110%, rgba(201,162,75,0.06), transparent 60%),
+      var(--black);
+    padding: 24px;
+  }
+  .login-card {
+    width: 100%; max-width: 400px; background: var(--black-2);
+    border: 1px solid var(--card-line); padding: 44px 40px; box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+  }
+  .login-brand { text-align: center; margin-bottom: 8px; }
+  .login-icon { height: 56px; width: auto; margin: 0 auto 12px; display: block; }
+  .login-brand .word { font-family: 'Cormorant Garamond', serif; font-size: 30px; letter-spacing: 0.4em; padding-left: 0.4em; }
+  .login-brand .sub { font-size: 10px; letter-spacing: 0.28em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .login-card h1 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; text-align: center; margin: 26px 0 28px; color: var(--muted); }
+  .pw-row { position: relative; }
+  .pw-row input { padding-right: 46px; }
+  .pw-toggle {
+    position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px; display: grid; place-items: center;
+  }
+  .pw-toggle:hover { color: var(--gold-light); }
+  .pw-toggle svg { width: 18px; height: 18px; }
+  .login-submit {
+    width: 100%; justify-content: center; margin-top: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* ---------- App shell ---------- */
+  #appShell { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: #0a0a0a; border-right: 1px solid var(--card-line);
+    display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 60;
+    transition: transform 0.3s ease;
+  }
+  .sidebar-brand { padding: 26px 24px 22px; border-bottom: 1px solid var(--card-line); }
+  .sidebar-icon { height: 34px; width: auto; margin-bottom: 8px; }
+  .sidebar-brand .word { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 0.32em; padding-left: 0.32em; }
+  .sidebar-brand .sub { font-size: 9px; letter-spacing: 0.26em; color: var(--gold-light); text-transform: uppercase; margin-top: 4px; }
+  .sidebar-nav { flex: 1; padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: none; cursor: pointer;
+    color: var(--muted); font-family: 'Jost', sans-serif; font-size: 13.5px; letter-spacing: 0.02em;
+    padding: 11px 14px; border-radius: 6px; transition: background 0.2s, color 0.2s; text-align: left;
+  }
+  .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+  .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+  .nav-item.active { background: rgba(201,162,75,0.12); color: var(--gold-light); }
+  .nav-count {
+    margin-left: auto; background: rgba(255,255,255,0.08); color: var(--muted);
+    font-size: 10.5px; padding: 2px 7px; border-radius: 20px; min-width: 20px; text-align: center;
+  }
+  .nav-item.active .nav-count { background: rgba(201,162,75,0.25); color: var(--gold-light); }
+  .sidebar-footer { padding: 12px; border-top: 1px solid var(--card-line); display: flex; flex-direction: column; gap: 2px; }
+
+  .main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    height: var(--topbar-h); flex-shrink: 0; display: flex; align-items: center; gap: 16px;
+    padding: 0 28px; border-bottom: 1px solid var(--card-line); position: sticky; top: 0;
+    background: rgba(8,8,8,0.92); backdrop-filter: blur(8px); z-index: 40;
+  }
+  .sidebar-toggle { display: none; }
+  .topbar h1 {
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; flex: 1;
+    min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .content { padding: 30px 28px 80px; max-width: 1180px; width: 100%; }
+
+  /* ---------- New button ---------- */
+  .new-btn { display: inline-flex; align-items: center; gap: 8px; }
+  .new-btn svg { width: 15px; height: 15px; }
+
+  /* ---------- Dashboard ---------- */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 44px; }
+  .stat-card {
+    background: var(--black-2); border: 1px solid var(--card-line); padding: 24px;
+    display: flex; align-items: center; gap: 16px; transition: border-color 0.25s;
+  }
+  .stat-card:hover { border-color: var(--line); }
+  .stat-card .ic {
+    width: 44px; height: 44px; border-radius: 10px; background: rgba(201,162,75,0.1);
+    display: grid; place-items: center; color: var(--gold-light); flex-shrink: 0;
+  }
+  .stat-card .ic svg { width: 20px; height: 20px; }
+  .stat-card .num { font-family: 'Jost', sans-serif; font-size: 32px; font-weight: 600; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+  .stat-card .label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+  .section-title { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+
+  /* ---------- Analytics ---------- */
+  .analytics-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; margin-bottom: 40px; }
+  .panel { background: var(--black-2); border: 1px solid var(--card-line); padding: 22px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 5px; height: 140px; }
+  .chart-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .chart-bar .fill {
+    width: 100%; min-height: 2px; border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, var(--gold-light), var(--gold));
+    transition: height 0.4s ease;
+  }
+  .chart-bar .fill:hover { background: linear-gradient(180deg, #e6cf8f, var(--gold-light)); }
+  .chart-bar .lbl { font-size: 9px; color: var(--muted); margin-top: 8px; white-space: nowrap; }
+  .top-pages .tp-row {
+    display: flex; align-items: center; gap: 10px; padding: 9px 0;
+    border-bottom: 1px solid var(--card-line); font-size: 13px;
+  }
+  .top-pages .tp-row:last-child { border-bottom: none; }
+  .top-pages .tp-path { flex: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-pages .tp-bar-wrap { width: 70px; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+  .top-pages .tp-bar { height: 100%; background: var(--gold); }
+  .top-pages .tp-count { color: var(--muted); font-size: 12px; width: 26px; text-align: right; flex-shrink: 0; }
+
+  .login-table { display: flex; flex-direction: column; }
+  .login-row {
+    display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; column-gap: 18px;
+    padding: 12px 20px; border-bottom: 1px solid var(--card-line); font-size: 13px;
+  }
+  .login-row:last-child { border-bottom: none; }
+  .login-row.t-head { color: var(--muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .login-row .lr-time { color: var(--muted); font-size: 12px; min-width: 96px; }
+  .login-row .lr-kind { min-width: 100px; color: var(--gold-light); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .login-row .lr-id { flex: 1; min-width: 160px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .login-row .lr-phone { color: var(--muted); font-size: 12px; min-width: 110px; font-variant-numeric: tabular-nums; }
+  .login-row .lr-ip { color: var(--muted); font-size: 12px; min-width: 100px; font-variant-numeric: tabular-nums; }
+  .status-badge {
+    display: inline-block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px; border: 1px solid; margin-left: auto;
+  }
+  .status-badge.ok { color: #7cc48a; border-color: rgba(124,196,138,0.4); }
+  .status-badge.fail { color: #e26565; border-color: rgba(226,101,101,0.4); }
+  @media (max-width: 900px) {
+    .analytics-row { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- View head ---------- */
+  .view-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .view-head .left { display: flex; align-items: center; gap: 12px; }
+  .view-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; }
+  .count-pill {
+    background: rgba(255,255,255,0.06); color: var(--muted); font-size: 12px;
+    padding: 3px 11px; border-radius: 20px;
+  }
+
+  /* ---------- Data table ---------- */
+  .data-table { border: 1px solid var(--card-line); background: var(--black-2); }
+  .data-table .t-row {
+    display: grid; grid-template-columns: 60px 1.6fr 130px 100px 96px; gap: 16px; align-items: center;
+    padding: 13px 20px; border-bottom: 1px solid var(--card-line);
+  }
+  .data-table .t-row:last-child { border-bottom: none; }
+  .data-table .t-head { color: var(--muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .data-table .t-row:not(.t-head):hover { background: rgba(255,255,255,0.02); }
+  .thumb-sm { width: 52px; height: 40px; object-fit: cover; background: #000; border-radius: 4px; flex-shrink: 0; }
+  .t-title { font-size: 14.5px; font-weight: 500; }
+  .t-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .t-time { color: var(--muted); font-size: 12.5px; }
+  .t-badge {
+    display: inline-block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold-light); border: 1px solid var(--line); padding: 3px 9px; border-radius: 20px;
+  }
+  .row-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .row-del, .row-edit {
+    border: 1px solid rgba(226,101,101,0.4); color: #e26565; background: transparent;
+    padding: 7px 8px; cursor: pointer; border-radius: 6px; display: grid; place-items: center; transition: all 0.2s;
+  }
+  .row-del svg, .row-edit svg { width: 15px; height: 15px; }
+  .row-del:hover { background: #e26565; color: #1a0a0a; border-color: #e26565; }
+  .row-edit { border-color: var(--line); color: var(--gold-light); }
+  .row-edit:hover { background: var(--gold-light); color: #1a0a0a; border-color: var(--gold-light); }
+  .empty-state { padding: 60px 20px; text-align: center; color: var(--muted); }
+  .empty-state svg { width: 36px; height: 36px; margin: 0 auto 14px; opacity: 0.5; }
+  .empty-state p { font-size: 14px; }
+  .loading-row { padding: 40px; text-align: center; color: var(--muted); font-size: 13px; }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(3px);
+    display: none; align-items: flex-start; justify-content: center; z-index: 200; padding: 40px 20px; overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 640px; background: var(--black-2); border: 1px solid var(--card-line);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.55); margin-bottom: 40px;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between; padding: 22px 26px;
+    border-bottom: 1px solid var(--card-line);
+  }
+  .modal-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; }
+  .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px; display: grid; place-items: center; }
+  .modal-close:hover { color: var(--text); }
+  .modal-close svg { width: 20px; height: 20px; }
+  .modal-body { padding: 26px; max-height: 72vh; overflow-y: auto; }
+
+  /* image preview */
+  .img-drop { display: flex; align-items: center; gap: 14px; }
+  .img-drop .prev {
+    width: 84px; height: 64px; border-radius: 6px; object-fit: cover; background: #000;
+    border: 1px solid var(--card-line); flex-shrink: 0; display: none;
+  }
+  .img-drop input[type=file] { flex: 1; }
+  .img-drop.multi { flex-direction: column; align-items: stretch; gap: 10px; }
+  .prev-multi { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prev-multi img {
+    width: 64px; height: 64px; border-radius: 6px; object-fit: cover; background: #000;
+    border: 1px solid var(--card-line);
+  }
+
+  /* video preview */
+  .vid-drop { display: flex; align-items: center; gap: 14px; }
+  .vid-drop .prev {
+    width: 84px; height: 64px; border-radius: 6px; object-fit: cover; background: #000;
+    border: 1px solid var(--card-line); flex-shrink: 0; display: none;
+  }
+  .vid-drop input[type=file] { flex: 1; }
+  .field .hint { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .submit-row { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+  .submit-row .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+  .spinner {
+    width: 15px; height: 15px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.25);
+    border-top-color: var(--gold-light); animation: spin 0.7s linear infinite; display: none;
+  }
+  .spinner.on { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ---------- Confirm dialog ---------- */
+  .confirm-modal .modal { max-width: 400px; }
+  .confirm-modal .modal-body { text-align: center; padding: 30px 26px; }
+  .confirm-modal p { color: var(--muted); font-size: 14.5px; margin-bottom: 24px; }
+  .confirm-actions { display: flex; gap: 12px; }
+  .confirm-actions .btn { flex: 1; justify-content: center; }
+  .btn-danger { border-color: rgba(226,101,101,0.5); color: #e26565; }
+  .btn-danger:hover { background: #e26565; color: #1a0a0a; border-color: #e26565; }
+
+  /* ---------- Toasts ---------- */
+  .toast-stack { position: fixed; right: 22px; bottom: 22px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
+  .toast {
+    background: var(--black-2); border: 1px solid var(--card-line); border-left: 3px solid var(--gold);
+    padding: 13px 18px; font-size: 13.5px; min-width: 260px; max-width: 340px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.4); animation: toast-in 0.25s ease;
+  }
+  .toast.error { border-left-color: #e26565; }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .sidebar-toggle { display: grid; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .data-table .t-row { grid-template-columns: 44px 1fr auto 72px; gap: 10px; }
+    .t-sub, .t-time { display: none; }
+  }
+  @media (max-width: 560px) {
+    .stat-grid { grid-template-columns: 1fr; }
+    .content { padding: 22px 16px 60px; }
+    .topbar { padding: 0 16px; gap: 10px; }
+    .topbar .lang-switch { flex-shrink: 0; }
+    /* The full "New <Type>" label doesn't fit next to the title and lang
+       switch on a phone — collapse to just the icon, same button/handler. */
+    .new-btn { padding: 10px; gap: 0; flex-shrink: 0; }
+    .new-btn span { display: none; }
+  }
+
+  /* ---------- Phase 1 additions ---------- */
+  .login-help { color: var(--muted); font-size: 13.5px; text-align: center; margin-bottom: 18px; }
+  .link-btn { background: none; border: none; color: var(--gold-light); cursor: pointer; font-size: 13px; padding: 10px 0; display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
+  .whoami { padding: 10px 14px 12px; border-bottom: 1px solid var(--card-line); margin-bottom: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .who-name { font-size: 14px; color: var(--text); word-break: break-all; }
+  .who-role { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); }
+  body.role-editor .admin-only { display: none !important; }
+  .lang-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--card-line); }
+  .lang-tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px; min-height: 44px; cursor: pointer; font-size: 13px; letter-spacing: 0.06em; display: inline-flex; align-items: center; gap: 6px; }
+  .lang-tab.active { color: var(--gold-light); border-bottom-color: var(--gold); }
+  .lang-tab .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--card-line); }
+  .lang-tab .dot.filled { background: var(--gold); }
+  .i18n-block > .hint { display: block; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
+  .lang-pane { display: none; }
+  .lang-pane.active { display: block; }
+  .lang-pane[dir="rtl"] input, .lang-pane[dir="rtl"] textarea { direction: rtl; text-align: right; }
+  .check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 14px; color: var(--text); cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--gold); }
+  .t-price { font-size: 13.5px; color: var(--gold-light); white-space: nowrap; }
+  .t-price.missing { color: #e2a565; font-size: 12px; }
+  .st { display: inline-block; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; border: 1px solid var(--card-line); color: var(--muted); }
+  .st.active { color: #7fd1a0; border-color: rgba(127,209,160,0.4); }
+  .st.hidden { color: var(--muted); }
+  .st.sold, .st.rented { color: #e2a565; border-color: rgba(226,165,101,0.4); }
+  .star-flag { color: var(--gold); margin-inline-start: 6px; font-size: 12px; }
+  .sub-head { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; margin-bottom: 14px; }
+  .muted-p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 14px; }
+  .qr-box { background: #fff; padding: 10px; width: 200px; height: 200px; border-radius: 8px; margin-bottom: 14px; }
+  .qr-box svg { width: 100%; height: 100%; display: block; }
+  code.secret, .muted-p code { font-family: ui-monospace, Menlo, Consolas, monospace; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; word-break: break-all; color: var(--text); }
+
+  /* ---------- Shared form layout ---------- */
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+  @media (max-width: 560px) { .row2, .row3 { grid-template-columns: 1fr; } }
+  .error-msg { color: #ef7b7b; font-size: 13.5px; line-height: 1.5; margin-top: 12px; }
+  .error-msg:empty { display: none; }
+
+  /* ---------- Hero slider manager ---------- */
+  .hero-settings { margin-bottom: 18px; }
+  .hero-settings form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 22px; }
+  .hero-settings .field { margin: 0; min-width: 150px; }
+  .hero-settings .check { min-height: 48px; }
+  .hero-settings .btn { min-height: 48px; }
+  .hero-note { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 14px; }
+  .hero-note b { color: var(--text); font-weight: 500; }
+  .data-table .t-row.hero-row {
+    grid-template-columns: 40px 64px minmax(0, 1fr) 150px 60px 140px;
+    grid-template-areas: "handle thumb main state toggle actions";
+  }
+  .hero-row > .drag-handle { grid-area: handle; }
+  .hero-row > .thumb-sm { grid-area: thumb; width: 64px; height: 40px; }
+  .hero-row > .hero-main { grid-area: main; min-width: 0; }
+  .hero-row > .hero-state { grid-area: state; }
+  .hero-row > .switch { grid-area: toggle; }
+  .hero-row > .row-actions { grid-area: actions; }
+  .hero-row .t-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-row.dragging { background: rgba(201,162,75,0.08) !important; box-shadow: 0 10px 30px rgba(0,0,0,0.45); position: relative; z-index: 2; }
+  .drag-handle {
+    width: 40px; height: 44px; display: grid; place-items: center; border: none; background: none;
+    color: var(--muted); cursor: grab; border-radius: 6px; touch-action: none;
+  }
+  .drag-handle:hover, .drag-handle:focus-visible { color: var(--gold-light); background: rgba(255,255,255,0.04); }
+  .drag-handle:active { cursor: grabbing; }
+  .drag-handle svg { width: 18px; height: 18px; }
+  .st.live { color: #7fd1a0; border-color: rgba(127,209,160,0.4); }
+  .st.scheduled { color: #8fb8e8; border-color: rgba(143,184,232,0.4); }
+  .st.ended, .st.listing_missing, .st.listing_unavailable { color: #e2a565; border-color: rgba(226,165,101,0.4); }
+  .switch { position: relative; display: inline-flex; width: 48px; height: 44px; align-items: center; cursor: pointer; }
+  .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .switch .switch-ui { width: 42px; height: 24px; border-radius: 24px; background: rgba(255,255,255,0.14); position: relative; transition: background 0.2s; }
+  .switch .switch-ui::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #d9d6cf; transition: transform 0.2s; }
+  .switch input:checked + .switch-ui { background: var(--gold); }
+  .switch input:checked + .switch-ui::after { transform: translateX(18px); background: #1a1404; }
+  .switch input:focus-visible + .switch-ui { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+  [dir="rtl"] .switch .switch-ui::after { left: auto; right: 3px; }
+  [dir="rtl"] .switch input:checked + .switch-ui::after { transform: translateX(-18px); }
+  .row-view { border: 1px solid var(--line); color: var(--gold-light); padding: 7px 8px; border-radius: 6px; display: grid; place-items: center; transition: all 0.2s; }
+  .row-view svg { width: 15px; height: 15px; }
+  .row-view:hover { background: var(--gold-light); color: #1a0a0a; }
+  @media (max-width: 900px) {
+    .data-table .t-row.hero-row {
+      grid-template-columns: 34px 52px minmax(0, 1fr) 52px;
+      grid-template-areas: "handle thumb main toggle" "handle thumb state actions";
+      row-gap: 6px;
+    }
+    .hero-row > .thumb-sm { width: 52px; height: 52px; }
+    .hero-row > .row-actions { justify-content: flex-end; }
+    .hero-row .t-sub { display: block; }
+    .hero-row.t-head { display: none; }
+  }
+
+  .modal.modal-wide { max-width: 1180px; }
+  .hero-editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: start; }
+  .hero-preview-pane { position: sticky; top: 0; }
+  @media (max-width: 980px) {
+    .hero-editor { grid-template-columns: 1fr; }
+    .hero-preview-pane { position: static; order: -1; }
+  }
+  .form-section { border: 1px solid var(--card-line); padding: 18px 18px 4px; margin-bottom: 16px; }
+  .form-section-title { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px; }
+  .form-section > .hint { display: block; font-size: 11.5px; line-height: 1.5; color: var(--muted); margin: -8px 0 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 999px; padding: 3px; margin-bottom: 16px; }
+  .seg label, .seg button {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+    cursor: pointer; color: var(--muted); font-size: 13px; background: none; border: none; font-family: inherit;
+  }
+  .seg label { position: relative; }
+  .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .seg label:has(input:checked), .seg button.active { background: var(--gold); color: #1a1404; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+  .file-row { display: flex; align-items: center; gap: 12px; }
+  .file-row input[type=file] { flex: 1; min-width: 0; }
+  .file-prev { width: 84px; height: 56px; border-radius: 6px; object-fit: cover; background: #000; border: 1px solid var(--card-line); flex-shrink: 0; }
+  .file-prev[hidden] { display: none; }
+  img.file-prev.contain { object-fit: contain; background: repeating-conic-gradient(#222 0% 25%, #1a1a1a 0% 50%) 50% / 12px 12px; }
+  .remove-check { min-height: 36px; font-size: 13px; color: var(--muted); }
+  .remove-check[hidden] { display: none; }
+  .video-fields[hidden], .when-video[hidden] { display: none; }
+
+  .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .preview-head .section-title { margin: 0; }
+  .preview-head .seg { margin: 0; }
+  .preview-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--card-line); border-radius: 14px; }
+  /* Sized from the height so the whole phone fits inside the dialog. */
+  .preview-frame[data-device="mobile"] {
+    width: auto; max-width: 100%; height: min(560px, calc(72vh - 150px)); margin: 0 auto;
+    aspect-ratio: 390 / 760; border-radius: 30px; border-width: 6px; border-color: #1c1c1f;
+  }
+  .preview-stage { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+  .preview-frame[data-device="mobile"] .preview-stage { width: 390px; height: 760px; }
+  .preview-slot { position: absolute; inset: 0; }
+  .preview-frame[data-device="desktop"] .hs { --hs-safe-bottom: 56px; }
+  .preview-frame[data-device="mobile"] .hs { --hs-safe-bottom: 28px; --hs-safe-top: 88px; }
+  .preview-search-ghost {
+    position: absolute; z-index: 5; left: 50%; transform: translateX(-50%); bottom: 0; pointer-events: none;
+    width: 932px; height: 56px; border-radius: 4px 4px 0 0; background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.25); border-bottom: none;
+  }
+  .preview-frame[data-device="mobile"] .preview-search-ghost { width: 342px; height: 28px; }
+  .preview-empty { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 24px; background: #0b0b0c; }
+  .preview-empty[hidden] { display: none; }
+  .preview-note { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 10px; }
+  .preview-note b { color: var(--gold-light); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- ===== Login ===== -->
+<div id="loginView" class="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="tablo-icon.png" class="login-icon" alt="" />
+      <div class="word">TABLO</div>
+      <div class="sub">Properties · Travel · Cars</div>
+    </div>
+    <h1>Admin Sign In</h1>
+    <form id="loginForm" autocomplete="on">
+      <div class="field">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="pw-row">
+          <input type="password" id="loginPassword" name="password" required autocomplete="current-password" />
+          <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-solid login-submit" id="loginSubmit">
+        <span>Sign In</span><span class="spinner" id="loginSpinner"></span>
+      </button>
+      <div class="error-msg" id="loginError" role="alert"></div>
+    </form>
+    <form id="totpForm" style="display:none;" autocomplete="off">
+      <p class="login-help">Open your authenticator app and enter the 6-digit code for TABLO.</p>
+      <div class="field">
+        <label for="totpCode">Verification code</label>
+        <input type="text" id="totpCode" name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8" />
+      </div>
+      <button type="submit" class="btn btn-solid login-submit" id="totpSubmit">
+        <span>Verify</span><span class="spinner" id="totpSpinner"></span>
+      </button>
+      <button type="button" class="link-btn" id="totpBack">Back to sign in</button>
+      <div class="error-msg" id="totpError" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== App shell ===== -->
+<div id="appShell" style="display:none;">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="tablo-icon.png" class="sidebar-icon" alt="" />
+      <div class="word">TABLO</div>
+      <div class="sub">Admin Panel</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-section="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-section="hero">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 9l4 2-4 2z"/><path d="M8 20h2M12 20h2M16 20h2" stroke-linecap="round"/></svg>
+        Hero Slider <span class="nav-count" data-count="hero">0</span>
+      </button>
+      <button class="nav-item" data-section="blog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+        Blog Posts <span class="nav-count" data-count="blog">0</span>
+      </button>
+      <button class="nav-item" data-section="property">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+        Properties <span class="nav-count" data-count="property">0</span>
+      </button>
+      <button class="nav-item" data-section="travel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16l20-7-7 20-3-8-10-5z"/></svg>
+        Travel <span class="nav-count" data-count="travel">0</span>
+      </button>
+      <button class="nav-item" data-section="car">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 13l1.5-5h11L19 13"/><path d="M3 17h18v-4H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+        Cars <span class="nav-count" data-count="car">0</span>
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="whoami" id="whoami"><span class="who-name" id="whoName"></span><span class="who-role" id="whoRole"></span></div>
+      <button class="nav-item" id="accountBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        Account Security
+      </button>
+      <a class="nav-item" href="index.html" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/></svg>
+        View Site
+      </a>
+      <button class="nav-item" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <button class="btn btn-solid new-btn" id="newBtn" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="newBtnLabel">New</span>
+      </button>
+    </header>
+
+    <div class="content">
+      <!-- Dashboard -->
+      <section class="view active" data-view="dashboard">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></svg></div>
+            <div><div class="num" data-stat="blog">–</div><div class="label">Blog Posts</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></div>
+            <div><div class="num" data-stat="property">–</div><div class="label">Properties</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16l20-7-7 20-3-8-10-5z"/></svg></div>
+            <div><div class="num" data-stat="travel">–</div><div class="label">Travel Packages</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 13l1.5-5h11L19 13"/><path d="M3 17h18v-4H3z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></div>
+            <div><div class="num" data-stat="car">–</div><div class="label">Cars</div></div>
+          </div>
+        </div>
+
+        <div class="section-title">Recently Added</div>
+        <div class="data-table" id="recentTable"></div>
+
+        <div class="section-title" style="margin-top:44px;">Website Activity</div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div><div class="num" id="statVisitsToday">–</div><div class="label">Visits Today</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+            <div><div class="num" id="statTotalVisits">–</div><div class="label">Total Visits</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div><div class="num" id="statUniqueVisitors">–</div><div class="label">Unique Visitors (7d)</div></div>
+          </div>
+          <div class="stat-card admin-only">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><div class="num" id="statLoginsToday">–</div><div class="label">Logins Today</div></div>
+          </div>
+        </div>
+
+        <div class="analytics-row">
+          <div class="panel">
+            <div class="section-title">Visits — Last 14 Days</div>
+            <div class="chart-bars" id="visitsChart"></div>
+          </div>
+          <div class="panel">
+            <div class="section-title">Top Pages (30d)</div>
+            <div class="top-pages" id="topPagesList"></div>
+          </div>
+        </div>
+
+        <div class="admin-only" style="display:flex; align-items:center; justify-content:space-between;">
+          <div class="section-title" style="margin-bottom:16px;">Recent Logins</div>
+          <button class="row-del" id="clearLoginsBtn" type="button" style="width:auto; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:16px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            Delete All
+          </button>
+        </div>
+        <div class="login-table admin-only" id="loginsTable"></div>
+      </section>
+
+      <!-- Hero slider -->
+      <section class="view" data-view="hero">
+        <div class="view-head">
+          <div class="left"><h2>Hero Slider</h2><span class="count-pill" data-count-pill="hero">0</span></div>
+        </div>
+        <div class="panel hero-settings admin-only">
+          <div class="section-title">Slider settings</div>
+          <form id="heroSettingsForm" novalidate>
+            <label class="check"><input type="checkbox" name="autoplay" value="1" /> Play automatically</label>
+            <div class="field"><label>Seconds per slide</label><input name="interval" type="number" min="3" max="30" step="1" inputmode="numeric" /></div>
+            <div class="field"><label>Transition</label><select name="transition"><option value="fade">Fade</option><option value="slide">Slide</option></select></div>
+            <button class="btn" type="submit"><span>Save settings</span></button>
+            <span class="spinner"></span>
+            <div class="error-msg" role="alert" style="flex-basis:100%;"></div>
+          </form>
+        </div>
+        <p class="hero-note" id="heroSummary"></p>
+        <div class="data-table" id="list-hero"></div>
+      </section>
+
+      <!-- Blog -->
+      <section class="view" data-view="blog">
+        <div class="view-head">
+          <div class="left"><h2>Blog Posts</h2><span class="count-pill" data-count-pill="blog">0</span></div>
+        </div>
+        <div class="data-table" id="list-blog"></div>
+      </section>
+
+      <!-- Property -->
+      <section class="view" data-view="property">
+        <div class="view-head">
+          <div class="left"><h2>Properties</h2><span class="count-pill" data-count-pill="property">0</span></div>
+        </div>
+        <div class="data-table" id="list-property"></div>
+      </section>
+
+      <!-- Travel -->
+      <section class="view" data-view="travel">
+        <div class="view-head">
+          <div class="left"><h2>Travel Packages</h2><span class="count-pill" data-count-pill="travel">0</span></div>
+        </div>
+        <div class="data-table" id="list-travel"></div>
+      </section>
+
+      <!-- Car -->
+      <section class="view" data-view="car">
+        <div class="view-head">
+          <div class="left"><h2>Cars</h2><span class="count-pill" data-count-pill="car">0</span></div>
+        </div>
+        <div class="data-table" id="list-car"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Modals: Add / edit forms ===== -->
+<div class="modal-overlay" id="modal-blog">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Blog Post</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <form id="form-blog" data-type="blog" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|excerpt:Excerpt:textarea"></div>
+        <div class="row3">
+          <div class="field"><label>Category</label>
+            <select name="category" required>
+              <option value="property">Property</option>
+              <option value="travel">Travel</option>
+              <option value="cars">Cars</option>
+            </select>
+          </div>
+          <div class="field"><label>Read time (minutes)</label><input name="readTime" type="number" min="1" max="240" inputmode="numeric" placeholder="5" /></div>
+          <div class="field"><label>Status</label>
+            <select name="status"><option value="active">Published</option><option value="hidden">Hidden</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Cover images (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 10 MB each and 95 MB per save in total. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 60 MB. Save a long video separately from many photos.</span>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-solid"><span>Publish Post</span></button>
+          <span class="spinner"></span>
+        </div>
+        <div class="error-msg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-property">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Property</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <form id="form-property" data-type="property" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|description:Description:textarea"></div>
+        <div class="row2">
+          <div class="field"><label>Type</label>
+            <select name="category" required>
+              <option value="villa">Villa</option>
+              <option value="apartment">Apartment</option>
+              <option value="penthouse">Penthouse</option>
+              <option value="townhouse">Townhouse</option>
+              <option value="land">Land</option>
+              <option value="commercial">Commercial</option>
+            </select>
+          </div>
+          <div class="field"><label>Sale or rent</label>
+            <select name="dealType" data-deal-type><option value="sale">For sale</option><option value="rent">For rent</option></select>
+          </div>
+        </div>
+        <div class="price-block" data-price-label="Price" data-rent-label="Monthly rent"></div>
+        <div class="status-block" data-statuses="active:Active|hidden:Hidden|sold:Sold|rented:Rented"></div>
+        <div class="row2">
+          <div class="field"><label>City</label><select name="city" data-locations><option value="">Not set</option></select></div>
+          <div class="field"><label>Address / area</label><input name="addressText" maxlength="200" placeholder="e.g. Dream City, Villa 120" /></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label>Bedrooms</label><input name="beds" type="number" min="0" max="100" inputmode="numeric" /></div>
+          <div class="field"><label>Bathrooms</label><input name="baths" type="number" min="0" max="100" inputmode="numeric" /></div>
+          <div class="field"><label>Size (m²)</label><input name="size" type="number" min="0" step="any" inputmode="decimal" /></div>
+        </div>
+        <div class="field">
+          <label>Photos (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 10 MB each and 95 MB per save in total. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 60 MB. Save a long video separately from many photos.</span>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-solid"><span>Publish Property</span></button>
+          <span class="spinner"></span>
+        </div>
+        <div class="error-msg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-travel">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Travel Package</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <form id="form-travel" data-type="travel" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|destination:Destination:input|description:Description:textarea"></div>
+        <div class="row3">
+          <div class="field"><label>Category</label>
+            <select name="category" required>
+              <option value="city">City</option>
+              <option value="beach">Beach</option>
+              <option value="adventure">Adventure</option>
+              <option value="religious">Religious (Umrah, Hajj)</option>
+              <option value="honeymoon">Honeymoon</option>
+              <option value="family">Family</option>
+            </select>
+          </div>
+          <div class="field"><label>Nights</label><input name="nights" type="number" min="0" max="365" inputmode="numeric" /></div>
+          <div class="field"><label>Hotel stars</label>
+            <select name="hotelStars"><option value="">Not set</option><option value="1">1 star</option><option value="2">2 stars</option><option value="3">3 stars</option><option value="4">4 stars</option><option value="5">5 stars</option></select>
+          </div>
+        </div>
+        <div class="price-block" data-price-label="Price" data-price-unit="1"></div>
+        <div class="status-block" data-statuses="active:Active|hidden:Hidden"></div>
+        <div class="field">
+          <label>Included in the package</label>
+          <input type="hidden" name="includes__present" value="1" />
+          <div class="check-grid">
+            <label class="check"><input type="checkbox" name="includes" value="flight" /> Flight</label>
+            <label class="check"><input type="checkbox" name="includes" value="hotel" /> Hotel</label>
+            <label class="check"><input type="checkbox" name="includes" value="visa" /> Visa</label>
+            <label class="check"><input type="checkbox" name="includes" value="transfer" /> Airport transfer</label>
+            <label class="check"><input type="checkbox" name="includes" value="tours" /> Tours</label>
+            <label class="check"><input type="checkbox" name="includes" value="meals" /> Meals</label>
+            <label class="check"><input type="checkbox" name="includes" value="insurance" /> Travel insurance</label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Photos (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 10 MB each and 95 MB per save in total. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 60 MB. Save a long video separately from many photos.</span>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-solid"><span>Publish Package</span></button>
+          <span class="spinner"></span>
+        </div>
+        <div class="error-msg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-car">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Add Car</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <form id="form-car" data-type="car" novalidate>
+        <div class="i18n-block" data-fields="title:Title:input:required|description:Description:textarea"></div>
+        <div class="row2">
+          <div class="field"><label>Category</label>
+            <select name="category" required>
+              <option value="economy">Economy</option>
+              <option value="sedan">Sedan</option>
+              <option value="suv">SUV</option>
+              <option value="luxury">Luxury</option>
+            </select>
+          </div>
+          <div class="field"><label>Brand</label><input name="brand" maxlength="60" placeholder="e.g. Toyota" /></div>
+        </div>
+        <div class="price-block" data-price-label="Daily price"></div>
+        <div class="status-block" data-statuses="active:Active|hidden:Hidden|rented:Rented out"></div>
+        <div class="row3">
+          <div class="field"><label>Transmission</label>
+            <select name="transmission"><option value="">Not set</option><option value="automatic">Automatic</option><option value="manual">Manual</option></select>
+          </div>
+          <div class="field"><label>Seats</label><input name="seats" type="number" min="1" max="60" inputmode="numeric" /></div>
+          <div class="field"><label>0–100 (optional)</label><input name="accel" maxlength="40" placeholder="e.g. 8.5 s" /></div>
+        </div>
+        <div class="field">
+          <label>Photos (up to 30)</label>
+          <div class="img-drop multi"><div class="prev-multi"></div><input type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple /></div>
+          <span class="hint">JPEG, PNG or WEBP, max 10 MB each and 95 MB per save in total. The first photo is the cover. When editing, uploading new photos replaces the whole gallery (drag-to-reorder comes in the next update).</span>
+        </div>
+        <div class="field">
+          <label>Video (optional)</label>
+          <div class="vid-drop"><video class="prev" muted controls></video><input type="file" name="video" accept="video/mp4,video/quicktime,video/webm" /></div>
+          <span class="hint">MP4, MOV or WEBM, max 60 MB. Save a long video separately from many photos.</span>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-solid"><span>Publish Car</span></button>
+          <span class="spinner"></span>
+        </div>
+        <div class="error-msg" role="alert"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Account security ===== -->
+<div class="modal-overlay" id="accountModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3>Account Security</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <h4 class="sub-head">Change password</h4>
+      <form id="passwordForm" autocomplete="off">
+        <div class="field"><label>Current password</label><input type="password" name="currentPassword" required autocomplete="current-password" /></div>
+        <div class="row2">
+          <div class="field"><label>New password</label><input type="password" name="newPassword" required minlength="10" autocomplete="new-password" /><span class="hint">At least 10 characters</span></div>
+          <div class="field"><label>Repeat new password</label><input type="password" name="confirmPassword" required minlength="10" autocomplete="new-password" /></div>
+        </div>
+        <div class="submit-row"><button type="submit" class="btn btn-solid"><span>Change Password</span></button><span class="spinner"></span></div>
+        <div class="error-msg" role="alert"></div>
+      </form>
+
+      <h4 class="sub-head" style="margin-top:34px;">Two-factor sign-in</h4>
+      <div id="tfaOff">
+        <p class="muted-p">Adds a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator, Authy) to every sign-in, so a stolen password alone is not enough.</p>
+        <button type="button" class="btn" id="tfaStart"><span>Turn On</span></button>
+      </div>
+      <div id="tfaSetup" style="display:none;">
+        <p class="muted-p">1. Scan this code with your authenticator app, or tap the link if you are on your phone.</p>
+        <div class="qr-box" id="tfaQr"></div>
+        <p class="muted-p">Or enter this key manually: <code id="tfaSecret" class="secret"></code></p>
+        <p><a id="tfaLink" href="#" class="link-btn">Open in authenticator app</a></p>
+        <form id="tfaEnableForm" autocomplete="off">
+          <div class="field"><label>2. Enter the 6-digit code it shows</label><input name="code" required inputmode="numeric" autocomplete="one-time-code" maxlength="8" /></div>
+          <div class="submit-row"><button type="submit" class="btn btn-solid"><span>Confirm and Turn On</span></button><span class="spinner"></span></div>
+          <div class="error-msg" role="alert"></div>
+        </form>
+      </div>
+      <div id="tfaOn" style="display:none;">
+        <p class="muted-p"><span class="status-badge ok">On</span> A code from your authenticator app is required at every sign-in. If you lose your phone, it can be reset on the server with <code>npm run admin -- reset-2fa &lt;username&gt;</code>.</p>
+        <form id="tfaDisableForm" autocomplete="off">
+          <div class="field"><label>Password (to turn it off)</label><input type="password" name="password" required autocomplete="current-password" /></div>
+          <div class="submit-row"><button type="submit" class="btn btn-danger"><span>Turn Off</span></button><span class="spinner"></span></div>
+          <div class="error-msg" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Hero slide editor ===== -->
+<div class="modal-overlay" id="modal-hero">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="heroModalTitle">
+    <div class="modal-head"><h3 id="heroModalTitle">Add Slide</h3><button class="modal-close" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <div class="hero-editor">
+        <form id="form-hero" novalidate>
+          <div class="form-section">
+            <div class="form-section-title">Background</div>
+            <div class="seg" role="radiogroup" aria-label="Background type">
+              <label><input type="radio" name="mediaType" value="image" checked /> Image</label>
+              <label><input type="radio" name="mediaType" value="video" /> Video</label>
+            </div>
+            <div class="field" data-file="image">
+              <label>Background image <span class="when-video" hidden>(shown while the video loads)</span></label>
+              <div class="file-row"><img class="file-prev" alt="" hidden /><input type="file" name="heroImage" accept="image/jpeg,image/png,image/webp" /></div>
+              <label class="check remove-check" hidden><input type="checkbox" name="removeImage" value="1" /> Remove the current image</label>
+              <span class="hint">JPEG, PNG or WEBP, max 10 MB. A wide photo, at least 1920 × 1080. Leave empty on a slide linked to a listing to use the listing's cover photo.</span>
+            </div>
+            <div class="video-fields" hidden>
+              <div class="field" data-file="video">
+                <label>Background video (computers and tablets)</label>
+                <div class="file-row"><video class="file-prev" muted playsinline hidden></video><input type="file" name="heroVideo" accept="video/mp4,video/webm" /></div>
+                <label class="check remove-check" hidden><input type="checkbox" name="removeVideo" value="1" /> Remove the current video</label>
+                <span class="hint">MP4 or WEBM, max 40 MB. It plays silently on a loop for every visitor, so keep it short (10–20 seconds) and ideally under 10 MB.</span>
+              </div>
+              <div class="field" data-file="videoMobile">
+                <label>Phone version (optional)</label>
+                <div class="file-row"><video class="file-prev" muted playsinline hidden></video><input type="file" name="heroVideoMobile" accept="video/mp4,video/webm" /></div>
+                <label class="check remove-check" hidden><input type="checkbox" name="removeVideoMobile" value="1" /> Remove the current phone video</label>
+                <span class="hint">MP4 or WEBM, max 20 MB, ideally under 4 MB. Phones load this lighter file; without it they get the main video.</span>
+              </div>
+            </div>
+            <div class="field" data-file="render">
+              <label>3D render image (optional)</label>
+              <div class="file-row"><img class="file-prev contain" alt="" hidden /><input type="file" name="heroRender" accept="image/png,image/webp,image/jpeg" /></div>
+              <label class="check remove-check" hidden><input type="checkbox" name="removeRender" value="1" /> Remove the current render</label>
+              <span class="hint">Floats beside the text, with the price chip on it. A PNG or WEBP with a transparent background looks best.</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Text</div>
+            <div class="i18n-block" data-fields="kicker:Small line above the title:input::80|title1:Title, line 1:input::80|title2:Title, line 2 (gold):input::80|subtitle:Subtitle:textarea::280|buttonText:Button text:input::40|priceChip:Price chip:input::60"></div>
+            <div class="field">
+              <label>Button link</label>
+              <input name="buttonLink" maxlength="500" autocomplete="off" placeholder="/properties.html or https://…" />
+              <span class="hint">A page on this site, or a full link starting with https://. The button only shows when it has a link (or the slide is linked to a listing).</span>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Link to a listing (optional)</div>
+            <div class="row2">
+              <div class="field"><label>Listing type</label>
+                <select name="linkType"><option value="">No listing</option><option value="property">Property</option><option value="travel">Travel package</option><option value="car">Car</option></select>
+              </div>
+              <div class="field"><label>Listing</label><select name="linkId" disabled><option value="">Choose a type first</option></select></div>
+            </div>
+            <span class="hint">Anything you leave empty above (title, background image, price chip, button link) is taken from the listing and stays in sync when the listing changes. While the listing is hidden, sold, rented or deleted, the slide is not shown.</span>
+          </div>
+
+          <div class="form-section">
+            <div class="form-section-title">Schedule and visibility</div>
+            <div class="row2">
+              <div class="field"><label>Show from</label><input type="date" name="startDate" /></div>
+              <div class="field"><label>Show until</label><input type="date" name="endDate" /></div>
+            </div>
+            <span class="hint">Optional, in Erbil time: the slide appears at the start of the first day and disappears after the last day. Leave both empty to show it all the time.</span>
+            <div class="field">
+              <input type="hidden" name="visible" value="0" />
+              <label class="check"><input type="checkbox" name="visible" value="1" checked /> Show on the homepage</label>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="btn btn-solid"><span>Publish Slide</span></button>
+            <span class="spinner"></span>
+          </div>
+          <div class="error-msg" role="alert"></div>
+        </form>
+
+        <aside class="hero-preview-pane" aria-label="Live preview">
+          <div class="preview-head">
+            <div class="section-title">Live preview</div>
+            <div class="seg" id="heroDeviceSeg">
+              <button type="button" data-device="desktop" class="active">Desktop</button>
+              <button type="button" data-device="mobile">Phone</button>
+            </div>
+          </div>
+          <div class="preview-frame" id="heroPreviewFrame" data-device="desktop">
+            <div class="preview-stage" id="heroPreviewStage"><div class="preview-slot" id="heroPreviewSlot"></div><div class="preview-search-ghost"></div></div>
+            <div class="preview-empty" id="heroPreviewEmpty">Add a background image or video to see the preview.</div>
+          </div>
+          <p class="preview-note">Showing the <b id="heroPreviewLang">کوردی</b> text: switch the language tabs to preview the others. The dashed bar marks where the homepage search box overlaps the slide.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Confirm dialog ===== -->
+<div class="modal-overlay confirm-modal" id="confirmModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Confirm</h3><button class="modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body">
+      <p id="confirmMessage">Delete this post? This cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn" data-close>Cancel</button>
+        <button class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Toasts ===== -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="i18n-data.js"></script>
+<script src="lang.js"></script>
+<script src="api.js"></script>
+<script src="hero-slider.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
